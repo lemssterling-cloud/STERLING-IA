@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STERLING IA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:18px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #263247;
+ padding-bottom:15px;
+}
+h1{color:#16d9bd;font-size:25px}
+.status{color:#16d9bd;font-size:12px}
+.card{
+ background:#121d30;
+ border:1px solid #26364e;
+ border-radius:13px;
+ padding:17px;
+ margin-top:17px;
+}
+h2{font-size:17px;color:#16d9bd}
+select,input,textarea{
+ width:100%;
+ padding:13px;
+ margin-top:9px;
+ background:#080f1d;
+ color:white;
+ border:1px solid #34445c;
+ border-radius:8px;
+}
+button{
+ width:100%;
+ padding:14px;
+ background:#12bda8;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+ margin-top:12px;
+ color:#06131b;
+}
+.value{font-size:22px;font-weight:bold}
+.green{color:#16d9bd}
+.orange{color:#ffbd59}
+footer{text-align:center;color:#8190a5;margin:25px 0}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <h1>STERLING IA</h1>
+  <div class="status">● SYSTÈME INITIALISÉ</div>
+ </div>
+ <div>🤖</div>
+</header>
+
+<div class="card">
+ <h2>📊 TABLEAU DE BORD</h2>
+ <p>Bienvenue dans Sterling IA</p>
+ <p>Mode : <span class="green">SURVEILLANCE DÉMO</span></p>
+ <p>Connexion MT5 : <span class="orange">Non connectée</span></p>
+</div>
+
+<div class="card">
+ <h2>📈 MARCHÉ À ANALYSER</h2>
+ <select id="market">
+  <option>XAUUSD - OR</option>
+  <option>BTCUSD - BITCOIN</option>
+  <option>GBPUSD</option>
+  <option>EURUSD</option>
+ </select>
+
+ <select id="timeframe">
+  <option>M5</option>
+  <option>M15</option>
+  <option>M30</option>
+  <option>H1</option>
+  <option>H4</option>
+ </select>
+</div>
+
+<div class="card">
+ <h2>🧠 ANALYSE DU MARCHÉ</h2>
+ <label>Tendance observée</label>
+ <select id="trend">
+  <option>Neutre</option>
+  <option>Haussière</option>
+  <option>Baissière</option>
+ </select>
+
+ <label>Confirmation observée</label>
+ <select id="confirmation">
+  <option>Aucune</option>
+  <option>Pullback</option>
+  <option>Fausse cassure</option>
+  <option>Cassure confirmée</option>
+ </select>
+
+ <label>Prix observé (manuel)</label>
+ <input id="price" type="number" placeholder="Exemple : 4200">
+
+ <button onclick="analyse()">LANCER L'ANALYSE</button>
+ <p id="result" class="green">En attente de données...</p>
+</div>
+
+<div class="card">
+ <h2>🎯 STRATÉGIE STERLING</h2>
+ <p>✓ Identifier la tendance</p>
+ <p>✓ Repérer les supports et résistances</p>
+ <p>✓ Observer les cassures</p>
+ <p>✓ Vérifier les pullbacks</p>
+ <p>✓ Attendre une confirmation</p>
+</div>
+
+<div class="card">
+ <h2>📝 JOURNAL D'OBSERVATION</h2>
+ <textarea id="notes" rows="4"
+ placeholder="Écris ici tes observations du marché..."></textarea>
+ <button onclick="saveNotes()">ENREGISTRER</button>
+ <p id="saved"></p>
+</div>
+
+<footer>
+STERLING IA © 2026<br>
+Intelligence artificielle en développement
+</footer>
+
+<script>
+function analyse(){
+ let trend=document.getElementById("trend").value;
+ let confirmation=document.getElementById("confirmation").value;
+ let market=document.getElementById("market").value;
+ let tf=document.getElementById("timeframe").value;
+
+ let result="Observation : "+trend+
+ ". Confirmation : "+confirmation+
+ ". Marché : "+market+
+ " ("+tf+").";
+
+ if(trend==="Neutre" || confirmation==="Aucune"){
+  result+=" Pas assez d'éléments pour conclure.";
+ }else{
+  result+=" Configuration à étudier, sans signal automatique.";
+ }
+ document.getElementById("result").innerText=result;
+}
+
+function saveNotes(){
+ localStorage.setItem("sterlingNotes",
+ document.getElementById("notes").value);
+ document.getElementById("saved").innerText="Observation enregistrée.";
+}
+
+document.getElementById("notes").value=
+localStorage.getItem("sterlingNotes")||"";
+</script>
+
+</body>
+  </html>
+  
