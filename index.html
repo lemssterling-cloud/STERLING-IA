@@ -852,6 +852,69 @@ function sterlingOnglet(id) {
   </div>
 </section>
  
+
+<section id="marches" style="background:#111827;color:white;padding:18px;border-radius:14px;margin:15px 0;">
+  <h2 style="color:#38bdf8;">📈 MARCHÉS</h2>
+  <p>Surveillance des marchés Sterling IA</p>
+
+  <div style="background:#1f2937;padding:15px;border-radius:10px;margin:12px 0;">
+    <h3>🥇 XAUUSD — OR</h3>
+    <p>Marché : Forex / Métaux</p>
+    <p>Analyse : disponible</p>
+    <p>Flux de prix : non connecté</p>
+    <button onclick="ouvrirAnalyseMarche('XAUUSD')">Analyser XAUUSD</button>
+  </div>
+
+  <div style="background:#1f2937;padding:15px;border-radius:10px;margin:12px 0;">
+    <h3>₿ BTC — BITCOIN</h3>
+    <p>Marché : Crypto</p>
+    <p>Analyse : disponible</p>
+    <p>Flux de prix : non connecté</p>
+    <button onclick="ouvrirAnalyseMarche('BTC')">Analyser BTC</button>
+  </div>
+
+  <h3>Unités de temps</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <button onclick="choisirTemps('M1')">M1</button>
+    <button onclick="choisirTemps('M5')">M5</button>
+    <button onclick="choisirTemps('M15')">M15</button>
+    <button onclick="choisirTemps('M30')">M30</button>
+    <button onclick="choisirTemps('H1')">H1</button>
+    <button onclick="choisirTemps('H4')">H4</button>
+  </div>
+
+  <p id="temps-selectionne">Unité sélectionnée : M5</p>
+  <p id="marche-selectionne">Marché sélectionné : XAUUSD</p>
+  <p>Observation pédagogique : aucun cours en direct pour le moment.</p>
+</section>
+
+<style>
+#marches button {
+  background:#0284c7;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:10px 14px;
+}
+</style>
+
+<script>
+function choisirTemps(temps) {
+  document.getElementById("temps-selectionne").textContent =
+    "Unité sélectionnée : " + temps;
+}
+
+function ouvrirAnalyseMarche(marche) {
+  document.getElementById("marche-selectionne").textContent =
+    "Marché sélectionné : " + marche;
+
+  document.getElementById("ai-marche").value = marche;
+
+  document.getElementById("analyse-sterling").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+</script>
 </html>
  
 
