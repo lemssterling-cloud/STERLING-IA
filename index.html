@@ -764,6 +764,71 @@ function actualiserDashboard() {
 actualiserDashboard();
  </script>
 </body>
+<nav id="sterling-nav">
+  <button onclick="sterlingOnglet('accueil')">
+    🏠<small>Accueil</small>
+  </button>
+  <button onclick="sterlingOnglet('marches')">
+    📈<small>Marchés</small>
+  </button>
+  <button onclick="sterlingOnglet('analyse-sterling')">
+    🧠<small>Analyse IA</small>
+  </button>
+  <button onclick="sterlingOnglet('journal')">
+    📒<small>Journal</small>
+  </button>
+  <button onclick="sterlingOnglet('parametres')">
+    ⚙️<small>Réglages</small>
+  </button>
+</nav>
+
+<style>
+#sterling-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111827;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 2px;
+  border-top: 1px solid #374151;
+  z-index: 9999;
+}
+#sterling-nav button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+#sterling-nav small {
+  font-size: 10px;
+}
+body {
+  padding-bottom: 75px;
+}
+</style>
+
+<script>
+function sterlingOnglet(id) {
+  const section = document.getElementById(id);
+
+  if (!section) {
+    alert("Ce module sera disponible prochainement.");
+    return;
+  }
+
+  section.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+</script>
+ 
 </html>
  
 
