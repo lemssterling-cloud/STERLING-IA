@@ -654,7 +654,116 @@ function sauvegarderRapportSterling() {
 
 <button onclick="sauvegarderRapportSterling()">
   📒 Enregistrer le rapport dans le journal
-</button></body>
+</button>
+<section id="sterling-dashboard">
+  <h2>📊 STERLING IA 4.0</h2>
+  <h3>Tableau de bord intelligent</h3>
+
+  <div class="stat-box">
+    <p>Total des analyses</p>
+    <strong id="total-analyses">0</strong>
+  </div>
+
+  <div class="stat-box">
+    <p>Analyses XAUUSD</p>
+    <strong id="total-or">0</strong>
+  </div>
+
+  <div class="stat-box">
+    <p>Analyses BTC</p>
+    <strong id="total-btc">0</strong>
+  </div>
+
+  <div class="stat-box">
+    <p>Pullbacks observés</p>
+    <strong id="total-pullbacks">0</strong>
+  </div>
+
+  <div class="stat-box">
+    <p>Score moyen des rapports</p>
+    <strong id="score-moyen">0/100</strong>
+  </div>
+
+  <button onclick="actualiserDashboard()">
+    Actualiser le tableau
+  </button>
+</section>
+
+<style>
+#sterling-dashboard {
+  background: #111827;
+  color: white;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+#sterling-dashboard h2 {
+  color: #38bdf8;
+}
+#sterling-dashboard .stat-box {
+  background: #1f2937;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 9px;
+}
+#sterling-dashboard strong {
+  font-size: 24px;
+  color: #38bdf8;
+}
+#sterling-dashboard button {
+  width: 100%;
+  padding: 12px;
+  background: #0284c7;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+}
+</style>
+
+<script>
+function actualiserDashboard() {
+  const journal = JSON.parse(
+    localStorage.getItem("sterlingJournal") || "[]"
+  );
+
+  const rapports = journal.filter(
+    item => item.confirmation &&
+    item.confirmation.includes("Score d'observations :")
+  );
+
+  const or = rapports.filter(
+    item => item.marche === "XAUUSD"
+  );
+
+  const btc = rapports.filter(
+    item => item.marche === "BTC"
+  );
+
+  const pullbacks = journal.filter(
+    item => item.pullback === "Observé"
+  );
+
+  const scores = rapports.map(item => {
+    const match = item.confirmation.match(
+      /Score d'observations\s*:\s*(\d+)\/100/
+    );
+    return match ? Number(match[1]) : null;
+  }).filter(score => score !== null);
+
+  const moyenne = scores.length
+    ? Math.round(scores.reduce((a,b) => a+b, 0) / scores.length)
+    : 0;
+
+  document.getElementById("total-analyses").textContent = rapports.length;
+  document.getElementById("total-or").textContent = or.length;
+  document.getElementById("total-btc").textContent = btc.length;
+  document.getElementById("total-pullbacks").textContent = pullbacks.length;
+  document.getElementById("score-moyen").textContent = moyenne + "/100";
+}
+
+actualiserDashboard();
+ </script>
+</body>
 </html>
  
 
