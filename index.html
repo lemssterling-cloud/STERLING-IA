@@ -484,7 +484,147 @@ function analyserSterling() {
     "<p>" + resultat + "</p>" +
     "<p>Analyse pédagogique, pas un signal de trading.</p>";
 }
-</script></body>
+</script>
+<section id="sterling-v3">
+  <h2>🧠 STERLING IA 3.0</h2>
+  <h3>Analyse avancée du marché</h3>
+
+  <label>Marché</label>
+  <select id="v3-marche">
+    <option>XAUUSD</option>
+    <option>BTC</option>
+  </select>
+
+  <label>Structure du marché</label>
+  <select id="v3-structure">
+    <option value="haussiere">Sommets et creux ascendants</option>
+    <option value="baissiere">Sommets et creux descendants</option>
+    <option value="range">Marché en range</option>
+    <option value="incertaine">Structure incertaine</option>
+  </select>
+
+  <label>Type de cassure</label>
+  <select id="v3-cassure">
+    <option value="aucune">Aucune cassure</option>
+    <option value="valide">Cassure maintenue</option>
+    <option value="fausse">Fausse cassure observée</option>
+    <option value="incertaine">Cassure incertaine</option>
+  </select>
+
+  <label>Réaction des bougies</label>
+  <select id="v3-rejet">
+    <option value="rejet">Rejet observé</option>
+    <option value="aucun">Aucun rejet clair</option>
+    <option value="doute">Réaction incertaine</option>
+  </select>
+
+  <label>Reprise de tendance</label>
+  <select id="v3-reprise">
+    <option value="oui">Reprise observée</option>
+    <option value="non">Pas de reprise</option>
+    <option value="doute">À confirmer</option>
+  </select>
+
+  <button onclick="sterlingAnalyseV3()">
+    Lancer l'analyse avancée
+  </button>
+
+  <div id="v3-resultat"></div>
+</section>
+
+<style>
+#sterling-v3 {
+  background: #111827;
+  color: white;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+#sterling-v3 h2 {
+  color: #38bdf8;
+}
+#sterling-v3 label {
+  display: block;
+  margin-top: 14px;
+}
+#sterling-v3 select,
+#sterling-v3 button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+#sterling-v3 button {
+  background: #0284c7;
+  color: white;
+  border: 0;
+  font-weight: bold;
+  margin-top: 18px;
+}
+#v3-resultat {
+  margin-top: 18px;
+  line-height: 1.6;
+}
+</style>
+
+<script>
+function sterlingAnalyseV3() {
+  const marche = document.getElementById("v3-marche").value;
+  const structure = document.getElementById("v3-structure").value;
+  const cassure = document.getElementById("v3-cassure").value;
+  const rejet = document.getElementById("v3-rejet").value;
+  const reprise = document.getElementById("v3-reprise").value;
+
+  let observations = [];
+  let score = 0;
+
+  if (structure === "haussiere" || structure === "baissiere") {
+    observations.push("Structure directionnelle observée.");
+    score += 25;
+  } else {
+    observations.push("Structure non directionnelle ou incertaine.");
+  }
+
+  if (cassure === "fausse") {
+    observations.push("Attention : fausse cassure déclarée.");
+  } else if (cassure === "valide") {
+    observations.push("Cassure maintenue selon l'observation.");
+    score += 25;
+  } else {
+    observations.push("Cassure non confirmée.");
+  }
+
+  if (rejet === "rejet") {
+    observations.push("Réaction de rejet observée.");
+    score += 25;
+  } else {
+    observations.push("Rejet non établi.");
+  }
+
+  if (reprise === "oui") {
+    observations.push("Reprise de tendance déclarée.");
+    score += 25;
+  } else {
+    observations.push("Reprise non confirmée.");
+  }
+
+  const resultat = `
+    <h3>Rapport Sterling IA 3.0</h3>
+    <p>Marché : ${marche}</p>
+    <p>Score d'observations : ${score}/100</p>
+    <ul>${observations.map(x => `<li>${x}</li>`).join("")}</ul>
+    <p><strong>Conclusion :</strong>
+    ${score === 100
+      ? "Tous les éléments sélectionnés sont présents. Vérifier le contexte général."
+      : "Certaines confirmations restent absentes ou incertaines. Poursuivre l'observation."}
+    </p>
+    <p>Analyse pédagogique, pas un signal de trading.</p>
+  `;
+
+  document.getElementById("v3-resultat").innerHTML = resultat;
+}
+</script>
+</body>
 </html>
  
 
