@@ -265,6 +265,109 @@ function analyserSterling() {
     "<b>" + marche + " | " + tf + "</b><br>" + resultat +
     "<br><br>Observation pédagogique, pas un signal de trading.";
 }
+</script>HTML
+
+<section id="confirmation-sterling">
+  <h2>🔍 Vérifications Sterling</h2>
+
+  <label>Confirmation des bougies</label>
+  <select id="bougies">
+    <option value="non">Pas encore confirmée</option>
+    <option value="oui">Confirmation observée</option>
+  </select>
+
+  <label>Support ou résistance</label>
+  <select id="zone">
+    <option value="non">Zone non validée</option>
+    <option value="oui">Zone validée</option>
+  </select>
+
+  <label>État de la cassure</label>
+  <select id="cassure">
+    <option value="aucune">Aucune cassure</option>
+    <option value="confirmee">Cassure confirmée</option>
+    <option value="fausse">Fausse cassure observée</option>
+  </select>
+
+  <button onclick="verifierSterling()">
+    Vérifier les confirmations
+  </button>
+
+  <div id="resultatConfirmation">
+    En attente des vérifications...
+  </div>
+</section>
+
+<style>
+#confirmation-sterling {
+  background: #142338;
+  color: white;
+  padding: 18px;
+  margin: 20px 0;
+  border-radius: 14px;
+}
+#confirmation-sterling label {
+  display: block;
+  margin-top: 12px;
+}
+#confirmation-sterling select,
+#confirmation-sterling button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+#confirmation-sterling button {
+  background: #d6a849;
+  font-weight: bold;
+}
+#resultatConfirmation {
+  background: #203751;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+</style>
+
+<script>
+function verifierSterling() {
+  const bougies = document.getElementById("bougies").value;
+  const zone = document.getElementById("zone").value;
+  const cassure = document.getElementById("cassure").value;
+
+  let resultat = [];
+
+  resultat.push(
+    bougies === "oui"
+      ? "Bougies : confirmation observée."
+      : "Bougies : confirmation manquante."
+  );
+
+  resultat.push(
+    zone === "oui"
+      ? "Zone : support ou résistance validé."
+      : "Zone : validation manquante."
+  );
+
+  if (cassure === "fausse") {
+    resultat.push("Cassure : fausse cassure observée.");
+  } else if (cassure === "confirmee") {
+    resultat.push("Cassure : confirmation déclarée, à vérifier.");
+  } else {
+    resultat.push("Cassure : aucune cassure signalée.");
+  }
+
+  const complet = bougies === "oui" && zone === "oui";
+
+  document.getElementById("resultatConfirmation").innerHTML =
+    resultat.join("<br>") +
+    "<br><br>" +
+    (complet
+      ? "Vérifications renseignées : complètes."
+      : "Vérifications incomplètes : poursuivre l'observation.") +
+    "<br>Analyse pédagogique, pas un signal de trading.";
+}
 </script>
+ 
 
 
