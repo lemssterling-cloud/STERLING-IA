@@ -426,6 +426,64 @@ function afficherJournal() {
 }
 
 afficherJournal();
+</script><section id="analyse-sterling">
+  <h2>🧠 Analyse intelligente 2.0</h2>
+
+  <label>Marché</label>
+  <select id="ai-marche">
+    <option>XAUUSD</option>
+    <option>BTC</option>
+  </select>
+
+  <label>Tendance observée</label>
+  <select id="ai-tendance">
+    <option value="haussiere">Haussière</option>
+    <option value="baissiere">Baissière</option>
+    <option value="neutre">Neutre</option>
+  </select>
+
+  <label>Pullback</label>
+  <select id="ai-pullback">
+    <option value="oui">Observé</option>
+    <option value="non">Non observé</option>
+  </select>
+
+  <label>Confirmation par les bougies</label>
+  <select id="ai-confirmation">
+    <option value="oui">Oui</option>
+    <option value="non">Non</option>
+  </select>
+
+  <button onclick="analyserSterling()">Lancer l'analyse</button>
+
+  <div id="resultat-sterling"></div>
+</section>
+
+<script>
+function analyserSterling() {
+  const marche = document.getElementById("ai-marche").value;
+  const tendance = document.getElementById("ai-tendance").value;
+  const pullback = document.getElementById("ai-pullback").value;
+  const confirmation = document.getElementById("ai-confirmation").value;
+
+  let resultat = "";
+
+  if (tendance === "neutre") {
+    resultat = "Tendance neutre : attendre une direction plus claire.";
+  } else if (pullback === "non") {
+    resultat = "Pullback non observé : continuer l'observation.";
+  } else if (confirmation === "non") {
+    resultat = "Pullback observé : confirmation insuffisante. Attendre.";
+  } else {
+    resultat = "Tendance et pullback observés avec confirmation déclarée. Vérifier le contexte avant toute décision.";
+  }
+
+  document.getElementById("resultat-sterling").innerHTML =
+    "<h3>Résultat de l'analyse</h3>" +
+    "<p>Marché : " + marche + "</p>" +
+    "<p>" + resultat + "</p>" +
+    "<p>Analyse pédagogique, pas un signal de trading.</p>";
+}
 </script></body>
 </html>
  
