@@ -624,7 +624,37 @@ function sterlingAnalyseV3() {
   document.getElementById("v3-resultat").innerHTML = resultat;
 }
 </script>
-</body>
+<script>
+function sauvegarderRapportSterling() {
+  const resultat = document.getElementById("v3-resultat");
+
+  if (!resultat || !resultat.innerText.trim()) {
+    alert("Lance d'abord une analyse avancée.");
+    return;
+  }
+
+  let journal = JSON.parse(
+    localStorage.getItem("sterlingJournal") || "[]"
+  );
+
+  journal.unshift({
+    date: new Date().toLocaleString(),
+    marche: document.getElementById("v3-marche").value,
+    confirmation: resultat.innerText
+  });
+
+  localStorage.setItem(
+    "sterlingJournal",
+    JSON.stringify(journal)
+  );
+
+  alert("Rapport enregistré dans Sterling IA !");
+}
+</script>
+
+<button onclick="sauvegarderRapportSterling()">
+  📒 Enregistrer le rapport dans le journal
+</button></body>
 </html>
  
 
