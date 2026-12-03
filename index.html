@@ -166,8 +166,105 @@ document.getElementById("notes").value=
 localStorage.getItem("sterlingNotes")||"";
 </script>
 
-</body>
-  </html>
+
+<section id="analyse-intelligente">
+  <h2>🧠 Analyse intelligente Sterling</h2>
+
+  <label>Marché</label>
+  <select id="marche">
+    <option>XAUUSD</option>
+    <option>BTCUSD</option>
+  </select>
+
+  <label>Unité de temps</label>
+  <select id="timeframe">
+    <option>M5</option>
+    <option>M15</option>
+    <option>H1</option>
+    <option>H4</option>
+  </select>
+
+  <label>Tendance observée</label>
+  <select id="tendance">
+    <option>Haussière</option>
+    <option>Baissière</option>
+    <option>Neutre</option>
+  </select>
+
+  <label>Configuration observée</label>
+  <select id="configuration">
+    <option>Pullback</option>
+    <option>Cassure</option>
+    <option>Fausse cassure</option>
+    <option>Aucune confirmation</option>
+  </select>
+
+  <button onclick="analyserSterling()">
+    Analyser
+  </button>
+
+  <div id="resultatSterling">
+    En attente des observations...
+  </div>
+</section>
+
+<style>
+#analyse-intelligente {
+  padding: 18px;
+  margin: 20px 0;
+  background: #142338;
+  color: white;
+  border-radius: 14px;
+}
+#analyse-intelligente label {
+  display: block;
+  margin-top: 12px;
+}
+#analyse-intelligente select,
+#analyse-intelligente button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+#analyse-intelligente button {
+  background: #d6a849;
+  font-weight: bold;
+}
+#resultatSterling {
+  margin-top: 15px;
+  padding: 12px;
+  background: #203751;
+  border-radius: 8px;
+}
+</style>
+
+<script>
+function analyserSterling() {
+  const tendance = document.getElementById("tendance").value;
+  const configuration = document.getElementById("configuration").value;
+  const marche = document.getElementById("marche").value;
+  const tf = document.getElementById("timeframe").value;
+
+  let resultat = "";
+
+  if (configuration === "Aucune confirmation") {
+    resultat = "Analyse incomplète : attendre davantage de confirmations.";
+  } else if (
+    (tendance === "Haussière" && configuration === "Pullback") ||
+    (tendance === "Baissière" && configuration === "Pullback")
+  ) {
+    resultat = "Pullback observé : vérifier le rejet et la reprise de tendance.";
+  } else if (configuration === "Fausse cassure") {
+    resultat = "Fausse cassure signalée : vérifier la clôture et le retour dans la zone.";
+  } else {
+    resultat = "Cassure signalée : vérifier la clôture et une éventuelle confirmation.";
+  }
+
+  document.getElementById("resultatSterling").innerHTML =
+    "<b>" + marche + " | " + tf + "</b><br>" + resultat +
+    "<br><br>Observation pédagogique, pas un signal de trading.";
+}
+</script>
 
 
-  
