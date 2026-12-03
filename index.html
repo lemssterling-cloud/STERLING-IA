@@ -367,6 +367,65 @@ function verifierSterling() {
       : "Vérifications incomplètes : poursuivre l'observation.") +
     "<br>Analyse pédagogique, pas un signal de trading.";
 }
+</script><section id="journal" class="module">
+  <h2>📒 Journal d'observation Sterling IA</h2>
+
+  <label>Marché</label>
+  <select id="marche">
+    <option>XAUUSD</option>
+    <option>BTC</option>
+  </select>
+
+  <label>Tendance observée</label>
+  <select id="tendance">
+    <option>Haussière</option>
+    <option>Baissière</option>
+    <option>Neutre</option>
+  </select>
+
+  <label>Pullback</label>
+  <select id="pullback">
+    <option>Observé</option>
+    <option>Non observé</option>
+  </select>
+
+  <label>Confirmation</label>
+  <textarea id="confirmation" placeholder="Décris les bougies et la confirmation observée..."></textarea>
+
+  <button onclick="enregistrerObservation()">Enregistrer l'observation</button>
+
+  <div id="historique"></div>
+</section>
+
+<script>
+function enregistrerObservation() {
+  const observation = {
+    date: new Date().toLocaleString(),
+    marche: document.getElementById("marche").value,
+    tendance: document.getElementById("tendance").value,
+    pullback: document.getElementById("pullback").value,
+    confirmation: document.getElementById("confirmation").value
+  };
+
+  let journal = JSON.parse(localStorage.getItem("sterlingJournal") || "[]");
+  journal.unshift(observation);
+  localStorage.setItem("sterlingJournal", JSON.stringify(journal));
+
+  afficherJournal();
+  document.getElementById("confirmation").value = "";
+}
+
+function afficherJournal() {
+  const journal = JSON.parse(localStorage.getItem("sterlingJournal") || "[]");
+  document.getElementById("historique").innerHTML =
+    "<h3>Historique des observations</h3>" +
+    journal.map(o => `<p><b>${o.marche}</b> - ${o.tendance}<br>
+    Pullback : ${o.pullback}<br>
+    Confirmation : ${o.confirmation}<br>
+    ${o.date}</p><hr>`).join("");
+}
+
+afficherJournal();
 </script></body>
 </html>
  
