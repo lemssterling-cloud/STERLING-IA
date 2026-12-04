@@ -1029,7 +1029,79 @@ button {
 <button onclick="document.getElementById('marche-selectionne').textContent='Marché sélectionné : BTC';document.getElementById('analyse-sterling').scrollIntoView({behavior:'smooth'});" style="background:#0284c7;color:white;padding:12px;border:0;border-radius:9px;width:100%;">Ouvrir BTC</button>
 </div>
 
-</section></html>
+</section> 
+<section id="sterling-v3" style="background:#0f172a;color:white;padding:20px;border-radius:16px;margin:15px 0;font-family:Arial;">
+  <h2 style="color:#38bdf8;text-align:center;">STERLING IA 3.0</h2>
+  <p style="text-align:center;color:#94a3b8;">Tableau de bord intelligent</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="background:#1e293b;padding:15px;border-radius:12px;">
+      <h3>XAUUSD</h3>
+      <p id="gold-status">À observer</p>
+    </div>
+    <div style="background:#1e293b;padding:15px;border-radius:12px;">
+      <h3>BITCOIN</h3>
+      <p id="btc-status">À observer</p>
+    </div>
+  </div>
+
+  <h3 style="color:#38bdf8;">🧠 Analyse du marché</h3>
+
+  <label>Marché</label>
+  <select id="v3-market" style="width:100%;padding:12px;margin:8px 0;">
+    <option value="XAUUSD">XAUUSD</option>
+    <option value="BTC">Bitcoin</option>
+  </select>
+
+  <label>Tendance observée</label>
+  <select id="v3-trend" style="width:100%;padding:12px;margin:8px 0;">
+    <option value="Haussière">Haussière</option>
+    <option value="Baissière">Baissière</option>
+    <option value="Latérale">Latérale</option>
+  </select>
+
+  <label>Observation</label>
+  <textarea id="v3-note" placeholder="Décris ce que tu observes..." style="width:100%;height:80px;padding:10px;margin:8px 0;"></textarea>
+
+  <button onclick="sterlingV3Analyze()" style="width:100%;padding:14px;background:#0284c7;color:white;border:0;border-radius:10px;font-weight:bold;">
+    ANALYSER
+  </button>
+
+  <div id="v3-result" style="background:#1e293b;padding:15px;border-radius:12px;margin-top:15px;">
+    En attente d'une observation.
+  </div>
+
+  <h3 style="color:#38bdf8;">📒 Journal d'observation</h3>
+  <div id="v3-journal" style="background:#1e293b;padding:12px;border-radius:10px;">
+    Aucune observation enregistrée.
+  </div>
+</section>
+
+<script>
+function sterlingV3Analyze() {
+  const market = document.getElementById("v3-market").value;
+  const trend = document.getElementById("v3-trend").value;
+  const note = document.getElementById("v3-note").value.trim();
+
+  if (!note) {
+    alert("Ajoute d'abord une observation.");
+    return;
+  }
+
+  const result =
+    "Marché : " + market +
+    "<br>Tendance : " + trend +
+    "<br>Observation : " + note +
+    "<br><br>Étape suivante : vérifier la structure, le pullback et la confirmation.";
+
+  document.getElementById("v3-result").innerHTML = result;
+
+  const entry = document.createElement("p");
+  entry.textContent = market + " | " + trend + " | " + note;
+  document.getElementById("v3-journal").appendChild(entry);
+}
+</script>
+</html>
  
 
 
