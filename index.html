@@ -239,7 +239,24 @@ localStorage.getItem("sterlingNotes")||"";
 }
 </style>
 
-<script>
+<script>function verifierSterling() {
+  const bougies = document.getElementById("bougies").value;
+  const zone = document.getElementById("zone").value;
+  const cassure = document.getElementById("cassure").value;
+
+  let resultat = "";
+
+  if (bougies === "oui" && zone === "oui" && cassure === "confirmee") {
+    resultat = "Vérifications complètes : confirmations observées. Continuer l'observation.";
+  } else if (cassure === "fausse") {
+    resultat = "Fausse cassure observée : attendre une nouvelle confirmation.";
+  } else {
+    resultat = "Vérifications incomplètes : poursuivre l'observation.";
+  }
+
+  document.getElementById("resultatConfirmation").innerHTML =
+    resultat + "<br><br>Analyse pédagogique, pas un signal de trading.";
+}
 function analyserSterling() {
   const tendance = document.getElementById("tendance").value;
   const configuration = document.getElementById("configuration").value;
