@@ -1,1107 +1,259 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STERLING IA</title>
+<meta name="theme-color" content="#07111f">
+<title>STERLING IA Professional 5.0</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#080d18;
- color:white;
- font-family:Arial,sans-serif;
- padding:18px;
-}
-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #263247;
- padding-bottom:15px;
-}
-h1{color:#16d9bd;font-size:25px}
-.status{color:#16d9bd;font-size:12px}
-.card{
- background:#121d30;
- border:1px solid #26364e;
- border-radius:13px;
- padding:17px;
- margin-top:17px;
-}
-h2{font-size:17px;color:#16d9bd}
-select,input,textarea{
- width:100%;
- padding:13px;
- margin-top:9px;
- background:#080f1d;
- color:white;
- border:1px solid #34445c;
- border-radius:8px;
-}
-button{
- width:100%;
- padding:14px;
- background:#12bda8;
- border:0;
- border-radius:8px;
- font-weight:bold;
- margin-top:12px;
- color:#06131b;
-}
-.value{font-size:22px;font-weight:bold}
-.green{color:#16d9bd}
-.orange{color:#ffbd59}
-footer{text-align:center;color:#8190a5;margin:25px 0}
+body{margin:0;background:#07111f;color:#eaf4ff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:18px;background:#0c1d31;border-bottom:1px solid #16446b;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#38bdf8;letter-spacing:1px}
+.sub{font-size:10px;color:#91a9c1;margin-top:5px}
+.status{font-size:11px;color:#4ade80;margin-top:8px}
+main{padding:14px;max-width:850px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:19px;color:#38bdf8}
+h3{font-size:15px;color:#d9edff}
+.card{background:#102238;border:1px solid #1b3e5d;border-radius:15px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:#102a43;padding:14px;border-radius:12px}
+.metric small{color:#91a9c1}
+.metric strong{display:block;font-size:20px;margin-top:8px;color:#38bdf8}
+button,select,input,textarea{font:inherit}
+button{background:#087bb9;color:white;border:0;padding:12px 15px;border-radius:9px;cursor:pointer}
+button:active{opacity:.8}
+.secondary{background:#1c3854}
+select,input,textarea{width:100%;background:#091827;color:white;border:1px solid #31516e;padding:12px;border-radius:9px;margin:7px 0 14px}
+label{font-size:13px;color:#b9d4ed}
+.chart{height:440px;width:100%;overflow:hidden;border-radius:12px;background:#0b1928}
+.chart iframe{width:100%;height:100%;border:0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0c1d31;border-top:1px solid #1c4567;display:flex;justify-content:space-around;padding:9px 2px;z-index:10}
+.nav button{background:transparent;color:#a8bfd5;font-size:10px;padding:8px 3px;flex:1}
+.nav button.active{color:#38bdf8}
+.nav span{display:block;font-size:19px;margin-bottom:4px}
+.result{padding:14px;background:#0b3040;border:1px solid #17637c;border-radius:10px;margin-top:12px;line-height:1.7}
+.muted{color:#94abc0;font-size:12px;line-height:1.6}
+.item{padding:12px 0;border-bottom:1px solid #29435b}
+.danger{background:#762c35}
+footer{text-align:center;color:#7089a2;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
 
 <header>
- <div>
-  <h1>STERLING IA</h1>
-  <div class="status">● SYSTÈME INITIALISÉ</div>
- </div>
- <div>🤖</div>
+ <div class="logo">STERLING IA</div>
+ <div class="sub">PROFESSIONAL MARKET INTELLIGENCE · VERSION 5.0</div>
+ <div class="status">● PLATEFORME ACTIVE</div>
 </header>
 
-<div class="card">
- <h2>📊 TABLEAU DE BORD</h2>
- <p>Bienvenue dans Sterling IA</p>
- <p>Mode : <span class="green">SURVEILLANCE DÉMO</span></p>
- <p>Connexion MT5 : <span class="orange">Non connectée</span></p>
-</div>
+<main>
 
-<div class="card">
- <h2>📈 MARCHÉ À ANALYSER</h2>
- <select id="market">
-  <option>XAUUSD - OR</option>
-  <option>BTCUSD - BITCOIN</option>
-  <option>GBPUSD</option>
-  <option>EURUSD</option>
- </select>
-
- <select id="timeframe">
-  <option>M5</option>
-  <option>M15</option>
-  <option>M30</option>
-  <option>H1</option>
-  <option>H4</option>
- </select>
-</div>
-
-<div class="card">
- <h2>🧠 ANALYSE DU MARCHÉ</h2>
- <label>Tendance observée</label>
- <select id="trend">
-  <option>Neutre</option>
-  <option>Haussière</option>
-  <option>Baissière</option>
- </select>
-
- <label>Confirmation observée</label>
- <select id="confirmation">
-  <option>Aucune</option>
-  <option>Pullback</option>
-  <option>Fausse cassure</option>
-  <option>Cassure confirmée</option>
- </select>
-
- <label>Prix observé (manuel)</label>
- <input id="price" type="number" placeholder="Exemple : 4200">
-
- <button onclick="analyse()">LANCER L'ANALYSE</button>
- <p id="result" class="green">En attente de données...</p>
-</div>
-
-<div class="card">
- <h2>🎯 STRATÉGIE STERLING</h2>
- <p>✓ Identifier la tendance</p>
- <p>✓ Repérer les supports et résistances</p>
- <p>✓ Observer les cassures</p>
- <p>✓ Vérifier les pullbacks</p>
- <p>✓ Attendre une confirmation</p>
-</div>
-
-<div class="card">
- <h2>📝 JOURNAL D'OBSERVATION</h2>
- <textarea id="notes" rows="4"
- placeholder="Écris ici tes observations du marché..."></textarea>
- <button onclick="saveNotes()">ENREGISTRER</button>
- <p id="saved"></p>
-</div>
-
-<footer>
-STERLING IA © 2026<br>
-Intelligence artificielle en développement
-</footer>
-
-<script>
-function analyse(){
- let trend=document.getElementById("trend").value;
- let confirmation=document.getElementById("confirmation").value;
- let market=document.getElementById("market").value;
- let tf=document.getElementById("timeframe").value;
-
- let result="Observation : "+trend+
- ". Confirmation : "+confirmation+
- ". Marché : "+market+
- " ("+tf+").";
-
- if(trend==="Neutre" || confirmation==="Aucune"){
-  result+=" Pas assez d'éléments pour conclure.";
- }else{
-  result+=" Configuration à étudier, sans signal automatique.";
- }
- document.getElementById("result").innerText=result;
-}
-
-function saveNotes(){
- localStorage.setItem("sterlingNotes",
- document.getElementById("notes").value);
- document.getElementById("saved").innerText="Observation enregistrée.";
-}
-
-document.getElementById("notes").value=
-localStorage.getItem("sterlingNotes")||"";
-</script>
-
-
-<section id="analyse-intelligente">
-  <h2>🧠 Analyse intelligente Sterling</h2>
-
-  <label>Marché</label>
-  <select id="marche">
-    <option>XAUUSD</option>
-    <option>BTCUSD</option>
-  </select>
-
-  <label>Unité de temps</label>
-  <select id="timeframe">
-    <option>M5</option>
-    <option>M15</option>
-    <option>H1</option>
-    <option>H4</option>
-  </select>
-
-  <label>Tendance observée</label>
-  <select id="tendance">
-    <option>Haussière</option>
-    <option>Baissière</option>
-    <option>Neutre</option>
-  </select>
-
-  <label>Configuration observée</label>
-  <select id="configuration">
-    <option>Pullback</option>
-    <option>Cassure</option>
-    <option>Fausse cassure</option>
-    <option>Aucune confirmation</option>
-  </select>
-
-  <button onclick="analyserSterling()">
-    Analyser
-  </button>
-
-  <div id="resultatSterling">
-    En attente des observations...
-  </div>
+<section id="home" class="page active">
+ <h2>Tableau de bord</h2>
+ <p class="muted">Bienvenue dans ton espace Sterling IA.</p>
+ <div class="grid">
+  <div class="metric"><small>Marché sélectionné</small><strong id="homeMarket">XAUUSD</strong></div>
+  <div class="metric"><small>Stratégie</small><strong>STERLING</strong></div>
+  <div class="metric"><small>Analyses enregistrées</small><strong id="total">0</strong></div>
+  <div class="metric"><small>État du système</small><strong style="color:#4ade80">ACTIF</strong></div>
+ </div>
+ <div class="card">
+  <h3>Marchés surveillés</h3>
+  <button onclick="setMarket('XAUUSD')">🥇 XAUUSD</button>
+  <button class="secondary" onclick="setMarket('BTCUSD')">₿ BITCOIN</button>
+  <p class="muted">Sélectionne un marché pour consulter son graphique.</p>
+ </div>
+ <div class="card">
+  <h3>Stratégie Sterling IA</h3>
+  <p>Tendance → Pullback → Rejet → Confirmation</p>
+  <div class="result">L'objectif est d'identifier une configuration cohérente avant toute conclusion. En l'absence de confirmation, rester en observation.</div>
+ </div>
 </section>
 
-<style>
-#analyse-intelligente {
-  padding: 18px;
-  margin: 20px 0;
-  background: #142338;
-  color: white;
-  border-radius: 14px;
-}
-#analyse-intelligente label {
-  display: block;
-  margin-top: 12px;
-}
-#analyse-intelligente select,
-#analyse-intelligente button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border-radius: 8px;
-}
-#analyse-intelligente button {
-  background: #d6a849;
-  font-weight: bold;
-}
-#resultatSterling {
-  margin-top: 15px;
-  padding: 12px;
-  background: #203751;
-  border-radius: 8px;
-}
-</style>
-
-<script>function verifierSterling() {
-  const bougies = document.getElementById("bougies").value;
-  const zone = document.getElementById("zone").value;
-  const cassure = document.getElementById("cassure").value;
-
-  let resultat = "";
-
-  if (bougies === "oui" && zone === "oui" && cassure === "confirmee") {
-    resultat = "Vérifications complètes : confirmations observées. Continuer l'observation.";
-  } else if (cassure === "fausse") {
-    resultat = "Fausse cassure observée : attendre une nouvelle confirmation.";
-  } else {
-    resultat = "Vérifications incomplètes : poursuivre l'observation.";
-  }
-
-  document.getElementById("resultatConfirmation").innerHTML =
-    resultat + "<br><br>Analyse pédagogique, pas un signal de trading.";
-}
-function analyserSterling() {
-  const tendance = document.getElementById("tendance").value;
-  const configuration = document.getElementById("configuration").value;
-  const marche = document.getElementById("marche").value;
-  const tf = document.getElementById("timeframe").value;
-
-  let resultat = "";
-
-  if (configuration === "Aucune confirmation") {
-    resultat = "Analyse incomplète : attendre davantage de confirmations.";
-  } else if (
-    (tendance === "Haussière" && configuration === "Pullback") ||
-    (tendance === "Baissière" && configuration === "Pullback")
-  ) {
-    resultat = "Pullback observé : vérifier le rejet et la reprise de tendance.";
-  } else if (configuration === "Fausse cassure") {
-    resultat = "Fausse cassure signalée : vérifier la clôture et le retour dans la zone.";
-  } else {
-    resultat = "Cassure signalée : vérifier la clôture et une éventuelle confirmation.";
-  }
-
-  document.getElementById("resultatSterling").innerHTML =
-    "<b>" + marche + " | " + tf + "</b><br>" + resultat +
-    "<br><br>Observation pédagogique, pas un signal de trading.";
-}
-</script>HTML
-
-<section id="confirmation-sterling">
-  <h2>🔍 Vérifications Sterling</h2>
-
-  <label>Confirmation des bougies</label>
-  <select id="bougies">
-    <option value="non">Pas encore confirmée</option>
-    <option value="oui">Confirmation observée</option>
-  </select>
-
-  <label>Support ou résistance</label>
-  <select id="zone">
-    <option value="non">Zone non validée</option>
-    <option value="oui">Zone validée</option>
-  </select>
-
-  <label>État de la cassure</label>
-  <select id="cassure">
-    <option value="aucune">Aucune cassure</option>
-    <option value="confirmee">Cassure confirmée</option>
-    <option value="fausse">Fausse cassure observée</option>
-  </select>
-
-  <button onclick="verifierSterling()">
-    Vérifier les confirmations
-  </button>
-
-  <div id="resultatConfirmation">
-    En attente des vérifications...
-  </div>
+<section id="market" class="page">
+ <h2>Marché en direct</h2>
+ <label>Instrument</label>
+ <select id="marketSelect" onchange="setMarket(this.value)">
+  <option value="XAUUSD">XAUUSD - OR</option>
+  <option value="BTCUSD">BTCUSD - BITCOIN</option>
+ </select>
+ <div class="card">
+  <h3 id="chartTitle">Graphique XAUUSD</h3>
+  <div class="chart" id="chart"></div>
+  <p class="muted">Graphique fourni par TradingView. Les cotations peuvent différer de celles de ton courtier Weltrade et être soumises à des délais.</p>
+ </div>
+ <div class="card">
+  <h3>Unités de temps</h3>
+  <p class="muted">Tu peux changer l'unité de temps directement dans le graphique.</p>
+ </div>
 </section>
 
-<style>
-#confirmation-sterling {
-  background: #142338;
-  color: white;
-  padding: 18px;
-  margin: 20px 0;
-  border-radius: 14px;
-}
-#confirmation-sterling label {
-  display: block;
-  margin-top: 12px;
-}
-#confirmation-sterling select,
-#confirmation-sterling button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border-radius: 8px;
-}
-#confirmation-sterling button {
-  background: #d6a849;
-  font-weight: bold;
-}
-#resultatConfirmation {
-  background: #203751;
-  padding: 12px;
-  margin-top: 15px;
-  border-radius: 8px;
-}
-</style>
-
-<script>
-function verifierSterling() {
-  const bougies = document.getElementById("bougies").value;
-  const zone = document.getElementById("zone").value;
-  const cassure = document.getElementById("cassure").value;
-
-  let resultat = [];
-
-  resultat.push(
-    bougies === "oui"
-      ? "Bougies : confirmation observée."
-      : "Bougies : confirmation manquante."
-  );
-
-  resultat.push(
-    zone === "oui"
-      ? "Zone : support ou résistance validé."
-      : "Zone : validation manquante."
-  );
-
-  if (cassure === "fausse") {
-    resultat.push("Cassure : fausse cassure observée.");
-  } else if (cassure === "confirmee") {
-    resultat.push("Cassure : confirmation déclarée, à vérifier.");
-  } else {
-    resultat.push("Cassure : aucune cassure signalée.");
-  }
-
-  const complet = bougies === "oui" && zone === "oui";
-
-  document.getElementById("resultatConfirmation").innerHTML =
-    resultat.join("<br>") +
-    "<br><br>" +
-    (complet
-      ? "Vérifications renseignées : complètes."
-      : "Vérifications incomplètes : poursuivre l'observation.") +
-    "<br>Analyse pédagogique, pas un signal de trading.";
-}
-</script><section id="journal" class="module">
-  <h2>📒 Journal d'observation Sterling IA</h2>
-
+<section id="analysis" class="page">
+ <h2>Analyse intelligente 5.0</h2>
+ <div class="card">
   <label>Marché</label>
-  <select id="marche">
-    <option>XAUUSD</option>
-    <option>BTC</option>
+  <select id="aMarket">
+   <option>XAUUSD</option>
+   <option>BTCUSD</option>
   </select>
-
   <label>Tendance observée</label>
-  <select id="tendance">
-    <option>Haussière</option>
-    <option>Baissière</option>
-    <option>Neutre</option>
+  <select id="trend">
+   <option value="Haussière">Haussière</option>
+   <option value="Baissière">Baissière</option>
+   <option value="Latérale">Latérale</option>
+   <option value="Indéterminée">Indéterminée</option>
   </select>
-
   <label>Pullback</label>
   <select id="pullback">
-    <option>Observé</option>
-    <option>Non observé</option>
+   <option value="Observé">Observé</option>
+   <option value="Non observé">Non observé</option>
   </select>
-
+  <label>Rejet de zone</label>
+  <select id="rejection">
+   <option value="Confirmé">Confirmé</option>
+   <option value="Non confirmé">Non confirmé</option>
+  </select>
   <label>Confirmation</label>
-  <textarea id="confirmation" placeholder="Décris les bougies et la confirmation observée..."></textarea>
-
-  <button onclick="enregistrerObservation()">Enregistrer l'observation</button>
-
-  <div id="historique"></div>
+  <select id="confirmation">
+   <option value="Confirmée">Confirmée</option>
+   <option value="Absente">Absente</option>
+  </select>
+  <label>Commentaire personnel</label>
+  <textarea id="comment" rows="3" placeholder="Décris ce que tu observes..."></textarea>
+  <button style="width:100%" onclick="analyze()">🧠 ANALYSER</button>
+  <div id="analysisResult"></div>
+ </div>
 </section>
 
-<script>
-function enregistrerObservation() {
-  const observation = {
-    date: new Date().toLocaleString(),
-    marche: document.getElementById("marche").value,
-    tendance: document.getElementById("tendance").value,
-    pullback: document.getElementById("pullback").value,
-    confirmation: document.getElementById("confirmation").value
-  };
-
-  let journal = JSON.parse(localStorage.getItem("sterlingJournal") || "[]");
-  journal.unshift(observation);
-  localStorage.setItem("sterlingJournal", JSON.stringify(journal));
-
-  afficherJournal();
-  document.getElementById("confirmation").value = "";
-}
-
-function afficherJournal() {
-  const journal = JSON.parse(localStorage.getItem("sterlingJournal") || "[]");
-  document.getElementById("historique").innerHTML =
-    "<h3>Historique des observations</h3>" +
-    journal.map(o => `<p><b>${o.marche}</b> - ${o.tendance}<br>
-    Pullback : ${o.pullback}<br>
-    Confirmation : ${o.confirmation}<br>
-    ${o.date}</p><hr>`).join("");
-}
-
-afficherJournal();
-</script><section id="analyse-sterling">
-  <h2>🧠 Analyse intelligente 2.0</h2>
-
-  <label>Marché</label>
-  <select id="ai-marche">
-    <option>XAUUSD</option>
-    <option>BTC</option>
-  </select>
-
-  <label>Tendance observée</label>
-  <select id="ai-tendance">
-    <option value="haussiere">Haussière</option>
-    <option value="baissiere">Baissière</option>
-    <option value="neutre">Neutre</option>
-  </select>
-
-  <label>Pullback</label>
-  <select id="ai-pullback">
-    <option value="oui">Observé</option>
-    <option value="non">Non observé</option>
-  </select>
-
-  <label>Confirmation par les bougies</label>
-  <select id="ai-confirmation">
-    <option value="oui">Oui</option>
-    <option value="non">Non</option>
-  </select>
-
-  <button onclick="analyserSterling()">Lancer l'analyse</button>
-
-  <div id="resultat-sterling"></div>
+<section id="journal" class="page">
+ <h2>Journal d'observation</h2>
+ <div class="card">
+  <p class="muted">Tes analyses enregistrées sur cet appareil.</p>
+  <div id="journalList"></div>
+  <button class="danger" onclick="clearJournal()">Effacer le journal</button>
+ </div>
 </section>
 
-<script>
-function analyserSterling() {
-  const marche = document.getElementById("ai-marche").value;
-  const tendance = document.getElementById("ai-tendance").value;
-  const pullback = document.getElementById("ai-pullback").value;
-  const confirmation = document.getElementById("ai-confirmation").value;
-
-  let resultat = "";
-
-  if (tendance === "neutre") {
-    resultat = "Tendance neutre : attendre une direction plus claire.";
-  } else if (pullback === "non") {
-    resultat = "Pullback non observé : continuer l'observation.";
-  } else if (confirmation === "non") {
-    resultat = "Pullback observé : confirmation insuffisante. Attendre.";
-  } else {
-    resultat = "Tendance et pullback observés avec confirmation déclarée. Vérifier le contexte avant toute décision.";
-  }
-
-  document.getElementById("resultat-sterling").innerHTML =
-    "<h3>Résultat de l'analyse</h3>" +
-    "<p>Marché : " + marche + "</p>" +
-    "<p>" + resultat + "</p>" +
-    "<p>Analyse pédagogique, pas un signal de trading.</p>";
-}
-</script>
-<section id="sterling-v3">
-  <h2>🧠 STERLING IA 3.0</h2>
-  <h3>Analyse avancée du marché</h3>
-
-  <label>Marché</label>
-  <select id="v3-marche">
-    <option>XAUUSD</option>
-    <option>BTC</option>
-  </select>
-
-  <label>Structure du marché</label>
-  <select id="v3-structure">
-    <option value="haussiere">Sommets et creux ascendants</option>
-    <option value="baissiere">Sommets et creux descendants</option>
-    <option value="range">Marché en range</option>
-    <option value="incertaine">Structure incertaine</option>
-  </select>
-
-  <label>Type de cassure</label>
-  <select id="v3-cassure">
-    <option value="aucune">Aucune cassure</option>
-    <option value="valide">Cassure maintenue</option>
-    <option value="fausse">Fausse cassure observée</option>
-    <option value="incertaine">Cassure incertaine</option>
-  </select>
-
-  <label>Réaction des bougies</label>
-  <select id="v3-rejet">
-    <option value="rejet">Rejet observé</option>
-    <option value="aucun">Aucun rejet clair</option>
-    <option value="doute">Réaction incertaine</option>
-  </select>
-
-  <label>Reprise de tendance</label>
-  <select id="v3-reprise">
-    <option value="oui">Reprise observée</option>
-    <option value="non">Pas de reprise</option>
-    <option value="doute">À confirmer</option>
-  </select>
-
-  <button onclick="sterlingAnalyseV3()">
-    Lancer l'analyse avancée
-  </button>
-
-  <div id="v3-resultat"></div>
+<section id="stats" class="page">
+ <h2>Statistiques</h2>
+ <div class="grid">
+  <div class="metric"><small>Total observations</small><strong id="sTotal">0</strong></div>
+  <div class="metric"><small>Configurations complètes</small><strong id="sComplete">0</strong></div>
+ </div>
+ <div class="card">
+  <h3>À propos des statistiques</h3>
+  <p class="muted">Ces chiffres mesurent tes observations enregistrées. Ils ne représentent pas un taux de réussite ni une rentabilité de trading.</p>
+ </div>
 </section>
 
-<style>
-#sterling-v3 {
-  background: #111827;
-  color: white;
-  padding: 18px;
-  border-radius: 14px;
-  margin: 20px 0;
-}
-#sterling-v3 h2 {
-  color: #38bdf8;
-}
-#sterling-v3 label {
-  display: block;
-  margin-top: 14px;
-}
-#sterling-v3 select,
-#sterling-v3 button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border-radius: 8px;
-}
-#sterling-v3 button {
-  background: #0284c7;
-  color: white;
-  border: 0;
-  font-weight: bold;
-  margin-top: 18px;
-}
-#v3-resultat {
-  margin-top: 18px;
-  line-height: 1.6;
-}
-</style>
-
-<script>
-function sterlingAnalyseV3() {
-  const marche = document.getElementById("v3-marche").value;
-  const structure = document.getElementById("v3-structure").value;
-  const cassure = document.getElementById("v3-cassure").value;
-  const rejet = document.getElementById("v3-rejet").value;
-  const reprise = document.getElementById("v3-reprise").value;
-
-  let observations = [];
-  let score = 0;
-
-  if (structure === "haussiere" || structure === "baissiere") {
-    observations.push("Structure directionnelle observée.");
-    score += 25;
-  } else {
-    observations.push("Structure non directionnelle ou incertaine.");
-  }
-
-  if (cassure === "fausse") {
-    observations.push("Attention : fausse cassure déclarée.");
-  } else if (cassure === "valide") {
-    observations.push("Cassure maintenue selon l'observation.");
-    score += 25;
-  } else {
-    observations.push("Cassure non confirmée.");
-  }
-
-  if (rejet === "rejet") {
-    observations.push("Réaction de rejet observée.");
-    score += 25;
-  } else {
-    observations.push("Rejet non établi.");
-  }
-
-  if (reprise === "oui") {
-    observations.push("Reprise de tendance déclarée.");
-    score += 25;
-  } else {
-    observations.push("Reprise non confirmée.");
-  }
-
-  const resultat = `
-    <h3>Rapport Sterling IA 3.0</h3>
-    <p>Marché : ${marche}</p>
-    <p>Score d'observations : ${score}/100</p>
-    <ul>${observations.map(x => `<li>${x}</li>`).join("")}</ul>
-    <p><strong>Conclusion :</strong>
-    ${score === 100
-      ? "Tous les éléments sélectionnés sont présents. Vérifier le contexte général."
-      : "Certaines confirmations restent absentes ou incertaines. Poursuivre l'observation."}
-    </p>
-    <p>Analyse pédagogique, pas un signal de trading.</p>
-  `;
-
-  document.getElementById("v3-resultat").innerHTML = resultat;
-}
-</script>
-<script>
-function sauvegarderRapportSterling() {
-  const resultat = document.getElementById("v3-resultat");
-
-  if (!resultat || !resultat.innerText.trim()) {
-    alert("Lance d'abord une analyse avancée.");
-    return;
-  }
-
-  let journal = JSON.parse(
-    localStorage.getItem("sterlingJournal") || "[]"
-  );
-
-  journal.unshift({
-    date: new Date().toLocaleString(),
-    marche: document.getElementById("v3-marche").value,
-    confirmation: resultat.innerText
-  });
-
-  localStorage.setItem(
-    "sterlingJournal",
-    JSON.stringify(journal)
-  );
-
-  alert("Rapport enregistré dans Sterling IA !");
-}
-</script>
-
-<button onclick="sauvegarderRapportSterling()">
-  📒 Enregistrer le rapport dans le journal
-</button>
-<section id="sterling-dashboard">
-  <h2>📊 STERLING IA 4.0</h2>
-  <h3>Tableau de bord intelligent</h3>
-
-  <div class="stat-box">
-    <p>Total des analyses</p>
-    <strong id="total-analyses">0</strong>
-  </div>
-
-  <div class="stat-box">
-    <p>Analyses XAUUSD</p>
-    <strong id="total-or">0</strong>
-  </div>
-
-  <div class="stat-box">
-    <p>Analyses BTC</p>
-    <strong id="total-btc">0</strong>
-  </div>
-
-  <div class="stat-box">
-    <p>Pullbacks observés</p>
-    <strong id="total-pullbacks">0</strong>
-  </div>
-
-  <div class="stat-box">
-    <p>Score moyen des rapports</p>
-    <strong id="score-moyen">0/100</strong>
-  </div>
-
-  <button onclick="actualiserDashboard()">
-    Actualiser le tableau
-  </button>
+<section id="settings" class="page">
+ <h2>Paramètres</h2>
+ <div class="card">
+  <h3>STERLING IA</h3>
+  <p>Version Professional 5.0</p>
+  <p class="muted">Application web monopage conçue pour Android.</p>
+  <button class="secondary" onclick="showPage('home')">Retour à l'accueil</button>
+ </div>
+ <div class="card">
+  <h3>Protection des données</h3>
+  <p class="muted">Le journal est enregistré dans le stockage local du navigateur. Il peut être perdu si les données du navigateur sont effacées.</p>
+ </div>
 </section>
 
-<style>
-#sterling-dashboard {
-  background: #111827;
-  color: white;
-  padding: 18px;
-  border-radius: 14px;
-  margin: 20px 0;
-}
-#sterling-dashboard h2 {
-  color: #38bdf8;
-}
-#sterling-dashboard .stat-box {
-  background: #1f2937;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 9px;
-}
-#sterling-dashboard strong {
-  font-size: 24px;
-  color: #38bdf8;
-}
-#sterling-dashboard button {
-  width: 100%;
-  padding: 12px;
-  background: #0284c7;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-}
-</style>
+</main>
 
-<script>
-function actualiserDashboard() {
-  const journal = JSON.parse(
-    localStorage.getItem("sterlingJournal") || "[]"
-  );
-
-  const rapports = journal.filter(
-    item => item.confirmation &&
-    item.confirmation.includes("Score d'observations :")
-  );
-
-  const or = rapports.filter(
-    item => item.marche === "XAUUSD"
-  );
-
-  const btc = rapports.filter(
-    item => item.marche === "BTC"
-  );
-
-  const pullbacks = journal.filter(
-    item => item.pullback === "Observé"
-  );
-
-  const scores = rapports.map(item => {
-    const match = item.confirmation.match(
-      /Score d'observations\s*:\s*(\d+)\/100/
-    );
-    return match ? Number(match[1]) : null;
-  }).filter(score => score !== null);
-
-  const moyenne = scores.length
-    ? Math.round(scores.reduce((a,b) => a+b, 0) / scores.length)
-    : 0;
-
-  document.getElementById("total-analyses").textContent = rapports.length;
-  document.getElementById("total-or").textContent = or.length;
-  document.getElementById("total-btc").textContent = btc.length;
-  document.getElementById("total-pullbacks").textContent = pullbacks.length;
-  document.getElementById("score-moyen").textContent = moyenne + "/100";
-}
-
-actualiserDashboard();
- </script>
-</body>
-<nav id="sterling-nav">
-  <button onclick="sterlingOnglet('accueil')">
-    🏠<small>Accueil</small>
-  </button>
-  <button onclick="sterlingOnglet('marches')">
-    📈<small>Marchés</small>
-  </button>
-  <button onclick="sterlingOnglet('analyse-sterling')">
-    🧠<small>Analyse IA</small>
-  </button>
-  <button onclick="sterlingOnglet('journal')">
-    📒<small>Journal</small>
-  </button>
-  <button onclick="sterlingOnglet('parametres')">
-    ⚙️<small>Réglages</small>
-  </button>
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>Accueil</button>
+ <button onclick="showPage('market',this)"><span>📈</span>Marché</button>
+ <button onclick="showPage('analysis',this)"><span>🧠</span>Analyse</button>
+ <button onclick="showPage('journal',this)"><span>📒</span>Journal</button>
+ <button onclick="showPage('stats',this)"><span>📊</span>Stats</button>
+ <button onclick="showPage('settings',this)"><span>⚙️</span>Réglages</button>
 </nav>
 
-<style>
-#sterling-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #111827;
-  display: flex;
-  justify-content: space-around;
-  padding: 10px 2px;
-  border-top: 1px solid #374151;
-  z-index: 9999;
-}
-#sterling-nav button {
-  background: transparent;
-  color: white;
-  border: none;
-  font-size: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-#sterling-nav small {
-  font-size: 10px;
-}
-body {
-  padding-bottom: 75px;
-}
-</style>
+<footer>STERLING IA © 2026 · PROFESSIONAL MARKET OBSERVATION</footer>
 
 <script>
-function sterlingOnglet(id) {
-  const section = document.getElementById(id);
+let currentMarket="XAUUSD";
+let journal=JSON.parse(localStorage.getItem("sterlingJournal")||"[]");
 
-  if (!section) {
-    alert("Ce module sera disponible prochainement.");
-    return;
-  }
-
-  section.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="market")loadChart();
+ if(id==="journal")renderJournal();
+ if(id==="stats")renderStats();
 }
+
+function setMarket(m){
+ currentMarket=m;
+ document.getElementById("marketSelect").value=m;
+ document.getElementById("homeMarket").textContent=m;
+ document.getElementById("chartTitle").textContent="Graphique "+m;
+ loadChart();
+}
+
+function loadChart(){
+ const symbol=currentMarket==="XAUUSD"?"OANDA:XAUUSD":"BITSTAMP:BTCUSD";
+ const url="https://s.tradingview.com/widgetembed/?frameElementId=sterlingchart&symbol="+symbol+"&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=%230b1928&theme=dark&style=1&timezone=Etc%2FUTC&locale=fr";
+ document.getElementById("chart").innerHTML='<iframe title="Graphique de marché" src="'+url+'" allowfullscreen></iframe>';
+}
+
+function analyze(){
+ const market=document.getElementById("aMarket").value;
+ const trend=document.getElementById("trend").value;
+ const pull=document.getElementById("pullback").value;
+ const reject=document.getElementById("rejection").value;
+ const confirm=document.getElementById("confirmation").value;
+ const comment=document.getElementById("comment").value;
+ let complete=trend!=="Indéterminée"&&pull==="Observé"&&reject==="Confirmé"&&confirm==="Confirmée";
+ let message=complete?
+ "Configuration pédagogique complète : les quatre éléments sont observés. Vérifie encore le contexte et les risques.":
+ "Configuration incomplète : certains éléments manquent. Continue l'observation et attends une confirmation claire.";
+ document.getElementById("analysisResult").innerHTML='<div class="result"><strong>'+(complete?"Configuration complète":"Observation en attente")+'</strong><p>'+message+'</p><p class="muted">Tendance : '+trend+'<br>Pullback : '+pull+'<br>Rejet : '+reject+'<br>Confirmation : '+confirm+'</p></div>';
+ journal.unshift({date:new Date().toLocaleString("fr-FR"),market,trend,pull,reject,confirm,comment,complete});
+ localStorage.setItem("sterlingJournal",JSON.stringify(journal));
+ updateTotal();
+}
+
+function renderJournal(){
+ const el=document.getElementById("journalList");
+ if(!journal.length){el.innerHTML="<p class='muted'>Aucune observation enregistrée.</p>";return;}
+ el.innerHTML=journal.map(x=>'<div class="item"><strong>'+escapeHTML(x.market)+'</strong> · '+escapeHTML(x.date)+'<p class="muted">Tendance : '+escapeHTML(x.trend)+'<br>Pullback : '+escapeHTML(x.pull)+'<br>Rejet : '+escapeHTML(x.reject)+'<br>Confirmation : '+escapeHTML(x.confirm)+'</p><p>'+escapeHTML(x.comment||"Sans commentaire")+'</p></div>').join("");
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderStats(){
+ document.getElementById("sTotal").textContent=journal.length;
+ document.getElementById("sComplete").textContent=journal.filter(x=>x.complete).length;
+}
+
+function updateTotal(){
+ document.getElementById("total").textContent=journal.length;
+ renderStats();
+}
+
+function clearJournal(){
+ if(confirm("Effacer toutes les observations ?")){
+ journal=[];
+ localStorage.setItem("sterlingJournal","[]");
+ renderJournal();
+ updateTotal();
+ }
+}
+
+updateTotal();
+loadChart();
 </script>
- 
-<section id="accueil" style="background:#111827;color:white;padding:18px;border-radius:14px;margin:15px 0;">
-  <h2 style="color:#38bdf8;">STERLING IA</h2>
-  <p>Plateforme intelligente d'observation des marchés</p>
-
-  <div style="background:#1f2937;padding:14px;border-radius:10px;">
-    <h3>📊 Tableau de bord</h3>
-    <p>Marchés suivis : XAUUSD et BTC</p>
-    <p>Analyse IA : disponible</p>
-    <p>Journal : disponible</p>
-  </div>
-
-  <div style="background:#1f2937;padding:14px;border-radius:10px;margin-top:10px;">
-    <h3>🎯 Objectif Sterling</h3>
-    <p>Observer la tendance, identifier les pullbacks et vérifier les confirmations.</p>
-  </div>
-
-  <div style="background:#1f2937;padding:14px;border-radius:10px;margin-top:10px;">
-    <h3>⚙️ État du système</h3>
-    <p>Mode : Observation pédagogique</p>
-    <p>Connexion MT5 : non activée</p>
-  </div>
-</section>
- 
-
-<section id="marches" style="background:#111827;color:white;padding:18px;border-radius:14px;margin:15px 0;">
-  <h2 style="color:#38bdf8;">📈 MARCHÉS</h2>
-  <p>Surveillance des marchés Sterling IA</p>
-
-  <div style="background:#1f2937;padding:15px;border-radius:10px;margin:12px 0;">
-    <h3>🥇 XAUUSD — OR</h3>
-    <p>Marché : Forex / Métaux</p>
-    <p>Analyse : disponible</p>
-    <p>Flux de prix : non connecté</p>
-    <button onclick="ouvrirAnalyseMarche('XAUUSD')">Analyser XAUUSD</button>
-  </div>
-
-  <div style="background:#1f2937;padding:15px;border-radius:10px;margin:12px 0;">
-    <h3>₿ BTC — BITCOIN</h3>
-    <p>Marché : Crypto</p>
-    <p>Analyse : disponible</p>
-    <p>Flux de prix : non connecté</p>
-    <button onclick="ouvrirAnalyseMarche('BTC')">Analyser BTC</button>
-  </div>
-
-  <h3>Unités de temps</h3>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <button onclick="choisirTemps('M1')">M1</button>
-    <button onclick="choisirTemps('M5')">M5</button>
-    <button onclick="choisirTemps('M15')">M15</button>
-    <button onclick="choisirTemps('M30')">M30</button>
-    <button onclick="choisirTemps('H1')">H1</button>
-    <button onclick="choisirTemps('H4')">H4</button>
-  </div>
-
-  <p id="temps-selectionne">Unité sélectionnée : M5</p>
-  <p id="marche-selectionne">Marché sélectionné : XAUUSD</p>
-  <p>Observation pédagogique : aucun cours en direct pour le moment.</p>
-</section>
-
-<style>
-#marches button {
-  background:#0284c7;
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:10px 14px;
-}
-</style>
-
-<script>
-function choisirTemps(temps) {
-  document.getElementById("temps-selectionne").textContent =
-    "Unité sélectionnée : " + temps;
-}
-
-function ouvrirAnalyseMarche(marche) {
-  document.getElementById("marche-selectionne").textContent =
-    "Marché sélectionné : " + marche;
-
-  document.getElementById("ai-marche").value = marche;
-
-  document.getElementById("analyse-sterling").scrollIntoView({
-    behavior:"smooth"
-  });
-}
-</script>
-<section id="marches" style="background:#111827;color:white;padding:20px;margin:15px;border-radius:12px;">
-  <h2>📈 MARCHÉS STERLING IA</h2>
-
-  <h3>🥇 XAUUSD — OR</h3>
-  <p>État : Observation pédagogique</p>
-  <button onclick="document.getElementById('ai-marche').value='XAUUSD';document.getElementById('analyse-sterling').scrollIntoView({behavior:'smooth'});">
-    Analyser XAUUSD
-  </button>
-
-  <h3>₿ BTC — BITCOIN</h3>
-  <p>État : Observation pédagogique</p>
-  <button onclick="document.getElementById('ai-marche').value='BTC';document.getElementById('analyse-sterling').scrollIntoView({behavior:'smooth'});">
-    Analyser BTC
-  </button>
-
-  <p>Prix en direct : non connecté.</p>
-</section><section id="parametres" style="background:#111827;color:white;padding:20px;margin:15px;border-radius:12px;">
-  <h2 style="color:#38bdf8;">⚙️ RÉGLAGES STERLING IA</h2>
-
-  <h3>Configuration</h3>
-  <p>Nom du système : Sterling IA</p>
-  <p>Langue : Français</p>
-  <p>Marchés suivis : XAUUSD et BTC</p>
-
-  <h3>État des connexions</h3>
-  <p>Connexion MT5 : Non activée</p>
-  <p>Prix en direct : Non connecté</p>
-  <p>Analyse : Observation pédagogique</p>
-
-  <h3>Informations</h3>
-  <p>Version : 1.0</p>
-  <p>Plateforme : Sterling IA Mobile</p>
-</section><style>
-body {
-  background: #07111f !important;
-  color: #eaf4ff !important;
-  font-family: Arial, sans-serif;
-  padding-bottom: 85px !important;
-}
-
-#accueil {
-  background: linear-gradient(145deg,#102b4c,#07111f) !important;
-  border: 1px solid #167ac6;
-  border-radius: 18px !important;
-  padding: 20px !important;
-  margin: 12px !important;
-  box-shadow: 0 0 18px #087ac633;
-}
-
-#accueil h1, #accueil h2 {
-  color: #38bdf8 !important;
-}
-
-#marches, #analyse-sterling, #journal, #parametres {
-  border: 1px solid #17466b !important;
-  border-radius: 16px !important;
-  margin: 12px !important;
-  box-shadow: 0 5px 18px #0008;
-}
-
-button {
-  border-radius: 10px !important;
-  padding: 11px !important;
-  font-weight: bold;
-}
-
-@media(max-width:600px) {
-  body {
-    font-size: 14px;
-  }
-  section {
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-}
-</style><section id="cartes-marches" style="padding:16px;margin:12px;background:#07111f;color:white;border-radius:18px;">
-
-<h2 style="color:#38bdf8;">📊 MARCHÉS STERLING IA</h2>
-
-<div style="background:linear-gradient(135deg,#17365b,#0b192b);padding:18px;border-radius:16px;margin-bottom:14px;border:1px solid #278bd1;">
-<h3 style="color:#facc15;">🥇 XAUUSD — OR</h3>
-<p>Marché : Métaux précieux</p>
-<p>Unité : M5</p>
-<p>État : Observation pédagogique</p>
-<p>Prix en direct : Non connecté</p>
-<button onclick="document.getElementById('marche-selectionne').textContent='Marché sélectionné : XAUUSD';document.getElementById('analyse-sterling').scrollIntoView({behavior:'smooth'});" style="background:#0284c7;color:white;padding:12px;border:0;border-radius:9px;width:100%;">Ouvrir XAUUSD</button>
-</div>
-
-<div style="background:linear-gradient(135deg,#17365b,#0b192b);padding:18px;border-radius:16px;border:1px solid #278bd1;">
-<h3 style="color:#facc15;">₿ BTC — BITCOIN</h3>
-<p>Marché : Crypto</p>
-<p>Unité : M5</p>
-<p>État : Observation pédagogique</p>
-<p>Prix en direct : Non connecté</p>
-<button onclick="document.getElementById('marche-selectionne').textContent='Marché sélectionné : BTC';document.getElementById('analyse-sterling').scrollIntoView({behavior:'smooth'});" style="background:#0284c7;color:white;padding:12px;border:0;border-radius:9px;width:100%;">Ouvrir BTC</button>
-</div>
-
-</section> 
-<section id="sterling-v3" style="background:#0f172a;color:white;padding:20px;border-radius:16px;margin:15px 0;font-family:Arial;">
-  <h2 style="color:#38bdf8;text-align:center;">STERLING IA 3.0</h2>
-  <p style="text-align:center;color:#94a3b8;">Tableau de bord intelligent</p>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-    <div style="background:#1e293b;padding:15px;border-radius:12px;">
-      <h3>XAUUSD</h3>
-      <p id="gold-status">À observer</p>
-    </div>
-    <div style="background:#1e293b;padding:15px;border-radius:12px;">
-      <h3>BITCOIN</h3>
-      <p id="btc-status">À observer</p>
-    </div>
-  </div>
-
-  <h3 style="color:#38bdf8;">🧠 Analyse du marché</h3>
-
-  <label>Marché</label>
-  <select id="v3-market" style="width:100%;padding:12px;margin:8px 0;">
-    <option value="XAUUSD">XAUUSD</option>
-    <option value="BTC">Bitcoin</option>
-  </select>
-
-  <label>Tendance observée</label>
-  <select id="v3-trend" style="width:100%;padding:12px;margin:8px 0;">
-    <option value="Haussière">Haussière</option>
-    <option value="Baissière">Baissière</option>
-    <option value="Latérale">Latérale</option>
-  </select>
-
-  <label>Observation</label>
-  <textarea id="v3-note" placeholder="Décris ce que tu observes..." style="width:100%;height:80px;padding:10px;margin:8px 0;"></textarea>
-
-  <button onclick="sterlingV3Analyze()" style="width:100%;padding:14px;background:#0284c7;color:white;border:0;border-radius:10px;font-weight:bold;">
-    ANALYSER
-  </button>
-
-  <div id="v3-result" style="background:#1e293b;padding:15px;border-radius:12px;margin-top:15px;">
-    En attente d'une observation.
-  </div>
-
-  <h3 style="color:#38bdf8;">📒 Journal d'observation</h3>
-  <div id="v3-journal" style="background:#1e293b;padding:12px;border-radius:10px;">
-    Aucune observation enregistrée.
-  </div>
-</section>
-
-<script>
-function sterlingV3Analyze() {
-  const market = document.getElementById("v3-market").value;
-  const trend = document.getElementById("v3-trend").value;
-  const note = document.getElementById("v3-note").value.trim();
-
-  if (!note) {
-    alert("Ajoute d'abord une observation.");
-    return;
-  }
-
-  const result =
-    "Marché : " + market +
-    "<br>Tendance : " + trend +
-    "<br>Observation : " + note +
-    "<br><br>Étape suivante : vérifier la structure, le pullback et la confirmation.";
-
-  document.getElementById("v3-result").innerHTML = result;
-
-  const entry = document.createElement("p");
-  entry.textContent = market + " | " + trend + " | " + note;
-  document.getElementById("v3-journal").appendChild(entry);
-}
-</script>
-</html>
- 
-
-
+</body>
+   </html>
+   
