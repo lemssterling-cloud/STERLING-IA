@@ -4,60 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>STERLING IA 7.0</title>
-<script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+<title>STERLING IA 7.1</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#eaf4ff;font-family:Arial,sans-serif;padding-bottom:85px}
+body{margin:0;background:#07111f;color:#eaf4ff;font-family:Arial;padding-bottom:85px}
 header{background:#0c1d31;padding:17px;position:sticky;top:0;z-index:10;border-bottom:1px solid #16446b}
-.logo{font-size:24px;font-weight:bold;color:#38bdf8;letter-spacing:1px}
+.logo{font-size:24px;font-weight:bold;color:#38bdf8}
 .sub{font-size:10px;color:#91a9c1;margin-top:5px}
 .status{color:#4ade80;font-size:11px;margin-top:8px}
 main{max-width:850px;margin:auto;padding:12px}
 .page{display:none}
 .page.active{display:block}
-h2{font-size:21px;color:#38bdf8}
+h2{color:#38bdf8;font-size:21px}
 h3{font-size:16px;color:#d9edff}
 .card{background:#102238;border:1px solid #1b3e5d;border-radius:15px;padding:15px;margin:12px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .metric{background:#102a43;padding:13px;border-radius:12px}
 .metric small{color:#91a9c1;font-size:11px}
-.metric strong{display:block;font-size:19px;color:#38bdf8;margin-top:7px}
+.metric strong{display:block;color:#38bdf8;font-size:19px;margin-top:7px}
 button,select,input,textarea{font:inherit}
 button{background:#087bb9;color:white;border:0;padding:12px;border-radius:9px;cursor:pointer}
-button:active{opacity:.7}
+button:active{opacity:.65}
 .secondary{background:#1c3854}
 .danger{background:#762c35}
 select,input,textarea{width:100%;background:#091827;color:white;border:1px solid #31516e;padding:12px;border-radius:9px;margin:7px 0 13px}
 label{font-size:13px;color:#b9d4ed}
 .muted{font-size:12px;color:#94abc0;line-height:1.6}
 .result{background:#0b3040;border:1px solid #17637c;padding:14px;border-radius:10px;margin-top:12px;line-height:1.7}
-.chart{height:390px;width:100%;border-radius:12px;overflow:hidden;background:#091827}
-#liveChart{height:390px;width:100%}
 .item{padding:12px 0;border-bottom:1px solid #29435b}
 .tag{display:inline-block;padding:6px 9px;border-radius:7px;background:#173d55;color:#7dd3fc;font-size:11px;margin:3px}
-.good{color:#4ade80}.warn{color:#fbbf24}.bad{color:#fb7185}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0c1d31;border-top:1px solid #1c4567;display:flex;justify-content:space-around;padding:7px 2px;z-index:20}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0c1d31;border-top:1px solid #1c4567;display:flex;justify-content:space-around;padding:7px 2px;z-index:100}
 .nav button{background:transparent;color:#a8bfd5;font-size:10px;flex:1;padding:7px 1px}
 .nav button.active{color:#38bdf8}
 .nav span{display:block;font-size:19px;margin-bottom:3px}
+.chart{width:100%;height:420px;border-radius:12px;overflow:hidden;background:#091827}
+.chart iframe{width:100%;height:100%;border:0}
+.scenario{padding:12px;background:#0c2035;border:1px solid #29435b;border-radius:10px;margin:9px 0}
 footer{text-align:center;padding:18px;color:#7089a2;font-size:10px}
-.scenario{background:#0c2035;padding:12px;border-radius:10px;margin:9px 0;border:1px solid #23435e}
-.scenario strong{color:#38bdf8}
-#radarCanvas{width:100%;height:270px;display:block}
-@media(max-width:600px){
-body{font-size:15px}
-h2{font-size:22px}
-button{min-height:43px}
-}
+@media(max-width:600px){button{min-height:43px}h2{font-size:22px}}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="logo">STERLING IA</div>
-<div class="sub">PROFESSIONAL MARKET INTELLIGENCE · 7.0</div>
-<div class="status">● RADAR INITIALISÉ</div>
+<div class="sub">PROFESSIONAL MARKET INTELLIGENCE · 7.1</div>
+<div class="status" id="systemStatus">● SYSTÈME INITIALISÉ</div>
 </header>
 
 <main>
@@ -65,78 +59,76 @@ button{min-height:43px}
 <section id="home" class="page active">
 <h2>Tableau de bord</h2>
 <p class="muted">Bienvenue dans ton centre d'intelligence de marché.</p>
+
 <div class="grid">
-<div class="metric"><small>Marché</small><strong id="homeMarket">XAUUSD</strong></div>
+<div class="metric"><small>Marché sélectionné</small><strong id="homeMarket">XAUUSD</strong></div>
 <div class="metric"><small>Stratégie</small><strong>STERLING</strong></div>
 <div class="metric"><small>Observations</small><strong id="total">0</strong></div>
-<div class="metric"><small>Radar</small><strong>7.0 ACTIF</strong></div>
+<div class="metric"><small>Version</small><strong>7.1</strong></div>
 </div>
+
 <div class="card">
 <h3>Marchés surveillés</h3>
 <button onclick="setMarket('XAUUSD')">🥇 XAUUSD</button>
 <button class="secondary" onclick="setMarket('BTCUSD')">₿ BITCOIN</button>
+<p class="muted">Choisis le marché à observer.</p>
 </div>
+
 <div class="card">
-<h3>🎯 Radar intelligent</h3>
+<h3>🎯 STERLING RADAR</h3>
 <div id="homeRadar"></div>
 <button style="width:100%" onclick="showPage('radar')">OUVRIR LE RADAR</button>
 </div>
+
 <div class="card">
 <h3>📡 Centre de surveillance</h3>
-<div class="result">
-<strong id="homeState">EN ATTENTE D'OBSERVATIONS</strong>
-<p class="muted">Les scénarios sont des hypothèses pédagogiques, pas des signaux automatiques.</p>
-</div>
-<button style="width:100%" onclick="showPage('signals')">CENTRE DE SIGNAUX</button>
+<div id="homeState" class="result">En attente d'observations.</div>
+<button style="width:100%" onclick="showPage('signals')">OUVRIR LES SIGNAUX</button>
 </div>
 </section>
 
 <section id="market" class="page">
-<h2>Marché et graphique</h2>
+<h2>Marché en direct</h2>
 <label>Instrument</label>
 <select id="marketSelect" onchange="setMarket(this.value)">
 <option value="XAUUSD">XAUUSD - OR</option>
 <option value="BTCUSD">BTCUSD - BITCOIN</option>
 </select>
+
 <div class="card">
 <h3 id="chartTitle">Graphique XAUUSD</h3>
-<div id="liveChart"></div>
-<p class="muted">Graphique interactif avec chandeliers et niveaux d'observation. La source des données est indépendante de Weltrade.</p>
-<div class="grid">
-<div class="metric"><small>Dernier prix reçu</small><strong id="lastPrice">--</strong></div>
-<div class="metric"><small>État des données</small><strong id="dataStatus">Connexion...</strong></div>
+<div id="chart" class="chart"></div>
+<p class="muted">Graphique TradingView. Les prix peuvent différer de ceux de Weltrade.</p>
 </div>
-<button class="secondary" style="width:100%" onclick="loadMarketData()">ACTUALISER LES DONNÉES</button>
-</div>
+
 <div class="card">
-<h3>Zones techniques observées</h3>
-<label>Support</label>
-<input type="number" id="support" placeholder="Niveau de support">
-<label>Résistance</label>
+<h3>Zones techniques</h3>
+<label>Support observé</label>
+<input type="number" id="support" placeholder="Niveau du support">
+<label>Résistance observée</label>
 <input type="number" id="resistance" placeholder="Niveau de résistance">
-<button style="width:100%" onclick="drawZones()">AFFICHER LES ZONES</button>
-<p class="muted">Les niveaux sont saisis manuellement. Ils ne sont pas détectés automatiquement.</p>
+<button style="width:100%" onclick="saveZones()">ENREGISTRER LES ZONES</button>
+<div id="zoneResult" class="result">Aucune zone enregistrée.</div>
 </div>
 </section>
 
 <section id="radar" class="page">
-<h2>STERLING RADAR 7.0</h2>
-<p class="muted">Analyse visuelle des scénarios possibles sur le marché sélectionné.</p>
+<h2>STERLING RADAR 7.1</h2>
 <div class="card">
 <h3>Marché surveillé</h3>
 <strong id="radarMarket">XAUUSD</strong>
-<div id="radarVisual" style="margin-top:15px">
-<canvas id="radarCanvas"></canvas>
-</div>
-<p class="muted">Schéma illustratif : il ne représente pas les chandeliers réels.</p>
-</div>
-<div class="card">
-<h3>Scénarios possibles</h3>
 <div id="radarList"></div>
 </div>
+
 <div class="card">
 <h3>État de l'observation</h3>
-<div id="radarState" class="result">Aucune observation récente.</div>
+<div id="radarState" class="result">Aucune analyse récente.</div>
+</div>
+
+<div class="card">
+<h3>Scénarios sur le graphique</h3>
+<p class="muted">Les scénarios ci-dessus sont des hypothèses. Ils ne sont pas automatiquement détectés sur les chandeliers du graphique.</p>
+<button style="width:100%" onclick="showPage('market')">VOIR LE GRAPHIQUE</button>
 </div>
 </section>
 
@@ -144,30 +136,60 @@ button{min-height:43px}
 <h2>Centre de signaux</h2>
 <div class="card">
 <label>Marché</label>
-<select id="signalMarket" onchange="document.getElementById('signalTitle').textContent=this.value">
-<option>XAUUSD</option><option>BTCUSD</option>
+<select id="signalMarket" onchange="updateSignalMarket()">
+<option>XAUUSD</option>
+<option>BTCUSD</option>
 </select>
-<h3 id="signalTitle">XAUUSD</h3>
-<div id="signalResult" class="result">EN ATTENTE DE DONNÉES</div>
+<div id="signalResult" class="result">
+EN ATTENTE D'OBSERVATIONS
+</div>
 </div>
 </section>
 
 <section id="analysis" class="page">
 <h2>Analyse intelligente Sterling</h2>
 <div class="card">
+
 <label>Marché</label>
-<select id="aMarket"><option>XAUUSD</option><option>BTCUSD</option></select>
+<select id="aMarket">
+<option>XAUUSD</option>
+<option>BTCUSD</option>
+</select>
+
 <label>Unité de temps</label>
-<select id="timeframe"><option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select>
+<select id="timeframe">
+<option>M5</option><option>M15</option>
+<option>M30</option><option>H1</option>
+<option>H4</option><option>D1</option>
+</select>
+
 <label>Tendance observée</label>
-<select id="trend"><option>Haussière</option><option>Baissière</option><option>Latérale</option><option>Indéterminée</option></select>
+<select id="trend">
+<option>Haussière</option>
+<option>Baissière</option>
+<option>Latérale</option>
+<option>Indéterminée</option>
+</select>
+
 <label>Pullback</label>
-<select id="pullback"><option>Observé</option><option>Non observé</option></select>
+<select id="pullback">
+<option>Observé</option>
+<option>Non observé</option>
+</select>
+
 <label>Rejet de zone</label>
-<select id="rejection"><option>Confirmé</option><option>Non confirmé</option></select>
+<select id="rejection">
+<option>Confirmé</option>
+<option>Non confirmé</option>
+</select>
+
 <label>Confirmation</label>
-<select id="confirmation"><option>Confirmée</option><option>Absente</option></select>
-<label>Situation complémentaire</label>
+<select id="confirmation">
+<option>Confirmée</option>
+<option>Absente</option>
+</select>
+
+<label>Scénario complémentaire</label>
 <select id="scenario">
 <option>Normale</option>
 <option>Fausse cassure suspectée</option>
@@ -177,10 +199,13 @@ button{min-height:43px}
 <option>Zone de résistance</option>
 <option>Zone de support</option>
 </select>
+
 <label>Commentaire</label>
-<textarea id="comment" rows="3" placeholder="Décris tes observations..."></textarea>
-<button style="width:100%" onclick="analyze()">LANCER L'ANALYSE</button>
+<textarea id="comment" rows="3" placeholder="Tes observations..."></textarea>
+
+<button style="width:100%" onclick="analyze()">🧠 LANCER L'ANALYSE</button>
 <div id="analysisResult"></div>
+
 </div>
 </section>
 
@@ -188,11 +213,11 @@ button{min-height:43px}
 <h2>Indicateurs techniques</h2>
 <div class="card">
 <h3>EMA 20 / 50 / 200</h3>
-<p class="muted">Étude de tendance et de structure.</p>
+<p class="muted">Étude des tendances et de leur structure.</p>
 <h3>RSI</h3>
 <p class="muted">Étude du momentum.</p>
 <h3>MACD</h3>
-<p class="muted">Étude des croisements et du momentum.</p>
+<p class="muted">Étude des changements de momentum.</p>
 <h3>ATR</h3>
 <p class="muted">Étude de la volatilité.</p>
 </div>
@@ -230,15 +255,22 @@ button{min-height:43px}
 <section id="settings" class="page">
 <h2>Paramètres</h2>
 <div class="card">
-<h3>STERLING IA 7.0</h3>
+<h3>STERLING IA 7.1</h3>
 <p class="muted">Plateforme mobile d'observation des marchés.</p>
-<p class="muted">Source graphique : Lightweight Charts / données Binance pour BTC.</p>
 </div>
 <div class="card">
 <h3>Notifications</h3>
 <button onclick="enableNotifications()">ACTIVER LES NOTIFICATIONS</button>
 </div>
+<div class="card">
+<h3>Autres modules</h3>
+<button style="width:100%;margin:4px 0" onclick="showPage('indicators')">INDICATEURS</button>
+<button style="width:100%;margin:4px 0" onclick="showPage('risk')">SIMULATION</button>
+<button style="width:100%;margin:4px 0" onclick="showPage('journal')">JOURNAL</button>
+<button style="width:100%;margin:4px 0" onclick="showPage('stats')">STATISTIQUES</button>
+</div>
 </section>
+
 </main>
 
 <nav class="nav">
@@ -249,248 +281,236 @@ button{min-height:43px}
 <button onclick="showPage('analysis',this)"><span>🧠</span>Analyse</button>
 <button onclick="showPage('settings',this)"><span>⚙️</span>Plus</button>
 </nav>
-<footer>STERLING IA © 2026 · PROFESSIONAL 7.0</footer>
+
+<footer>STERLING IA © 2026 · PROFESSIONAL 7.1</footer>
 
 <script>
+(function(){
+
 let currentMarket="XAUUSD";
 let journal=[];
+
 try{
 journal=JSON.parse(localStorage.getItem("sterlingJournal")||"[]");
 if(!Array.isArray(journal))journal=[];
 }catch(e){journal=[]}
 
-let chart=null,candleSeries=null,priceData=[];
-let supportLine=null,resistanceLine=null;
-
 const scenarios=[
-["HAUSSIER","Progression possible si la structure conserve ses sommets et creux ascendants.","good"],
-["BAISSIER","Pression possible si la structure conserve ses sommets et creux descendants.","bad"],
-["PULLBACK","Retour temporaire vers une zone de tendance.","warn"],
-["FAUSSE CASSURE","Une sortie suivie d'une réintégration doit être vérifiée.","warn"],
-["CASSURE","Sortie d'une zone à observer après clôture.","good"],
-["CONSOLIDATION","Prix évoluant dans une zone latérale.","warn"],
-["RETOURNEMENT","Changement potentiel de structure à confirmer.","warn"],
-["FORTE VOLATILITÉ","Amplitude importante des variations.","bad"],
-["ABSENCE DE CONFIGURATION","Aucune situation claire identifiée.","warn"]
+["HAUSSIER","Progression potentielle vers le haut."],
+["BAISSIER","Pression potentielle vers le bas."],
+["PULLBACK","Retour temporaire vers une zone de tendance."],
+["FAUSSE CASSURE","Réintégration possible après une sortie de zone."],
+["CASSURE","Sortie d'une zone à surveiller."],
+["CONSOLIDATION","Prix évoluant latéralement."],
+["RETOURNEMENT","Changement potentiel de direction."],
+["FORTE VOLATILITÉ","Variations importantes du marché."],
+["ABSENCE DE CONFIGURATION","Aucune situation claire."]
 ];
 
-function showPage(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+function $(id){return document.getElementById(id)}
+
+window.showPage=function(id,btn){
+const page=$(id);
+if(!page)return;
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+page.classList.add("active");
+
+document.querySelectorAll(".nav button").forEach(b=>{
+b.classList.remove("active");
+});
+
 if(btn)btn.classList.add("active");
-if(id==="market")initChart();
-if(id==="radar")drawRadar();
+
+if(id==="market")loadChart();
 if(id==="journal")renderJournal();
 if(id==="stats")renderStats();
-}
 
-function setMarket(m){
+window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.setMarket=function(m){
 currentMarket=m;
-document.getElementById("marketSelect").value=m;
-document.getElementById("homeMarket").textContent=m;
-document.getElementById("chartTitle").textContent="Graphique "+m;
-document.getElementById("radarMarket").textContent=m;
-document.getElementById("signalMarket").value=m;
-document.getElementById("signalTitle").textContent=m;
-document.getElementById("aMarket").value=m;
-priceData=[];
-initChart();
-if(document.getElementById("radar").classList.contains("active"))drawRadar();
+$("homeMarket").textContent=m;
+$("radarMarket").textContent=m;
+$("chartTitle").textContent="Graphique "+m;
+$("marketSelect").value=m;
+$("signalMarket").value=m;
+$("aMarket").value=m;
+loadChart();
+};
+
+function loadChart(){
+const symbol=currentMarket==="XAUUSD"?"OANDA:XAUUSD":"BITSTAMP:BTCUSD";
+const url="https://s.tradingview.com/widgetembed/?frameElementId=sterlingchart&symbol="+symbol+"&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=%230b1928&theme=dark&style=1&timezone=Etc%2FUTC&locale=fr";
+$("chart").innerHTML=
+'<iframe title="Graphique TradingView" src="'+url+'" loading="lazy" allowfullscreen></iframe>';
 }
 
-function initChart(){
-const el=document.getElementById("liveChart");
-if(!el || !window.LightweightCharts)return;
-if(chart){chart.remove();chart=null}
-chart=LightweightCharts.createChart(el,{
-width:el.clientWidth,height:390,
-layout:{background:{color:"#091827"},textColor:"#b9d4ed"},
-grid:{vertLines:{color:"#172c42"},horzLines:{color:"#172c42"}},
-rightPriceScale:{borderColor:"#31516e"},
-timeScale:{borderColor:"#31516e",timeVisible:true},
-});
-candleSeries=chart.addSeries(LightweightCharts.CandlestickSeries,{
-upColor:"#4ade80",downColor:"#fb7185",
-borderUpColor:"#4ade80",borderDownColor:"#fb7185",
-wickUpColor:"#4ade80",wickDownColor:"#fb7185"
-});
-chart.timeScale().fitContent();
-loadMarketData();
-}
-
-async function loadMarketData(){
-const status=document.getElementById("dataStatus");
-if(!candleSeries){
-status.textContent="Graphique indisponible";
-return;
-}
-status.textContent="Chargement...";
-try{
-let url;
-if(currentMarket==="BTCUSD"){
-url="https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100";
-}else{
-url="https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=5d&interval=5m";
-}
-const response=await fetch(url);
-if(!response.ok)throw new Error("Source indisponible");
-const data=await response.json();
-let candles=[];
-if(currentMarket==="BTCUSD"){
-candles=data.map(x=>({
-time:Math.floor(x[0]/1000),
-open:+x[1],high:+x[2],low:+x[3],close:+x[4]
-}));
-}else{
-const result=data.chart.result[0];
-const q=result.indicators.quote[0];
-candles=result.timestamp.map((t,i)=>({
-time:t,open:q.open[i],high:q.high[i],low:q.low[i],close:q.close[i]
-})).filter(x=>x.open!=null&&x.high!=null&&x.low!=null&&x.close!=null);
-}
-priceData=candles;
-candleSeries.setData(candles);
-chart.timeScale().fitContent();
-document.getElementById("lastPrice").textContent=
-candles.length?candles[candles.length-1].close.toFixed(2):"--";
-status.textContent="Données reçues";
-drawZones();
-drawRadar();
-}catch(e){
-status.textContent="Source indisponible";
-document.getElementById("lastPrice").textContent="--";
-}
-}
-
-function drawZones(){
-if(!candleSeries)return;
-if(supportLine){candleSeries.removePriceLine(supportLine);supportLine=null}
-if(resistanceLine){candleSeries.removePriceLine(resistanceLine);resistanceLine=null}
-const s=Number(document.getElementById("support").value);
-const r=Number(document.getElementById("resistance").value);
-if(s>0)supportLine=candleSeries.createPriceLine({
-price:s,color:"#4ade80",lineWidth:2,lineStyle:2,
-axisLabelVisible:true,title:"SUPPORT"
-});
-if(r>0)resistanceLine=candleSeries.createPriceLine({
-price:r,color:"#fb7185",lineWidth:2,lineStyle:2,
-axisLabelVisible:true,title:"RÉSISTANCE"
-});
-}
-
-function drawRadar(){
-const canvas=document.getElementById("radarCanvas");
-if(!canvas)return;
-const ctx=canvas.getContext("2d");
-const w=canvas.width=canvas.clientWidth*devicePixelRatio;
-const h=canvas.height=270*devicePixelRatio;
-ctx.scale(devicePixelRatio,devicePixelRatio);
-const W=canvas.clientWidth,H=270;
-ctx.clearRect(0,0,W,H);
-ctx.strokeStyle="#29435b";
-ctx.lineWidth=1;
-for(let i=0;i<5;i++){
-let y=30+i*48;
-ctx.beginPath();ctx.moveTo(10,y);ctx.lineTo(W-10,y);ctx.stroke();
-}
-ctx.fillStyle="#94abc0";ctx.font="11px Arial";
-ctx.fillText(currentMarket+" · SCÉNARIO ILLUSTRATIF",12,17);
-if(priceData.length>1){
-const data=priceData.slice(-35);
-const min=Math.min(...data.map(x=>x.low));
-const max=Math.max(...data.map(x=>x.high));
-const range=max-min||1;
-ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;
-ctx.beginPath();
-data.forEach((c,i)=>{
-const x=12+i*(W-24)/(data.length-1);
-const y=30+(max-c.close)/range*210;
-if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-});
-ctx.stroke();
-ctx.fillStyle="#38bdf8";
-ctx.fillText("PRIX OBSERVÉ",12,260);
-}else{
-ctx.fillText("En attente de données",12,140);
-}
-}
+window.saveZones=function(){
+const s=$("support").value;
+const r=$("resistance").value;
+$("zoneResult").textContent=
+"Support : "+(s||"Non renseigné")+
+" · Résistance : "+(r||"Non renseignée");
+};
 
 function renderRadar(){
-document.getElementById("radarList").innerHTML=scenarios.map(s=>
-'<div class="scenario"><strong>'+s[0]+'</strong><p class="muted">'+s[1]+'</p><span class="tag">À ÉTUDIER</span></div>'
+$("radarList").innerHTML=scenarios.map(s=>
+'<div class="scenario"><strong>'+s[0]+'</strong><p class="muted">'+s[1]+'</p><span class="tag">À SURVEILLER</span></div>'
 ).join("");
-document.getElementById("homeRadar").innerHTML=scenarios.slice(0,3).map(s=>
+
+$("homeRadar").innerHTML=scenarios.slice(0,3).map(s=>
 '<div class="item"><strong>'+s[0]+'</strong><p class="muted">'+s[1]+'</p></div>'
 ).join("");
 }
-function analyze(){
-const market=document.getElementById("aMarket").value;
-const timeframe=document.getElementById("timeframe").value;
-const trend=document.getElementById("trend").value;
-const pull=document.getElementById("pullback").value;
-const reject=document.getElementById("rejection").value;
-const confirm=document.getElementById("confirmation").value;
-const scenario=document.getElementById("scenario").value;
-const comment=document.getElementById("comment").value;
+
+window.analyze=function(){
+const market=$("aMarket").value;
+const timeframe=$("timeframe").value;
+const trend=$("trend").value;
+const pull=$("pullback").value;
+const reject=$("rejection").value;
+const confirm=$("confirmation").value;
+const scenario=$("scenario").value;
+const comment=$("comment").value;
+
 let state="OBSERVATION EN ATTENTE";
-let message="Les conditions ne sont pas toutes renseignées.";
-const complete=trend!=="Indéterminée"&&pull==="Observé"&&reject==="Confirmé"&&confirm==="Confirmée";
-if(complete){state="CONFIGURATION COMPLÈTE À ÉTUDIER";message="Les éléments saisis correspondent à une configuration à examiner. Vérifie les données indépendamment."}
-if(trend==="Latérale"||scenario==="Forte volatilité"){state="PRUDENCE";message="Le contexte demande une observation supplémentaire."}
-if(scenario==="Fausse cassure suspectée"){state="FAUSSE CASSURE À VÉRIFIER";message="Vérifie la clôture et la réintégration de la zone."}
-const entry={date:new Date().toLocaleString("fr-FR"),market,timeframe,trend,pull,reject,confirm,scenario,comment,state,complete};
-journal.unshift(entry);
-saveJournal();
-document.getElementById("analysisResult").innerHTML=
-'<div class="result"><strong>'+state+'</strong><p>'+message+'</p><p class="muted">'+market+' · '+timeframe+'<br>'+trend+' · '+pull+' · '+reject+' · '+confirm+'<br>'+scenario+'</p><span class="tag">OBSERVATION PÉDAGOGIQUE</span></div>';
-document.getElementById("radarState").textContent=state+" · "+market;
-document.getElementById("signalResult").textContent=state+" · "+message;
-document.getElementById("homeState").textContent=state;
-updateTotal();
+let message="Les conditions ne sont pas toutes réunies.";
+
+const complete=trend!=="Indéterminée"&&
+pull==="Observé"&&reject==="Confirmé"&&
+confirm==="Confirmée";
+
+if(complete){
+state="CONFIGURATION COMPLÈTE À ÉTUDIER";
+message="Les critères saisis sont réunis. Vérifie le contexte et les risques.";
 }
 
+if(trend==="Latérale"||scenario==="Forte volatilité"){
+state="PRUDENCE";
+message="Le contexte demande une observation supplémentaire.";
+}
+
+if(scenario==="Fausse cassure suspectée"){
+state="FAUSSE CASSURE À VÉRIFIER";
+message="Vérifie la clôture et la réintégration de la zone.";
+}
+
+if(scenario==="Consolidation"){
+state="CONSOLIDATION";
+message="Le marché semble évoluer dans une zone latérale selon ton observation.";
+}
+
+const entry={
+date:new Date().toLocaleString("fr-FR"),
+market,timeframe,trend,pull,reject,confirm,
+scenario,comment,state,complete
+};
+
+journal.unshift(entry);
+saveJournal();
+
+$("analysisResult").innerHTML=
+'<div class="result"><strong>'+state+'</strong><p>'+message+'</p>'+
+'<p class="muted">'+market+' · '+timeframe+'<br>'+
+trend+' · '+pull+' · '+reject+' · '+confirm+'<br>'+scenario+'</p>'+
+'<span class="tag">OBSERVATION PÉDAGOGIQUE</span></div>';
+
+$("radarState").textContent=state+" · "+market;
+$("homeState").textContent=state+" · "+market;
+$("signalResult").textContent=state+" · "+message;
+
+updateTotal();
+};
+
+window.updateSignalMarket=function(){
+const m=$("signalMarket").value;
+$("signalResult").textContent="En attente d'observations pour "+m+".";
+};
+
 function saveJournal(){
-try{localStorage.setItem("sterlingJournal",JSON.stringify(journal))}
-catch(e){alert("Stockage indisponible")}
+try{
+localStorage.setItem("sterlingJournal",JSON.stringify(journal));
+}catch(e){}
 }
+
 function escapeHTML(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
 }
+
 function renderJournal(){
-const el=document.getElementById("journalList");
-if(!journal.length){el.innerHTML='<p class="muted">Aucune observation.</p>';return}
-el.innerHTML=journal.map(x=>'<div class="item"><strong>'+escapeHTML(x.market)+'</strong> · '+escapeHTML(x.date)+'<p class="muted">'+escapeHTML(x.state)+'<br>'+escapeHTML(x.trend)+' · '+escapeHTML(x.pull)+'<br>'+escapeHTML(x.scenario)+'</p><p>'+escapeHTML(x.comment||"Sans commentaire")+'</p></div>').join("");
+if(!journal.length){
+$("journalList").innerHTML='<p class="muted">Aucune observation enregistrée.</p>';
+return;
 }
+
+$("journalList").innerHTML=journal.map(x=>
+'<div class="item"><strong>'+escapeHTML(x.market)+'</strong> · '+escapeHTML(x.date)+
+'<p class="muted">'+escapeHTML(x.state)+'<br>'+
+escapeHTML(x.timeframe)+' · '+escapeHTML(x.trend)+'<br>'+
+escapeHTML(x.scenario)+'</p>'+
+'<p>'+escapeHTML(x.comment||"Sans commentaire")+'</p></div>'
+).join("");
+}
+
 function renderStats(){
-document.getElementById("sTotal").textContent=journal.length;
-document.getElementById("sComplete").textContent=journal.filter(x=>x.complete).length;
-document.getElementById("statsInfo").textContent="Observations : "+journal.length+" · Configurations complètes : "+journal.filter(x=>x.complete).length;
+$("sTotal").textContent=journal.length;
+$("sComplete").textContent=journal.filter(x=>x.complete).length;
+$("statsInfo").textContent=
+"Observations : "+journal.length+
+" · Configurations complètes : "+
+journal.filter(x=>x.complete).length;
 }
+
 function updateTotal(){
-document.getElementById("total").textContent=journal.length;
+$("total").textContent=journal.length;
 renderStats();
 }
-function clearJournal(){
+
+window.clearJournal=function(){
 if(confirm("Effacer toutes les observations ?")){
-journal=[];saveJournal();renderJournal();updateTotal();
+journal=[];
+saveJournal();
+renderJournal();
+updateTotal();
 }
+};
+
+window.simulate=function(){
+const c=Number($("simCapital").value);
+const p=Number($("simChange").value);
+if(!Number.isFinite(c)||!Number.isFinite(p)||c<0){
+$("simResult").textContent="Valeurs invalides.";
+return;
 }
-function simulate(){
-const c=Number(document.getElementById("simCapital").value);
-const p=Number(document.getElementById("simChange").value);
 const v=c*p/100;
-document.getElementById("simResult").textContent=
-"Variation fictive : "+v.toFixed(2)+" · Valeur finale : "+(c+v).toFixed(2);
+$("simResult").textContent=
+"Variation fictive : "+v.toFixed(2)+
+" · Valeur finale : "+(c+v).toFixed(2);
+};
+
+window.enableNotifications=function(){
+if(!("Notification" in window)){
+alert("Notifications non disponibles.");
+return;
 }
-function enableNotifications(){
-if(!("Notification" in window)){alert("Notifications non disponibles");return}
-Notification.requestPermission().then(r=>alert(r==="granted"?"Autorisation accordée":"Autorisation refusée"));
-}
-window.addEventListener("resize",()=>{
-if(chart){chart.applyOptions({width:document.getElementById("liveChart").clientWidth})}
-drawRadar();
+Notification.requestPermission().then(r=>{
+alert(r==="granted"?"Autorisation accordée.":"Autorisation refusée.");
 });
+};
+
 renderRadar();
 updateTotal();
-</scr
+loadChart();
+
+})();
+</script>
+
+</body>
+  </html>
+                                   
