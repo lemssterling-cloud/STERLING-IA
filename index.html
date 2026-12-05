@@ -1,216 +1,346 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>STERLING IA Professional 5.0</title>
+<title>STERLING IA 6.0</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#07111f;color:#eaf4ff;font-family:Arial,sans-serif;padding-bottom:85px}
-header{padding:18px;background:#0c1d31;border-bottom:1px solid #16446b;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:bold;color:#38bdf8;letter-spacing:1px}
+header{background:#0c1d31;padding:17px;position:sticky;top:0;z-index:10;border-bottom:1px solid #16446b}
+.logo{font-size:24px;font-weight:bold;color:#38bdf8;letter-spacing:1px}
 .sub{font-size:10px;color:#91a9c1;margin-top:5px}
-.status{font-size:11px;color:#4ade80;margin-top:8px}
-main{padding:14px;max-width:850px;margin:auto}
+.status{color:#4ade80;font-size:11px;margin-top:8px}
+main{max-width:850px;margin:auto;padding:12px}
 .page{display:none}
 .page.active{display:block}
-h2{font-size:19px;color:#38bdf8}
-h3{font-size:15px;color:#d9edff}
-.card{background:#102238;border:1px solid #1b3e5d;border-radius:15px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.metric{background:#102a43;padding:14px;border-radius:12px}
-.metric small{color:#91a9c1}
-.metric strong{display:block;font-size:20px;margin-top:8px;color:#38bdf8}
+h2{font-size:21px;color:#38bdf8}
+h3{font-size:16px;color:#d9edff}
+.card{background:#102238;border:1px solid #1b3e5d;border-radius:15px;padding:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.metric{background:#102a43;padding:13px;border-radius:12px}
+.metric small{color:#91a9c1;font-size:11px}
+.metric strong{display:block;font-size:19px;color:#38bdf8;margin-top:7px}
 button,select,input,textarea{font:inherit}
-button{background:#087bb9;color:white;border:0;padding:12px 15px;border-radius:9px;cursor:pointer}
-button:active{opacity:.8}
+button{background:#087bb9;color:white;border:0;padding:12px;border-radius:9px;cursor:pointer}
+button:active{opacity:.7}
 .secondary{background:#1c3854}
-select,input,textarea{width:100%;background:#091827;color:white;border:1px solid #31516e;padding:12px;border-radius:9px;margin:7px 0 14px}
-label{font-size:13px;color:#b9d4ed}
-.chart{height:440px;width:100%;overflow:hidden;border-radius:12px;background:#0b1928}
-.chart iframe{width:100%;height:100%;border:0}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0c1d31;border-top:1px solid #1c4567;display:flex;justify-content:space-around;padding:9px 2px;z-index:10}
-.nav button{background:transparent;color:#a8bfd5;font-size:10px;padding:8px 3px;flex:1}
-.nav button.active{color:#38bdf8}
-.nav span{display:block;font-size:19px;margin-bottom:4px}
-.result{padding:14px;background:#0b3040;border:1px solid #17637c;border-radius:10px;margin-top:12px;line-height:1.7}
-.muted{color:#94abc0;font-size:12px;line-height:1.6}
-.item{padding:12px 0;border-bottom:1px solid #29435b}
 .danger{background:#762c35}
-footer{text-align:center;color:#7089a2;font-size:11px;padding:20px}
-/* STERLING IA 5.1 - OPTIMISATION MOBILE */
-@media (max-width: 600px) {
-  body {
-    padding: 8px !important;
-    font-size: 16px !important;
-    zoom: 1;
-  }
-
-  h1 { font-size: 27px !important; }
-  h2 { font-size: 23px !important; }
-  h3 { font-size: 19px !important; }
-
-  section, .card, .panel {
-    width: 100% !important;
-    margin: 8px 0 !important;
-    padding: 14px !important;
-  }
-
-  button {
-    min-height: 46px;
-    font-size: 16px !important;
-  }
-
-  input, select {
-    min-height: 44px;
-    font-size: 16px !important;
-  }
-
-  canvas, iframe {
-    max-width: 100% !important;
-  }
-     }</style>
+select,input,textarea{width:100%;background:#091827;color:white;border:1px solid #31516e;padding:12px;border-radius:9px;margin:7px 0 13px}
+label{font-size:13px;color:#b9d4ed}
+.muted{font-size:12px;color:#94abc0;line-height:1.6}
+.result{background:#0b3040;border:1px solid #17637c;padding:14px;border-radius:10px;margin-top:12px;line-height:1.7}
+.chart{height:440px;width:100%;border-radius:12px;overflow:hidden;background:#091827}
+.chart iframe{width:100%;height:100%;border:0}
+.item{padding:12px 0;border-bottom:1px solid #29435b}
+.tag{display:inline-block;padding:6px 9px;border-radius:7px;background:#173d55;color:#7dd3fc;font-size:11px;margin:3px}
+.good{color:#4ade80}.warn{color:#fbbf24}.bad{color:#fb7185}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0c1d31;border-top:1px solid #1c4567;display:flex;justify-content:space-around;padding:7px 2px;z-index:20}
+.nav button{background:transparent;color:#a8bfd5;font-size:10px;flex:1;padding:7px 1px}
+.nav button.active{color:#38bdf8}
+.nav span{display:block;font-size:19px;margin-bottom:3px}
+footer{text-align:center;padding:18px;color:#7089a2;font-size:10px}
+@media(max-width:600px){
+body{font-size:15px}
+h2{font-size:22px}
+button{min-height:43px}
+}
+</style>
 </head>
 <body>
 
 <header>
  <div class="logo">STERLING IA</div>
- <div class="sub">PROFESSIONAL MARKET INTELLIGENCE · VERSION 5.0</div>
- <div class="status">● PLATEFORME ACTIVE</div>
+ <div class="sub">PROFESSIONAL MARKET INTELLIGENCE · 6.0</div>
+ <div class="status">● SYSTÈME INITIALISÉ</div>
 </header>
 
 <main>
 
+<!-- ACCUEIL -->
 <section id="home" class="page active">
- <h2>Tableau de bord</h2>
- <p class="muted">Bienvenue dans ton espace Sterling IA.</p>
- <div class="grid">
-  <div class="metric"><small>Marché sélectionné</small><strong id="homeMarket">XAUUSD</strong></div>
-  <div class="metric"><small>Stratégie</small><strong>STERLING</strong></div>
-  <div class="metric"><small>Analyses enregistrées</small><strong id="total">0</strong></div>
-  <div class="metric"><small>État du système</small><strong style="color:#4ade80">ACTIF</strong></div>
- </div>
- <div class="card">
-  <h3>Marchés surveillés</h3>
-  <button onclick="setMarket('XAUUSD')">🥇 XAUUSD</button>
-  <button class="secondary" onclick="setMarket('BTCUSD')">₿ BITCOIN</button>
-  <p class="muted">Sélectionne un marché pour consulter son graphique.</p>
- </div>
- <div class="card">
-  <h3>Stratégie Sterling IA</h3>
-  <p>Tendance → Pullback → Rejet → Confirmation</p>
-  <div class="result">L'objectif est d'identifier une configuration cohérente avant toute conclusion. En l'absence de confirmation, rester en observation.</div>
- </div>
+<h2>Tableau de bord</h2>
+<p class="muted">Bienvenue dans ton centre d'intelligence de marché.</p>
+
+<div class="grid">
+ <div class="metric"><small>Marché sélectionné</small><strong id="homeMarket">XAUUSD</strong></div>
+ <div class="metric"><small>Stratégie</small><strong>STERLING</strong></div>
+ <div class="metric"><small>Observations</small><strong id="total">0</strong></div>
+ <div class="metric"><small>Radar</small><strong>ACTIF</strong></div>
+</div>
+
+<div class="card">
+<h3>Marchés surveillés</h3>
+<button onclick="setMarket('XAUUSD')">🥇 XAUUSD</button>
+<button class="secondary" onclick="setMarket('BTCUSD')">₿ BITCOIN</button>
+<p class="muted">Sélectionne un marché pour consulter son graphique.</p>
+</div>
+
+<div class="card">
+<h3>🧠 STERLING RADAR</h3>
+<p class="muted">Vue des différentes situations que le système peut rechercher.</p>
+<div id="homeRadar"></div>
+<button style="width:100%" onclick="showPage('radar')">OUVRIR LE RADAR COMPLET</button>
+</div>
+
+<div class="card">
+<h3>📡 Centre de signaux</h3>
+<div class="result">
+<strong>Surveillance des configurations</strong>
+<p class="muted">Aucune confirmation automatique disponible tant que la connexion aux données et le moteur d'analyse ne sont pas installés.</p>
+<span class="tag">MODE OBSERVATION</span>
+</div>
+<button style="width:100%" onclick="showPage('signals')">CENTRE DE SIGNAUX</button>
+</div>
+
+<div class="card">
+<h3>Stratégie Sterling</h3>
+<div class="result">
+Tendance → Pullback → Rejet → Confirmation
+<p class="muted">Une configuration incomplète reste en observation.</p>
+</div>
+</div>
 </section>
 
+<!-- MARCHÉ -->
 <section id="market" class="page">
- <h2>Marché en direct</h2>
- <label>Instrument</label>
- <select id="marketSelect" onchange="setMarket(this.value)">
-  <option value="XAUUSD">XAUUSD - OR</option>
-  <option value="BTCUSD">BTCUSD - BITCOIN</option>
- </select>
- <div class="card">
-  <h3 id="chartTitle">Graphique XAUUSD</h3>
-  <div class="chart" id="chart"></div>
-  <p class="muted">Graphique fourni par TradingView. Les cotations peuvent différer de celles de ton courtier Weltrade et être soumises à des délais.</p>
- </div>
- <div class="card">
-  <h3>Unités de temps</h3>
-  <p class="muted">Tu peux changer l'unité de temps directement dans le graphique.</p>
- </div>
+<h2>Marché en direct</h2>
+<label>Instrument</label>
+<select id="marketSelect" onchange="setMarket(this.value)">
+<option value="XAUUSD">XAUUSD - OR</option>
+<option value="BTCUSD">BTCUSD - BITCOIN</option>
+</select>
+<div class="card">
+<h3 id="chartTitle">Graphique XAUUSD</h3>
+<div class="chart" id="chart"></div>
+<p class="muted">Graphique TradingView. Les cotations dépendent de la source choisie et peuvent différer de Weltrade. Les données du graphique ne sont pas directement accessibles au moteur d'analyse de cette page.</p>
+</div>
+<div class="card">
+<h3>Unités de temps</h3>
+<p class="muted">M1, M5, M15, M30, H1, H4 et D1 sont accessibles depuis les commandes du graphique.</p>
+</div>
 </section>
 
+<!-- RADAR -->
+<section id="radar" class="page">
+<h2>Radar intelligent</h2>
+<p class="muted">Les scénarios que Sterling surveille ou que tu peux identifier pendant ton observation.</p>
+<div id="radarList"></div>
+<div class="card">
+<h3>État du radar</h3>
+<p class="muted">Le radar présente les catégories de scénarios. Il ne prétend pas détecter automatiquement un événement sans données de chandeliers connectées.</p>
+</div>
+</section>
+
+<!-- SIGNAUX -->
+<section id="signals" class="page">
+<h2>Centre de signaux</h2>
+<div class="card">
+<h3>Marché surveillé</h3>
+<select id="signalMarket" onchange="document.getElementById('signalTitle').textContent=this.value">
+<option>XAUUSD</option>
+<option>BTCUSD</option>
+</select>
+<h3 id="signalTitle">XAUUSD</h3>
+<div class="result">
+<strong class="warn">EN ATTENTE DE DONNÉES</strong>
+<p class="muted">Aucun signal automatique n'est confirmé. Une analyse fiable exige des données de marché exploitables.</p>
+</div>
+<h3>États possibles</h3>
+<p><span class="tag">SURVEILLER</span> Configuration en formation.</p>
+<p><span class="tag">ATTENDRE</span> Confirmation insuffisante.</p>
+<p><span class="tag">NON CONFIRMÉ</span> Conditions contradictoires.</p>
+<p><span class="tag">AUCUNE CONFIGURATION</span> Pas de situation exploitable.</p>
+</div>
+<div class="card">
+<h3>Historique des observations</h3>
+<p class="muted">Consulte le journal pour retrouver les analyses enregistrées.</p>
+<button onclick="showPage('journal')">OUVRIR LE JOURNAL</button>
+</div>
+</section>
+
+<!-- ANALYSE -->
 <section id="analysis" class="page">
- <h2>Analyse intelligente 5.0</h2>
- <div class="card">
-  <label>Marché</label>
-  <select id="aMarket">
-   <option>XAUUSD</option>
-   <option>BTCUSD</option>
-  </select>
-  <label>Tendance observée</label>
-  <select id="trend">
-   <option value="Haussière">Haussière</option>
-   <option value="Baissière">Baissière</option>
-   <option value="Latérale">Latérale</option>
-   <option value="Indéterminée">Indéterminée</option>
-  </select>
-  <label>Pullback</label>
-  <select id="pullback">
-   <option value="Observé">Observé</option>
-   <option value="Non observé">Non observé</option>
-  </select>
-  <label>Rejet de zone</label>
-  <select id="rejection">
-   <option value="Confirmé">Confirmé</option>
-   <option value="Non confirmé">Non confirmé</option>
-  </select>
-  <label>Confirmation</label>
-  <select id="confirmation">
-   <option value="Confirmée">Confirmée</option>
-   <option value="Absente">Absente</option>
-  </select>
-  <label>Commentaire personnel</label>
-  <textarea id="comment" rows="3" placeholder="Décris ce que tu observes..."></textarea>
-  <button style="width:100%" onclick="analyze()">🧠 ANALYSER</button>
-  <div id="analysisResult"></div>
- </div>
+<h2>Analyse intelligente Sterling</h2>
+<div class="card">
+<label>Marché</label>
+<select id="aMarket">
+<option>XAUUSD</option>
+<option>BTCUSD</option>
+</select>
+
+<label>Unité de temps</label>
+<select id="timeframe">
+<option>M5</option><option>M15</option>
+<option>M30</option><option>H1</option>
+<option>H4</option><option>D1</option>
+</select>
+
+<label>Tendance observée</label>
+<select id="trend">
+<option>Haussière</option>
+<option>Baissière</option>
+<option>Latérale</option>
+<option>Indéterminée</option>
+</select>
+
+<label>Pullback</label>
+<select id="pullback">
+<option>Observé</option>
+<option>Non observé</option>
+</select>
+
+<label>Rejet de zone</label>
+<select id="rejection">
+<option>Confirmé</option>
+<option>Non confirmé</option>
+</select>
+
+<label>Confirmation</label>
+<select id="confirmation">
+<option>Confirmée</option>
+<option>Absente</option>
+</select>
+
+<label>Situation complémentaire</label>
+<select id="scenario">
+<option>Normale</option>
+<option>Fausse cassure suspectée</option>
+<option>Consolidation</option>
+<option>Forte volatilité</option>
+<option>Retournement possible</option>
+<option>Zone de résistance</option>
+<option>Zone de support</option>
+</select>
+
+<label>Commentaire</label>
+<textarea id="comment" rows="3" placeholder="Décris tes observations..."></textarea>
+
+<button style="width:100%" onclick="analyze()">🧠 LANCER L'ANALYSE</button>
+<div id="analysisResult"></div>
+</div>
 </section>
 
+<!-- INDICATEURS -->
+<section id="indicators" class="page">
+<h2>Indicateurs techniques</h2>
+<div class="card">
+<h3>EMA 20 / 50 / 200</h3>
+<p class="muted">Ces moyennes permettent d'étudier la direction générale du marché et les croisements de tendances.</p>
+<span class="tag">EMA 20</span><span class="tag">EMA 50</span><span class="tag">EMA 200</span>
+</div>
+<div class="card">
+<h3>RSI</h3>
+<p class="muted">Indicateur de momentum. Les seuils 30 et 70 sont des repères, pas des garanties de retournement.</p>
+</div>
+<div class="card">
+<h3>MACD</h3>
+<p class="muted">Étude du momentum et des croisements de lignes.</p>
+</div>
+<div class="card">
+<h3>ATR</h3>
+<p class="muted">Mesure de volatilité et d'amplitude des mouvements.</p>
+</div>
+<p class="muted">Les indicateurs sont ici présentés comme outils pédagogiques. Leur calcul automatique nécessite des chandeliers accessibles via une API.</p>
+</section>
+
+<!-- RISQUE ET SIMULATION -->
+<section id="risk" class="page">
+<h2>Laboratoire de simulation</h2>
+<div class="card">
+<h3>Simulation de scénario</h3>
+<label>Capital fictif</label>
+<input type="number" id="simCapital" value="1000" min="0">
+<label>Variation hypothétique (%)</label>
+<input type="number" id="simChange" value="1" step="0.1">
+<button style="width:100%" onclick="simulate()">CALCULER LA SIMULATION</button>
+<div id="simResult" class="result">Aucune simulation effectuée.</div>
+</div>
+<div class="card">
+<h3>Rappel sur le risque</h3>
+<p class="muted">Une simulation ne prédit pas le marché et ne constitue pas une instruction de transaction. Les pertes comme les gains sont possibles.</p>
+</div>
+</section>
+
+<!-- JOURNAL -->
 <section id="journal" class="page">
- <h2>Journal d'observation</h2>
- <div class="card">
-  <p class="muted">Tes analyses enregistrées sur cet appareil.</p>
-  <div id="journalList"></div>
-  <button class="danger" onclick="clearJournal()">Effacer le journal</button>
- </div>
+<h2>Journal d'observation</h2>
+<div class="card">
+<div id="journalList"></div>
+<button class="danger" onclick="clearJournal()">EFFACER LE JOURNAL</button>
+</div>
 </section>
 
+<!-- STATS -->
 <section id="stats" class="page">
- <h2>Statistiques</h2>
- <div class="grid">
-  <div class="metric"><small>Total observations</small><strong id="sTotal">0</strong></div>
-  <div class="metric"><small>Configurations complètes</small><strong id="sComplete">0</strong></div>
- </div>
- <div class="card">
-  <h3>À propos des statistiques</h3>
-  <p class="muted">Ces chiffres mesurent tes observations enregistrées. Ils ne représentent pas un taux de réussite ni une rentabilité de trading.</p>
- </div>
+<h2>Statistiques</h2>
+<div class="grid">
+<div class="metric"><small>Observations</small><strong id="sTotal">0</strong></div>
+<div class="metric"><small>Complètes</small><strong id="sComplete">0</strong></div>
+</div>
+<div class="card">
+<h3>Progression</h3>
+<div id="statsInfo" class="muted"></div>
+<p class="muted">Le nombre de configurations complètes ne représente pas un taux de réussite financier.</p>
+</div>
 </section>
 
+<!-- PARAMÈTRES -->
 <section id="settings" class="page">
- <h2>Paramètres</h2>
- <div class="card">
-  <h3>STERLING IA</h3>
-  <p>Version Professional 5.0</p>
-  <p class="muted">Application web monopage conçue pour Android.</p>
-  <button class="secondary" onclick="showPage('home')">Retour à l'accueil</button>
- </div>
- <div class="card">
-  <h3>Protection des données</h3>
-  <p class="muted">Le journal est enregistré dans le stockage local du navigateur. Il peut être perdu si les données du navigateur sont effacées.</p>
- </div>
+<h2>Paramètres</h2>
+<div class="card">
+<h3>STERLING IA 6.0</h3>
+<p>Plateforme d'observation des marchés.</p>
+<p class="muted">Compatible Android et navigateur mobile.</p>
+</div>
+<div class="card">
+<h3>Notifications</h3>
+<button onclick="enableNotifications()">ACTIVER LES NOTIFICATIONS</button>
+<p class="muted">Les notifications ne fonctionnent que si le navigateur les prend en charge et si l'autorisation est accordée.</p>
+</div>
+<div class="card">
+<h3>Actualisation</h3>
+<p class="muted">Le graphique est fourni par TradingView. Les autres modules utilisent les observations saisies localement.</p>
+</div>
+<div class="card">
+<h3>Protection des données</h3>
+<p class="muted">Les observations sont conservées dans le stockage local du navigateur.</p>
+</div>
 </section>
 
 </main>
 
 <nav class="nav">
- <button class="active" onclick="showPage('home',this)"><span>⌂</span>Accueil</button>
- <button onclick="showPage('market',this)"><span>📈</span>Marché</button>
- <button onclick="showPage('analysis',this)"><span>🧠</span>Analyse</button>
- <button onclick="showPage('journal',this)"><span>📒</span>Journal</button>
- <button onclick="showPage('stats',this)"><span>📊</span>Stats</button>
- <button onclick="showPage('settings',this)"><span>⚙️</span>Réglages</button>
+<button class="active" onclick="showPage('home',this)"><span>⌂</span>Accueil</button>
+<button onclick="showPage('market',this)"><span>📈</span>Marché</button>
+<button onclick="showPage('radar',this)"><span>🎯</span>Radar</button>
+<button onclick="showPage('signals',this)"><span>📡</span>Signaux</button>
+<button onclick="showPage('analysis',this)"><span>🧠</span>Analyse</button>
+<button onclick="showPage('settings',this)"><span>⚙️</span>Plus</button>
 </nav>
 
-<footer>STERLING IA © 2026 · PROFESSIONAL MARKET OBSERVATION</footer>
+<footer>STERLING IA © 2026 · PROFESSIONAL 6.0</footer>
 
 <script>
 let currentMarket="XAUUSD";
-let journal=JSON.parse(localStorage.getItem("sterlingJournal")||"[]");
+let journal=[];
+try{
+ journal=JSON.parse(localStorage.getItem("sterlingJournal")||"[]");
+ if(!Array.isArray(journal))journal=[];
+}catch(e){journal=[]}
+
+const scenarios=[
+["Tendance haussière","Progression des prix vers le haut.","trending-up"],
+["Tendance baissière","Pression vendeuse et progression vers le bas.","trending-down"],
+["Pullback","Retour temporaire vers une zone de tendance.","activity"],
+["Fausse cassure","Sortie d'une zone suivie d'une réintégration possible.","alert-triangle"],
+["Cassure","Sortie d'une zone de consolidation à confirmer.","chart"],
+["Retournement","Changement potentiel de direction.","refresh"],
+["Consolidation","Prix évoluant dans une zone latérale.","move"],
+["Forte volatilité","Amplitude importante des variations.","zap"],
+["Absence de configuration","Aucune configuration claire identifiée.","eye"]
+];
 
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -233,39 +363,113 @@ function setMarket(m){
 function loadChart(){
  const symbol=currentMarket==="XAUUSD"?"OANDA:XAUUSD":"BITSTAMP:BTCUSD";
  const url="https://s.tradingview.com/widgetembed/?frameElementId=sterlingchart&symbol="+symbol+"&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=%230b1928&theme=dark&style=1&timezone=Etc%2FUTC&locale=fr";
- document.getElementById("chart").innerHTML='<iframe title="Graphique de marché" src="'+url+'" allowfullscreen></iframe>';
+ document.getElementById("chart").innerHTML=
+ '<iframe title="Graphique TradingView" src="'+url+'" allowfullscreen loading="lazy"></iframe>';
+}
+
+function renderRadar(){
+ const html=scenarios.map(s=>
+ '<div class="item"><strong>'+s[0]+'</strong><p class="muted">'+s[1]+'</p><span class="tag">SCÉNARIO À SURVEILLER</span></div>'
+ ).join("");
+ document.getElementById("radarList").innerHTML=html;
+ document.getElementById("homeRadar").innerHTML=scenarios.slice(0,4).map(s=>
+ '<div class="item"><strong>'+s[0]+'</strong><p class="muted">'+s[1]+'</p></div>'
+ ).join("");
 }
 
 function analyze(){
  const market=document.getElementById("aMarket").value;
+ const timeframe=document.getElementById("timeframe").value;
  const trend=document.getElementById("trend").value;
  const pull=document.getElementById("pullback").value;
  const reject=document.getElementById("rejection").value;
  const confirm=document.getElementById("confirmation").value;
+ const scenario=document.getElementById("scenario").value;
  const comment=document.getElementById("comment").value;
- let complete=trend!=="Indéterminée"&&pull==="Observé"&&reject==="Confirmé"&&confirm==="Confirmée";
- let message=complete?
- "Configuration pédagogique complète : les quatre éléments sont observés. Vérifie encore le contexte et les risques.":
- "Configuration incomplète : certains éléments manquent. Continue l'observation et attends une confirmation claire.";
- document.getElementById("analysisResult").innerHTML='<div class="result"><strong>'+(complete?"Configuration complète":"Observation en attente")+'</strong><p>'+message+'</p><p class="muted">Tendance : '+trend+'<br>Pullback : '+pull+'<br>Rejet : '+reject+'<br>Confirmation : '+confirm+'</p></div>';
- journal.unshift({date:new Date().toLocaleString("fr-FR"),market,trend,pull,reject,confirm,comment,complete});
- localStorage.setItem("sterlingJournal",JSON.stringify(journal));
+
+ const complete=trend!=="Indéterminée" &&
+ pull==="Observé" && reject==="Confirmé" &&
+ confirm==="Confirmée";
+
+ let state="OBSERVATION EN ATTENTE";
+ let message="Les éléments ne sont pas tous réunis. Continue l'observation.";
+
+ if(complete){
+ state="CONFIGURATION COMPLÈTE À ÉTUDIER";
+ message="Les éléments de la stratégie Sterling ont été renseignés comme confirmés. Vérifie le contexte, les données et les risques.";
+ }
+
+ if(trend==="Latérale" || scenario==="Forte volatilité"){
+ state="PRUDENCE";
+ message="Le contexte demande une observation supplémentaire. La stratégie peut être moins adaptée.";
+ }
+
+ if(scenario==="Fausse cassure suspectée"){
+ state="FAUSSE CASSURE À VÉRIFIER";
+ message="Une réintégration de la zone doit être vérifiée avant de conclure.";
+ }
+
+ if(scenario==="Absence de configuration"){
+ state="AUCUNE CONFIGURATION";
+ message="Aucune situation claire à étudier.";
+ }
+
+ const entry={
+ date:new Date().toLocaleString("fr-FR"),
+ market,timeframe,trend,pull,reject,confirm,
+ scenario,comment,state,complete
+ };
+
+ journal.unshift(entry);
+ saveJournal();
+
+ document.getElementById("analysisResult").innerHTML=
+ '<div class="result"><strong>'+state+'</strong><p>'+message+'</p>'+
+ '<p class="muted">Marché : '+market+'<br>Unité : '+timeframe+
+ '<br>Tendance : '+trend+'<br>Pullback : '+pull+
+ '<br>Rejet : '+reject+'<br>Confirmation : '+confirm+
+ '<br>Scénario : '+scenario+'</p>'+
+ '<span class="tag">OBSERVATION PÉDAGOGIQUE</span></div>';
+
  updateTotal();
+}
+
+function saveJournal(){
+ try{localStorage.setItem("sterlingJournal",JSON.stringify(journal))}
+ catch(e){alert("Stockage plein. Certaines observations n'ont pas été sauvegardées.")}
+}
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
 function renderJournal(){
  const el=document.getElementById("journalList");
- if(!journal.length){el.innerHTML="<p class='muted'>Aucune observation enregistrée.</p>";return;}
- el.innerHTML=journal.map(x=>'<div class="item"><strong>'+escapeHTML(x.market)+'</strong> · '+escapeHTML(x.date)+'<p class="muted">Tendance : '+escapeHTML(x.trend)+'<br>Pullback : '+escapeHTML(x.pull)+'<br>Rejet : '+escapeHTML(x.reject)+'<br>Confirmation : '+escapeHTML(x.confirm)+'</p><p>'+escapeHTML(x.comment||"Sans commentaire")+'</p></div>').join("");
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ if(!journal.length){
+ el.innerHTML='<p class="muted">Aucune observation enregistrée.</p>';
+ return;
+ }
+ el.innerHTML=journal.map(x=>
+ '<div class="item"><strong>'+escapeHTML(x.market)+'</strong> · '+escapeHTML(x.date)+
+ '<p class="muted">'+escapeHTML(x.state)+'<br>'+
+ 'Unité : '+escapeHTML(x.timeframe)+'<br>'+
+ 'Tendance : '+escapeHTML(x.trend)+'<br>'+
+ 'Pullback : '+escapeHTML(x.pull)+'<br>'+
+ 'Rejet : '+escapeHTML(x.reject)+'<br>'+
+ 'Confirmation : '+escapeHTML(x.confirm)+'<br>'+
+ 'Scénario : '+escapeHTML(x.scenario)+'</p>'+
+ '<p>'+escapeHTML(x.comment||"Sans commentaire")+'</p></div>'
+ ).join("");
 }
 
 function renderStats(){
  document.getElementById("sTotal").textContent=journal.length;
  document.getElementById("sComplete").textContent=journal.filter(x=>x.complete).length;
+ document.getElementById("statsInfo").textContent=
+ "Tu as enregistré "+journal.length+" observation(s), dont "+
+ journal.filter(x=>x.complete).length+" configuration(s) complètes.";
 }
 
 function updateTotal(){
@@ -276,15 +480,40 @@ function updateTotal(){
 function clearJournal(){
  if(confirm("Effacer toutes les observations ?")){
  journal=[];
- localStorage.setItem("sterlingJournal","[]");
+ saveJournal();
  renderJournal();
  updateTotal();
  }
 }
 
+function simulate(){
+ const capital=Number(document.getElementById("simCapital").value);
+ const change=Number(document.getElementById("simChange").value);
+ const out=document.getElementById("simResult");
+ if(!Number.isFinite(capital)||!Number.isFinite(change)||capital<0){
+ out.textContent="Entre des valeurs valides.";
+ return;
+ }
+ const variation=capital*change/100;
+ out.innerHTML="Capital fictif initial : "+capital.toFixed(2)+
+ "<br>Variation hypothétique : "+variation.toFixed(2)+
+ "<br>Valeur finale simulée : "+(capital+variation).toFixed(2);
+}
+
+function enableNotifications(){
+ if(!("Notification" in window)){
+ alert("Les notifications ne sont pas prises en charge par ce navigateur.");
+ return;
+ }
+ Notification.requestPermission().then(result=>{
+ alert(result==="granted"?"Autorisation accordée.":"Autorisation non accordée.");
+ });
+}
+
+renderRadar();
 updateTotal();
 loadChart();
 </script>
 </body>
-   </html>
-   
+  </html>
+  
