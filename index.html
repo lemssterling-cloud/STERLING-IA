@@ -1,509 +1,644 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07111f">
-<title>STERLING IA 9.2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>STERLING IA</title>
 <style>
-*{box-sizing:border-box}
 :root{
---bg:#07111f;--panel:#101e30;--panel2:#14263b;
---line:#233951;--text:#eef5ff;--muted:#91a6bd;
---blue:#38a5ff;--green:#16d69a;--red:#ff6378;
---gold:#ffc45c;
+ --bg:#101827;
+ --panel:#172235;
+ --surface:#202e42;
+ --text:#f2f5fa;
+ --muted:#9baabd;
+ --accent:#42c7f5;
+ --border:#2b394d;
 }
+body.light{
+ --bg:#f5f7fb;
+ --panel:#ffffff;
+ --surface:#edf1f7;
+ --text:#172033;
+ --muted:#65738a;
+ --accent:#078fc7;
+ --border:#dce3ed;
+}
+*{box-sizing:border-box}
 body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;padding-bottom:85px;
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ height:100dvh;
+ overflow:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{
+ height:100dvh;
+ display:flex;
+ flex-direction:column;
 }
 header{
-padding:20px 16px 14px;
-background:linear-gradient(135deg,#102c49,#07111f);
-border-bottom:1px solid var(--line);
+ height:60px;
+ display:flex;
+ align-items:center;
+ padding:0 15px;
+ gap:15px;
+ border-bottom:1px solid var(--border);
+ background:var(--bg);
+ flex-shrink:0;
 }
-.brand{font-size:23px;font-weight:900;letter-spacing:1px}
-.brand span{color:var(--blue)}
-.subtitle{color:var(--muted);font-size:12px;margin-top:5px}
-.status{font-size:11px;color:var(--green);margin-top:10px}
-main{padding:14px;max-width:850px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h2{font-size:19px;margin:8px 0 14px}
-h3{font-size:15px;margin:0 0 10px}
-p{line-height:1.5}
-.muted{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{
-background:var(--panel);border:1px solid var(--line);
-border-radius:15px;padding:15px;margin-bottom:12px;
-min-width:0;
+.brand{
+ font-size:18px;
+ font-weight:800;
+ letter-spacing:.5px;
 }
-.metric{font-size:21px;font-weight:800;margin:8px 0}
-.blue{color:var(--blue)}.green{color:var(--green)}
-.red{color:var(--red)}.gold{color:var(--gold)}
-button{
-border:0;border-radius:11px;padding:13px 15px;
-font-weight:700;font-size:13px;cursor:pointer;
-background:var(--blue);color:#041321;
+.brand span{color:var(--accent)}
+.header-actions{
+ margin-left:auto;
+ display:flex;
+ gap:17px;
+ align-items:center;
 }
-button:active{transform:scale(.98)}
-button.secondary{
-background:var(--panel2);color:var(--text);
-border:1px solid var(--line)
+.icon-btn{
+ border:0;
+ background:none;
+ color:var(--text);
+ font-size:25px;
+ padding:5px;
 }
-button.greenbtn{background:var(--green);color:#032018}
-button.full{width:100%;margin-top:8px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-nav{
-position:fixed;bottom:0;left:0;right:0;z-index:20;
-display:flex;overflow-x:auto;background:#0b1929;
-border-top:1px solid var(--line);
-padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+.icon-btn:active{opacity:.6}
+main{
+ flex:1;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
 }
-nav button{
-flex:1;min-width:68px;background:transparent;color:var(--muted);
-padding:9px 5px;font-size:10px;border-radius:9px;
+.welcome{
+ margin:auto;
+ width:100%;
+ max-width:650px;
+ padding:25px 22px;
+ text-align:center;
 }
-nav button.active{background:#193553;color:var(--blue)}
-input,select,textarea{
-width:100%;padding:12px;background:#091726;
-color:var(--text);border:1px solid var(--line);
-border-radius:10px;margin:7px 0 12px;font-size:14px;
+.logo{
+ width:66px;
+ height:66px;
+ border-radius:22px;
+ background:linear-gradient(135deg,#153e60,#087ba8);
+ display:grid;
+ place-items:center;
+ margin:0 auto 20px;
+ font-size:32px;
+ box-shadow:0 0 35px #16a9e933;
 }
-label{font-size:12px;color:var(--muted)}
-.result{
-padding:12px;border-radius:10px;background:#091726;
-border:1px solid var(--line);margin-top:9px;
-font-size:13px;line-height:1.5;
+.welcome h1{font-size:27px;margin:8px}
+.welcome p{color:var(--muted);font-size:14px}
+.messages{
+ width:100%;
+ max-width:760px;
+ margin:auto;
+ padding:18px 15px;
 }
-.pill{
-display:inline-block;padding:5px 9px;border-radius:20px;
-font-size:11px;background:#193553;color:var(--blue);
+.message{
+ margin:17px 0;
+ display:flex;
+ gap:10px;
+ align-items:flex-start;
 }
-.chartbox{height:360px;overflow:hidden;border-radius:12px}
-iframe{width:100%;height:100%;border:0}
-ul{padding-left:19px;line-height:1.7}
-footer{text-align:center;color:var(--muted);font-size:10px;padding:20px}
-@media(min-width:650px){
-main{padding:22px}
-.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.avatar{
+ width:33px;
+ height:33px;
+ flex-shrink:0;
+ border-radius:12px;
+ background:var(--surface);
+ display:grid;
+ place-items:center;
+}
+.message-content{
+ line-height:1.65;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+.message.user{justify-content:flex-end}
+.message.user .message-content{
+ background:var(--surface);
+ padding:12px 15px;
+ border-radius:18px;
+ max-width:85%;
+}
+.message.assistant .message-content{
+ flex:1;
+ padding:5px 2px;
+}
+.message-content strong{color:var(--accent)}
+.message-content .muted{
+ color:var(--muted);
+ font-size:12px;
+}
+.composer-area{
+ width:100%;
+ padding:10px 13px 17px;
+ background:var(--bg);
+ flex-shrink:0;
+}
+.composer{
+ max-width:760px;
+ margin:auto;
+ border:1px solid var(--border);
+ border-radius:23px;
+ background:var(--panel);
+ padding:10px 12px;
+ display:flex;
+ align-items:flex-end;
+ gap:9px;
+ box-shadow:0 5px 25px #00000012;
+}
+.composer input{
+ flex:1;
+ min-width:0;
+ background:transparent;
+ border:0;
+ outline:0;
+ color:var(--text);
+ padding:9px 3px;
+ font-size:14px;
+}
+.send{
+ width:39px;
+ height:39px;
+ border:0;
+ border-radius:50%;
+ background:var(--accent);
+ color:#07111c;
+ font-size:20px;
+ font-weight:bold;
+}
+.bottom-note{
+ text-align:center;
+ font-size:10px;
+ color:var(--muted);
+ padding-top:9px;
+}
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:10;
+ display:none;
+}
+.overlay.show{display:block}
+.drawer{
+ position:absolute;
+ left:0;
+ top:0;
+ bottom:0;
+ width:min(310px,85%);
+ background:var(--panel);
+ padding:18px;
+ display:flex;
+ flex-direction:column;
+}
+.drawer-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:20px;
+ font-weight:bold;
+}
+.drawer button,.menu button{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:12px;
+ background:transparent;
+ color:var(--text);
+ text-align:left;
+ font-size:14px;
+}
+.drawer button:active,.menu button:active{
+ background:var(--surface);
+}
+.history-label{
+ font-size:11px;
+ color:var(--muted);
+ margin:22px 5px 10px;
+}
+.history-item{
+ display:flex;
+ align-items:center;
+ gap:5px;
+}
+.history-item button:first-child{
+ flex:1;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.delete-chat{
+ width:35px!important;
+ text-align:center!important;
+ padding:8px!important;
+ color:#e77!important;
+}
+.drawer-footer{
+ margin-top:auto;
+ border-top:1px solid var(--border);
+ padding-top:12px;
+ color:var(--muted);
+ font-size:12px;
+}
+.menu{
+ position:fixed;
+ top:55px;
+ right:9px;
+ width:230px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:9px;
+ z-index:20;
+ box-shadow:0 12px 35px #0005;
+ display:none;
+}
+.menu.show{display:block}
+.menu-title{
+ padding:10px;
+ color:var(--muted);
+ font-size:12px;
+}
+.menu button{
+ display:flex;
+ gap:12px;
+ align-items:center;
+}
+.settings{
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:var(--bg);
+ display:none;
+ flex-direction:column;
+}
+.settings.show{display:flex}
+.settings-header{
+ display:flex;
+ align-items:center;
+ padding:17px;
+ gap:15px;
+ border-bottom:1px solid var(--border);
+}
+.settings-content{
+ padding:20px;
+ max-width:600px;
+ width:100%;
+ margin:auto;
+}
+.setting-row{
+ padding:17px 0;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.setting-row small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+}
+select{
+ background:var(--surface);
+ color:var(--text);
+ border:1px solid var(--border);
+ padding:9px;
+ border-radius:10px;
+}
+.market-card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:14px;
+ margin:12px 0;
+}
+.market-card h3{margin:0 0 8px}
+@media(min-width:700px){
+ .welcome{padding:45px}
+ header{padding:0 25px}
 }
 </style>
 </head>
+
 <body>
+<div class="app">
 
 <header>
- <div class="brand">STERLING <span>IA</span></div>
- <div class="subtitle">CENTRE D'OBSERVATION DES MARCHÉS</div>
- <div class="status" id="connectionStatus">● Initialisation du système...</div>
+<button class="icon-btn" onclick="toggleDrawer()">☰</button>
+<div class="brand">STERLING <span>IA</span></div>
+<div class="header-actions">
+<button class="icon-btn" onclick="newChat()" title="Nouvelle conversation">✎</button>
+<button class="icon-btn" onclick="toggleMenu()" title="Paramètres">⋮</button>
+</div>
 </header>
 
-<main>
-
-<!-- TABLEAU DE BORD -->
-<section class="page active" id="home">
- <h2>Tableau de bord</h2>
- <div class="grid">
-  <div class="card">
-   <div class="muted">Bitcoin BTC/USDT</div>
-   <div class="metric blue" id="btcPrice">Chargement...</div>
-   <div class="muted" id="btcChange">Variation 24 h : --</div>
-  </div>
-  <div class="card">
-   <div class="muted">Or XAUUSD</div>
-   <div class="metric gold">Graphique live</div>
-   <div class="muted">Source : TradingView</div>
-  </div>
-  <div class="card">
-   <div class="muted">Radar BTC</div>
-   <div class="metric" id="homeBtcTrend">--</div>
-   <div class="muted" id="homeBtcDetail">En attente des données</div>
-  </div>
-  <div class="card">
-   <div class="muted">Observations enregistrées</div>
-   <div class="metric" id="journalCount">0</div>
-   <div class="muted">Journal Sterling IA</div>
-  </div>
- </div>
-
- <div class="card">
-  <h3>Super IA</h3>
-  <p class="muted">Analyse pédagogique des données disponibles et des scénarios possibles.</p>
-  <button class="full greenbtn" onclick="showPage('superIA')">OUVRIR SUPER IA</button>
- </div>
-
- <div class="card">
-  <h3>Dernière actualisation</h3>
-  <div id="lastUpdate" class="muted">En attente...</div>
-  <button class="full secondary" onclick="refreshAll()">Actualiser les données</button>
- </div>
+<main id="main">
+<section class="welcome" id="welcome">
+<div class="logo">✦</div>
+<h1>STERLING IA</h1>
+<p id="welcomeText">Comment puis-je t'aider aujourd'hui ?</p>
 </section>
-
-<!-- SUPER IA -->
-<section class="page" id="superIA">
- <h2>SUPER IA</h2>
- <div class="card">
-  <span class="pill">MOTEUR D'ANALYSE</span>
-  <h3 style="margin-top:12px">Analyse automatique</h3>
-  <p class="muted">Le système observe les tendances, les variations et les zones techniques. Il présente des scénarios éducatifs, pas des ordres de trading.</p>
-  <button class="full greenbtn" id="superButton" onclick="runSuperAI()">LANCER L'ANALYSE</button>
-  <div class="result" id="superStatus">Le système est prêt.</div>
- </div>
- <div class="card">
-  <h3>Bitcoin</h3>
-  <div id="superBTC" class="result">En attente d'analyse.</div>
- </div>
- <div class="card">
-  <h3>Or</h3>
-  <div id="superGOLD" class="result">Consulte le graphique TradingView pour les données de l'or.</div>
- </div>
- <div class="card">
-  <h3>Résumé général</h3>
-  <div id="superGlobal" class="result">Lance l'analyse pour afficher le résumé.</div>
- </div>
-</section>
-
-<!-- MARCHÉS -->
-<section class="page" id="market">
- <h2>Marchés en direct</h2>
- <div class="card">
-  <h3>Bitcoin BTC/USD</h3>
-  <div class="chartbox">
-   <iframe title="Graphique Bitcoin" src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0b1929&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1"></iframe>
-  </div>
- </div>
- <div class="card">
-  <h3>Or XAU/USD</h3>
-  <div class="chartbox">
-   <iframe title="Graphique Or" src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0b1929&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1"></iframe>
-  </div>
- </div>
-</section>
-
-<!-- RADAR -->
-<section class="page" id="radar">
- <h2>Radar du marché</h2>
- <div class="card">
-  <h3>Radar Bitcoin</h3>
-  <div class="metric blue" id="radarBtcTrend">--</div>
-  <div class="result" id="radarBtcText">En attente des données.</div>
-  <p class="muted">Zone technique estimée à partir des dernières bougies disponibles. Ce n'est pas une prévision garantie.</p>
- </div>
- <div class="card">
-  <h3>Radar Or</h3>
-  <div class="result">Ouvre le graphique XAU/USD pour observer les supports, résistances et mouvements du marché.</div>
-  <button class="full secondary" onclick="showPage('market')">Voir le graphique de l'or</button>
- </div>
-</section>
-
-<!-- SCÉNARIOS -->
-<section class="page" id="signals">
- <h2>Scénarios possibles</h2>
- <div class="card">
-  <h3>Bitcoin</h3>
-  <div id="btcScenario" class="result">En attente des données.</div>
- </div>
- <div class="card">
-  <h3>Or</h3>
-  <div class="result">Observe la réaction du prix autour des zones techniques sur le graphique XAU/USD.</div>
- </div>
- <div class="card">
-  <h3>Comment lire les scénarios ?</h3>
-  <ul class="muted">
-   <li>Haussier : le prix montre une progression.</li>
-   <li>Baissier : le prix montre une baisse.</li>
-   <li>Neutre : les informations sont insuffisantes ou contradictoires.</li>
-  </ul>
- </div>
-</section>
-
-<!-- ANALYSE -->
-<section class="page" id="analysis">
- <h2>Analyse manuelle</h2>
- <div class="card">
-  <label>Marché observé</label>
-  <select id="aMarket">
-   <option>Bitcoin</option><option>Or XAUUSD</option>
-  </select>
-  <label>Unité de temps</label>
-  <select id="aTime">
-   <option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option>
-  </select>
-  <label>Tendance observée</label>
-  <select id="aTrend">
-   <option>Haussière</option><option>Baissière</option><option>Latérale</option>
-  </select>
-  <label>Un pullback est-il visible ?</label>
-  <select id="aPullback">
-   <option>Oui</option><option>Non</option><option>Incertain</option>
-  </select>
-  <label>Confirmation observée</label>
-  <select id="aConfirm">
-   <option>Oui</option><option>Non</option><option>En attente</option>
-  </select>
-  <label>Notes personnelles</label>
-  <textarea id="aNotes" rows="3" placeholder="Décris ce que tu observes..."></textarea>
-  <button class="full" onclick="saveObservation()">Enregistrer l'observation</button>
- </div>
-</section>
-
-<!-- JOURNAL -->
-<section class="page" id="journal">
- <h2>Journal d'observation</h2>
- <div class="card">
-  <div class="muted">Historique de tes observations</div>
-  <div id="journalList"></div>
-  <button class="full secondary" onclick="clearJournal()">Effacer le journal</button>
- </div>
-</section>
-
-<!-- PARAMÈTRES -->
-<section class="page" id="settings">
- <h2>Paramètres</h2>
- <div class="card">
-  <h3>STERLING IA 9.2</h3>
-  <p class="muted">Version mobile du tableau de bord.</p>
-  <button class="full" onclick="refreshAll()">Actualiser les données</button>
-  <button class="full secondary" onclick="showPage('superIA')">Ouvrir Super IA</button>
-  <button class="full secondary" onclick="showPage('market')">Ouvrir les graphiques</button>
- </div>
- <div class="card">
-  <h3>Sources de données</h3>
-  <p class="muted">Bitcoin : API publique Binance.</p>
-  <p class="muted">Or : graphique TradingView OANDA XAU/USD.</p>
-  <p class="muted">La disponibilité des données dépend de la connexion et des services externes.</p>
- </div>
- <div class="card">
-  <h3>À propos</h3>
-  <p class="muted">Sterling IA est un outil d'observation et d'apprentissage. Les scénarios ne garantissent pas les mouvements futurs du marché et ne constituent pas des recommandations financières.</p>
- </div>
-</section>
-
-<footer>STERLING IA · Observation intelligente des marchés</footer>
+<section class="messages" id="messages"></section>
 </main>
 
-<nav>
- <button class="active" data-page="home" onclick="showPage('home')">⌂<br>Accueil</button>
- <button data-page="market" onclick="showPage('market')">▤<br>Marchés</button>
- <button data-page="radar" onclick="showPage('radar')">◎<br>Radar</button>
- <button data-page="signals" onclick="showPage('signals')">◈<br>Scénarios</button>
- <button data-page="analysis" onclick="showPage('analysis')">⌁<br>Analyse</button>
- <button data-page="journal" onclick="showPage('journal')">▣<br>Journal</button>
- <button data-page="settings" onclick="showPage('settings')">⚙<br>Réglages</button>
-</nav>
+<div class="composer-area">
+<div class="composer">
+<input id="prompt" placeholder="Message à Sterling IA..." autocomplete="off">
+<button class="send" onclick="sendMessage()">↑</button>
+</div>
+<div class="bottom-note" id="footerNote">
+Sterling IA peut faire des erreurs. Vérifie les informations importantes.
+</div>
+</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()">
+<div class="drawer" onclick="event.stopPropagation()">
+<div class="drawer-title">
+<span>☰ Historique</span>
+<button class="icon-btn" onclick="closeDrawer()">×</button>
+</div>
+<button onclick="newChat()">✎ &nbsp; Nouvelle conversation</button>
+<div class="history-label">CONVERSATIONS</div>
+<div id="historyList"></div>
+<div class="drawer-footer">STERLING IA · Version 1.0</div>
+</div>
+</div>
+
+<div class="menu" id="menu">
+<div class="menu-title" id="menuTitle">PLUS D'OPTIONS</div>
+<button onclick="openSettings()">⚙️ <span id="settingsLabel">Paramètres</span></button>
+<button onclick="newChat()">✎ <span id="newLabel">Nouvelle conversation</span></button>
+<button onclick="clearCurrent()">🗑️ <span id="clearLabel">Effacer la conversation</span></button>
+</div>
+
+<div class="settings" id="settings">
+<div class="settings-header">
+<button class="icon-btn" onclick="closeSettings()">←</button>
+<strong id="settingsTitle">Paramètres</strong>
+</div>
+<div class="settings-content">
+
+<div class="setting-row">
+<div>
+<strong id="languageTitle">Langue</strong>
+<small id="languageDescription">Langue de l'application</small>
+</div>
+<select id="language" onchange="changeLanguage(this.value)">
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div>
+<strong id="themeTitle">Apparence</strong>
+<small id="themeDescription">Choisir le thème</small>
+</div>
+<select id="theme" onchange="changeTheme(this.value)">
+<option value="dark">Sombre</option>
+<option value="light">Clair</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div>
+<strong id="aboutTitle">À propos</strong>
+<small>STERLING IA 1.0</small>
+</div>
+</div>
+
+</div>
+</div>
 
 <script>
-(function(){
-"use strict";
-
-const $ = id => document.getElementById(id);
-let btcData = null;
-let journal = [];
-let refreshing = false;
-
-try{
- journal = JSON.parse(localStorage.getItem("sterlingJournal") || "[]");
- if(!Array.isArray(journal)) journal=[];
-}catch(e){journal=[];}
-
-window.showPage = function(id){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.toggle("active",p.id===id);
- });
- document.querySelectorAll("nav button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===id);
- });
- window.scrollTo({top:0,behavior:"smooth"});
+const translations={
+fr:{
+welcome:"Comment puis-je t'aider aujourd'hui ?",
+placeholder:"Message à Sterling IA...",
+footer:"Sterling IA peut faire des erreurs. Vérifie les informations importantes.",
+settings:"Paramètres",new:"Nouvelle conversation",
+clear:"Effacer la conversation",language:"Langue",
+languageDesc:"Langue de l'application",
+theme:"Apparence",themeDesc:"Choisir le thème",
+about:"À propos",menu:"PLUS D'OPTIONS",
+history:"Historique",conversations:"CONVERSATIONS",
+greeting:"Bonjour ! Je suis Sterling IA, ton assistant d'analyse des marchés.",
+thinking:"Je peux t'aider à comprendre les marchés, les graphiques et les annonces économiques.",
+market:"Pour analyser un marché, indique son nom : Bitcoin, XAUUSD, EURUSD ou un autre instrument. Je pourrai présenter les éléments techniques à examiner et les scénarios possibles, sans garantir leur réalisation.",
+economy:"Le calendrier économique est un élément important. Il faut examiner l'heure de publication, l'importance de l'annonce, les prévisions et le chiffre réel. Les réactions du marché restent incertaines.",
+default:"Je suis ton assistant Sterling IA. Je peux expliquer les tendances, les supports, les résistances, les annonces économiques et les méthodes d'analyse. Cette version est une démonstration : les données en direct et le véritable moteur IA ne sont pas encore connectés.",
+confirm:"Supprimer cette conversation ?",
+empty:"Nouvelle conversation",
+user:"Vous",
+assistant:"Sterling IA",
+light:"Clair",dark:"Sombre"
+},
+en:{
+welcome:"How can I help you today?",
+placeholder:"Message Sterling IA...",
+footer:"Sterling IA can make mistakes. Check important information.",
+settings:"Settings",new:"New conversation",
+clear:"Clear conversation",language:"Language",
+languageDesc:"Application language",
+theme:"Appearance",themeDesc:"Choose theme",
+about:"About",menu:"MORE OPTIONS",
+history:"History",conversations:"CONVERSATIONS",
+greeting:"Hello! I am Sterling IA, your market analysis assistant.",
+thinking:"I can help you understand markets, charts and economic announcements.",
+market:"To analyze a market, tell me its name: Bitcoin, XAUUSD, EURUSD or another instrument. I can explain technical factors and possible scenarios without guaranteeing outcomes.",
+economy:"The economic calendar is important. Examine the release time, event importance, forecasts and actual figures. Market reactions remain uncertain.",
+default:"I am your Sterling IA assistant. I can explain trends, support, resistance, economic announcements and analysis methods. This version is a demonstration: live data and the real AI engine are not connected yet.",
+confirm:"Delete this conversation?",
+empty:"New conversation",
+user:"You",
+assistant:"Sterling IA",
+light:"Light",dark:"Dark"
+}
 };
 
-function money(n){
- return Number(n).toLocaleString("en-US",{
-  style:"currency",currency:"USD",maximumFractionDigits:2
- });
+let language=localStorage.getItem("sterling-language")||"fr";
+let theme=localStorage.getItem("sterling-theme")||"dark";
+let chats=JSON.parse(localStorage.getItem("sterling-chats")||"[]");
+let currentId=null;
+
+function save(){
+ localStorage.setItem("sterling-chats",JSON.stringify(chats));
 }
+function t(key){return translations[language][key]||key}
 
-function analyzeCandles(candles){
- if(!candles || candles.length<10) return null;
- const closes=candles.map(c=>Number(c[4]));
- const highs=candles.map(c=>Number(c[2]));
- const lows=candles.map(c=>Number(c[3]));
- const last=closes[closes.length-1];
- const previous=closes[closes.length-6];
- const recentHigh=Math.max(...highs.slice(-16,-1));
- const recentLow=Math.min(...lows.slice(-16,-1));
- const change=((last-previous)/previous)*100;
- const avgRange=candles.slice(-10).reduce((s,c)=>{
-  return s+(Number(c[2])-Number(c[3]));
- },0)/10;
-
- let trend="NEUTRE";
- if(change>0.12) trend="HAUSSIÈRE";
- if(change< -0.12) trend="BAISSIÈRE";
-
- let detail="Le mouvement reste hésitant.";
- if(last>recentHigh) detail="Le prix dépasse le sommet récent : observe si le mouvement se maintient.";
- else if(last<recentLow) detail="Le prix passe sous le creux récent : observe si la baisse se maintient.";
- else if(trend==="HAUSSIÈRE") detail="Progression récente. Une consolidation reste possible.";
- else if(trend==="BAISSIÈRE") detail="Recul récent. Une reprise reste possible.";
-
- return {
-  price:last,change,trend,detail,
-  support:recentLow,
-  resistance:recentHigh,
-  zoneLow:last-avgRange,
-  zoneHigh:last+avgRange
- };
+function newChat(){
+ currentId=null;
+ document.getElementById("messages").innerHTML="";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("prompt").value="";
+ document.getElementById("menu").classList.remove("show");
+ closeDrawer();
+ renderHistory();
 }
-
-async function getBTC(){
- const response=await fetch(
-  "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=40",
-  {cache:"no-store"}
- );
- if(!response.ok) throw new Error("Source BTC indisponible");
- const candles=await response.json();
- const analysis=analyzeCandles(candles);
- if(!analysis) throw new Error("Données BTC insuffisantes");
- return analysis;
-}
-
-function renderBTC(data){
- btcData=data;
- $("btcPrice").textContent=money(data.price);
- $("btcChange").textContent="Variation récente : "+data.change.toFixed(3)+" %";
- $("homeBtcTrend").textContent=data.trend;
- $("homeBtcTrend").className="metric "+(
-  data.trend==="HAUSSIÈRE"?"green":
-  data.trend==="BAISSIÈRE"?"red":"blue"
- );
- $("homeBtcDetail").textContent=data.detail;
- $("radarBtcTrend").textContent=data.trend;
- $("radarBtcText").innerHTML=
-  "<b>Prix observé :</b> "+money(data.price)+
-  "<br><b>Support récent :</b> "+money(data.support)+
-  "<br><b>Résistance récente :</b> "+money(data.resistance)+
-  "<br><b>Zone indicative :</b> "+money(data.zoneLow)+" à "+money(data.zoneHigh)+
-  "<br><br>"+data.detail;
- $("btcScenario").innerHTML=
-  "<b>Observation :</b> "+data.trend+
-  "<br>"+data.detail+
-  "<br><br>Support récent : "+money(data.support)+
-  "<br>Résistance récente : "+money(data.resistance);
-}
-
-window.refreshAll=async function(){
- if(refreshing) return;
- refreshing=true;
- $("connectionStatus").textContent="● Actualisation...";
- try{
-  const data=await getBTC();
-  renderBTC(data);
-  $("connectionStatus").textContent="● BTC connecté";
- }catch(error){
-  $("connectionStatus").textContent="● Source BTC indisponible";
-  $("btcPrice").textContent="Indisponible";
-  $("homeBtcDetail").textContent="Vérifie ta connexion puis réessaie.";
-  $("radarBtcText").textContent="Données indisponibles.";
-  $("btcScenario").textContent="Impossible de calculer le scénario.";
- }finally{
-  $("lastUpdate").textContent=new Date().toLocaleString("fr-FR");
-  refreshing=false;
+function getChat(){
+ if(!currentId){
+ currentId=Date.now().toString();
+ chats.unshift({id:currentId,title:t("empty"),messages:[]});
  }
-};
-
-window.runSuperAI=async function(){
- $("superStatus").textContent="Analyse des données en cours...";
- $("superButton").disabled=true;
- try{
-  await window.refreshAll();
-  if(!btcData){
-   $("superBTC").textContent="Données Bitcoin indisponibles. Réessaie plus tard.";
-   $("superGlobal").textContent="Analyse incomplète.";
-  }else{
-   $("superBTC").innerHTML=
-    "<b>Tendance observée :</b> "+btcData.trend+
-    "<br><b>Prix :</b> "+money(btcData.price)+
-    "<br><b>Variation récente :</b> "+btcData.change.toFixed(3)+" %"+
-    "<br><b>Zone technique indicative :</b> "+
-    money(btcData.zoneLow)+" – "+money(btcData.zoneHigh)+
-    "<br><br>"+btcData.detail;
-   $("superGlobal").textContent=
-    "Bitcoin : "+btcData.trend+
-    ". Les données de l'or doivent être observées séparément sur le graphique. "+
-    "Aucune direction future n'est certaine.";
-  }
-  $("superGOLD").textContent=
-   "Consulte le graphique XAU/USD dans la section Marchés. "+
-   "Cette version ne récupère pas encore automatiquement les bougies de l'or.";
-  $("superStatus").textContent="Analyse terminée. Résultats pédagogiques uniquement.";
- }catch(error){
-  $("superStatus").textContent="Une erreur est survenue. Réessaie.";
- }finally{
-  $("superButton").disabled=false;
- }
-};
-
-function renderJournal(){
- $("journalCount").textContent=journal.length;
- if(!journal.length){
-  $("journalList").innerHTML="<p class='muted'>Aucune observation enregistrée.</p>";
-  return;
- }
- $("journalList").innerHTML=journal.map(item=>
-  "<div class='result'><b>"+escapeHTML(item.market)+" · "+
-  escapeHTML(item.time)+"</b><br>"+
-  escapeHTML(item.date)+"<br>"+
-  "Tendance : "+escapeHTML(item.trend)+
-  "<br>Pullback : "+escapeHTML(item.pullback)+
-  "<br>Confirmation : "+escapeHTML(item.confirm)+
-  "<br>"+escapeHTML(item.notes)+"</div>"
- ).join("");
+ return chats.find(c=>c.id===currentId);
 }
-
-function escapeHTML(value){
- return String(value||"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- }[c]));
+function addMessage(role,content){
+ const chat=getChat();
+ chat.messages.push({role,content});
+ if(chat.messages.length===1){
+ chat.title=content.slice(0,35);
+ }
+ save();
+ renderMessages();
+ renderHistory();
 }
-
-window.saveObservation=function(){
- const item={
-  market:$("aMarket").value,
-  time:$("aTime").value,
-  trend:$("aTrend").value,
-  pullback:$("aPullback").value,
-  confirm:$("aConfirm").value,
-  notes:$("aNotes").value,
-  date:new Date().toLocaleString("fr-FR")
- };
- journal.unshift(item);
- journal=journal.slice(0,100);
- try{localStorage.setItem("sterlingJournal",JSON.stringify(journal));}
- catch(e){}
- $("aNotes").value="";
- renderJournal();
- alert("Observation enregistrée.");
-};
-
-window.clearJournal=function(){
- if(!confirm("Effacer toutes les observations ?")) return;
- journal=[];
- try{localStorage.removeItem("sterlingJournal");}catch(e){}
- renderJournal();
-};
-
-renderJournal();
-window.refreshAll();
-setInterval(()=>window.refreshAll(),60000);
-
-document.addEventListener("visibilitychange",()=>{
- if(!document.hidden) window.refreshAll();
+function renderMessages(){
+ const box=document.getElementById("messages");
+ box.innerHTML="";
+ const chat=chats.find(c=>c.id===currentId);
+ document.getElementById("welcome").style.display=chat&&chat.messages.length?"none":"block";
+ if(!chat)return;
+ chat.messages.forEach(m=>{
+ const div=document.createElement("div");
+ div.className="message "+m.role;
+ if(m.role==="assistant"){
+ const avatar=document.createElement("div");
+ avatar.className="avatar";
+ avatar.textContent="✦";
+ div.appendChild(avatar);
+ }
+ const content=document.createElement("div");
+ content.className="message-content";
+ content.textContent=m.content;
+ div.appendChild(content);
+ box.appendChild(div);
+ });
+ document.getElementById("main").scrollTop=
+ document.getElementById("main").scrollHeight;
+}
+function assistantAnswer(text){
+ const value=text.toLowerCase();
+ if(value.includes("annonce")||value.includes("économ")||value.includes("fed")||value.includes("nfp")){
+ return t("economy");
+ }
+ if(value.includes("bitcoin")||value.includes("xau")||value.includes("or")||value.includes("forex")||value.includes("analyse")){
+ return t("market");
+ }
+ return t("default");
+}
+function sendMessage(){
+ const input=document.getElementById("prompt");
+ const value=input.value.trim();
+ if(!value)return;
+ input.value="";
+ addMessage("user",value);
+ setTimeout(()=>{
+ addMessage("assistant",assistantAnswer(value));
+ },350);
+}
+document.getElementById("prompt").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
 });
-
-})();
+function toggleDrawer(){
+ document.getElementById("overlay").classList.add("show");
+ renderHistory();
+}
+function closeDrawer(){
+ document.getElementById("overlay").classList.remove("show");
+}
+function toggleMenu(){
+ document.getElementById("menu").classList.toggle("show");
+}
+function openSettings(){
+ document.getElementById("menu").classList.remove("show");
+ document.getElementById("settings").classList.add("show");
+}
+function closeSettings(){
+ document.getElementById("settings").classList.remove("show");
+}
+function clearCurrent(){
+ document.getElementById("menu").classList.remove("show");
+ if(!confirm(t("confirm")))return;
+ chats=chats.filter(c=>c.id!==currentId);
+ currentId=null;
+ save();
+ newChat();
+}
+function deleteChat(id){
+ if(!confirm(t("confirm")))return;
+ chats=chats.filter(c=>c.id!==id);
+ if(currentId===id)currentId=null;
+ save();
+ renderHistory();
+ renderMessages();
+}
+function openChat(id){
+ currentId=id;
+ closeDrawer();
+ renderMessages();
+}
+function renderHistory(){
+ const list=document.getElementById("historyList");
+ list.innerHTML="";
+ chats.forEach(chat=>{
+ const row=document.createElement("div");
+ row.className="history-item";
+ const open=document.createElement("button");
+ open.textContent="▤  "+chat.title;
+ open.onclick=()=>openChat(chat.id);
+ const del=document.createElement("button");
+ del.className="delete-chat";
+ del.textContent="×";
+ del.onclick=()=>deleteChat(chat.id);
+ row.append(open,del);
+ list.appendChild(row);
+ });
+}
+function changeLanguage(value){
+ language=value;
+ localStorage.setItem("sterling-language",value);
+ applyLanguage();
+}
+function applyLanguage(){
+ const keys={
+ welcome:"welcome",settingsLabel:"settings",
+ newLabel:"new",clearLabel:"clear",
+ settingsTitle:"settings",languageTitle:"language",
+ languageDescription:"languageDesc",themeTitle:"theme",
+ themeDescription:"themeDesc",aboutTitle:"about",
+ menuTitle:"menu",footerNote:"footer"
+ };
+ Object.entries(keys).forEach(([id,key])=>{
+ document.getElementById(id).textContent=t(key);
+ });
+ document.getElementById("prompt").placeholder=t("placeholder");
+ document.getElementById("theme").options[0].text=t("dark");
+ document.getElementById("theme").options[1].text=t("light");
+}
+function changeTheme(value){
+ theme=value;
+ localStorage.setItem("sterling-theme",value);
+ document.body.classList.toggle("light",value==="light");
+}
+document.getElementById("language").value=language;
+document.getElementById("theme").value=theme;
+changeTheme(theme);
+applyLanguage();
+renderHistory();
 </script>
 </body>
-    </html>
+ </html>
  
