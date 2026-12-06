@@ -2,97 +2,288 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>STERLING IA 9.0</title>
+<title>STERLING IA 9.1</title>
 
 <style>
 *{box-sizing:border-box}
+
+html{
+ width:100%;
+ scroll-behavior:smooth;
+}
+
 body{
- margin:0;background:#07111f;color:#eaf4ff;
- font-family:Arial,sans-serif;padding-bottom:85px
+ margin:0;
+ width:100%;
+ min-width:320px;
+ background:#07111f;
+ color:#eaf4ff;
+ font-family:Arial,sans-serif;
+ font-size:16px;
+ padding-bottom:100px;
 }
+
 header{
- background:#0c1d31;padding:17px;position:sticky;
- top:0;z-index:10;border-bottom:1px solid #16446b
+ background:#0c1d31;
+ padding:20px 18px;
+ position:sticky;
+ top:0;
+ z-index:10;
+ border-bottom:1px solid #16446b;
 }
-.logo{font-size:25px;font-weight:bold;color:#38bdf8}
-.sub{font-size:10px;color:#91a9c1;margin-top:5px}
-.status{font-size:11px;color:#4ade80;margin-top:8px}
-main{max-width:850px;margin:auto;padding:12px}
+
+.logo{
+ font-size:30px;
+ font-weight:bold;
+ color:#38bdf8;
+ letter-spacing:1px;
+}
+
+.sub{
+ font-size:12px;
+ color:#91a9c1;
+ margin-top:7px;
+}
+
+.status{
+ font-size:13px;
+ color:#4ade80;
+ margin-top:10px;
+}
+
+main{
+ width:100%;
+ max-width:none;
+ margin:auto;
+ padding:14px;
+}
+
 .page{display:none}
 .page.active{display:block}
-h2{color:#38bdf8;font-size:22px}
-h3{font-size:16px;color:#d9edff}
+
+h2{
+ color:#38bdf8;
+ font-size:27px;
+ margin:18px 0 12px;
+}
+
+h3{
+ font-size:20px;
+ color:#d9edff;
+ margin-top:5px;
+}
+
 .card{
- background:#102238;border:1px solid #1b3e5d;
- border-radius:15px;padding:15px;margin:12px 0
+ background:#102238;
+ border:1px solid #1b3e5d;
+ border-radius:17px;
+ padding:19px;
+ margin:16px 0;
+ width:100%;
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.metric{background:#102a43;padding:13px;border-radius:12px;min-width:0}
-.metric small{color:#91a9c1;font-size:11px}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.metric{
+ background:#102a43;
+ padding:17px 13px;
+ border-radius:14px;
+ min-width:0;
+}
+
+.metric small{
+ color:#91a9c1;
+ font-size:13px;
+}
+
 .metric strong{
- display:block;color:#38bdf8;font-size:17px;
- margin-top:7px;overflow-wrap:anywhere
+ display:block;
+ color:#38bdf8;
+ font-size:21px;
+ margin-top:9px;
+ overflow-wrap:anywhere;
 }
-button,select,input,textarea{font:inherit}
+
+button,select,input,textarea{
+ font:inherit;
+}
+
 button{
- background:#087bb9;color:white;border:0;
- padding:12px;border-radius:9px;cursor:pointer
+ background:#087bb9;
+ color:white;
+ border:0;
+ padding:15px;
+ min-height:52px;
+ border-radius:11px;
+ cursor:pointer;
+ font-size:15px;
+ font-weight:bold;
 }
+
 button:active{opacity:.7}
+
 .secondary{background:#1c3854}
+
 select,input,textarea{
- width:100%;background:#091827;color:white;
- border:1px solid #31516e;padding:12px;
- border-radius:9px;margin:7px 0 13px
+ width:100%;
+ background:#091827;
+ color:white;
+ border:1px solid #31516e;
+ padding:15px;
+ border-radius:11px;
+ margin:9px 0 17px;
+ font-size:16px;
+ min-height:52px;
 }
-label{font-size:13px;color:#b9d4ed}
-.muted{font-size:12px;color:#94abc0;line-height:1.6}
+
+textarea{
+ min-height:100px;
+ resize:vertical;
+}
+
+label{
+ font-size:15px;
+ color:#b9d4ed;
+ display:block;
+ margin-top:8px;
+}
+
+.muted{
+ font-size:14px;
+ color:#94abc0;
+ line-height:1.7;
+}
+
 .result{
- background:#0b3040;border:1px solid #17637c;
- padding:14px;border-radius:10px;margin-top:12px;
- line-height:1.7;overflow-wrap:anywhere
+ background:#0b3040;
+ border:1px solid #17637c;
+ padding:17px;
+ border-radius:13px;
+ margin-top:14px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+ font-size:15px;
 }
-.item{padding:12px 0;border-bottom:1px solid #29435b}
+
+.item{
+ padding:16px 0;
+ border-bottom:1px solid #29435b;
+ line-height:1.8;
+}
+
 .good{color:#4ade80}
 .warn{color:#fbbf24}
 .bad{color:#fb7185}
+
 .chart{
- height:360px;width:100%;border-radius:12px;
- overflow:hidden;background:#091827
+ height:440px;
+ width:100%;
+ border-radius:13px;
+ overflow:hidden;
+ background:#091827;
 }
-.chart iframe{width:100%;height:100%;border:0}
+
+.chart iframe{
+ width:100%;
+ height:100%;
+ border:0;
+}
+
 .nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#0c1d31;border-top:1px solid #1c4567;
- display:flex;justify-content:space-around;
- padding:7px 2px;z-index:100
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#0c1d31;
+ border-top:1px solid #1c4567;
+ display:flex;
+ justify-content:space-around;
+ padding:9px 2px calc(9px + env(safe-area-inset-bottom));
+ z-index:100;
 }
+
 .nav button{
- background:transparent;color:#a8bfd5;
- font-size:10px;flex:1;padding:7px 1px
+ background:transparent;
+ color:#a8bfd5;
+ font-size:11px;
+ flex:1;
+ padding:8px 1px;
+ min-height:58px;
+ border-radius:8px;
 }
+
 .nav button.active{color:#38bdf8}
-.nav span{display:block;font-size:19px;margin-bottom:3px}
+
+.nav span{
+ display:block;
+ font-size:23px;
+ margin-bottom:5px;
+}
+
 .scenario{
- background:#0c2035;padding:12px;border-radius:10px;
- margin:9px 0;border:1px solid #29435b
+ background:#0c2035;
+ padding:17px;
+ border-radius:13px;
+ margin:13px 0;
+ border:1px solid #29435b;
+ line-height:1.8;
 }
+
 .signal{
- padding:13px;border-radius:10px;
- color:white;text-align:center;font-weight:bold;
- margin:10px 0
+ padding:17px;
+ border-radius:12px;
+ color:white;
+ text-align:center;
+ font-weight:bold;
+ font-size:15px;
+ margin:13px 0;
 }
+
 .green{background:#15803d}
 .red{background:#b91c1c}
 .yellow{background:#a16207}
-footer{text-align:center;padding:18px;color:#7089a2;font-size:10px}
-.smallbtn{font-size:12px;padding:9px}
-@media(max-width:600px){
- button{min-height:43px}
- .chart{height:310px}
- .nav button{font-size:9px}
+
+footer{
+ text-align:center;
+ padding:22px;
+ color:#7089a2;
+ font-size:12px;
+}
+
+.smallbtn{
+ font-size:13px;
+ padding:12px;
+}
+
+.danger{
+ background:#991b1b;
+ width:100%;
+}
+
+@media(min-width:700px){
+ main{
+  max-width:1100px;
+  padding:24px;
+ }
+ .chart{height:520px}
+ .grid{gap:16px}
+}
+
+@media(max-width:400px){
+ .logo{font-size:26px}
+ main{padding:11px}
+ .card{padding:15px}
+ .metric{padding:14px 10px}
+ .metric strong{font-size:18px}
+ .nav button{font-size:10px}
+ .nav span{font-size:21px}
+ .chart{height:390px}
 }
 </style>
 </head>
@@ -101,19 +292,18 @@ footer{text-align:center;padding:18px;color:#7089a2;font-size:10px}
 
 <header>
  <div class="logo">STERLING IA</div>
- <div class="sub">PROFESSIONAL MARKET INTELLIGENCE · 9.0</div>
+ <div class="sub">PROFESSIONAL MARKET INTELLIGENCE · 9.1 MOBILE</div>
  <div class="status" id="status">● INITIALISATION DU RADAR</div>
 </header>
 
 <main>
 
-<!-- ACCUEIL -->
 <section id="home" class="page active">
 <h2>Tableau de bord</h2>
 <p class="muted">Centre intelligent d'observation des marchés.</p>
 
 <div class="grid">
- <div class="metric"><small>Version</small><strong>9.0</strong></div>
+ <div class="metric"><small>Version</small><strong>9.1</strong></div>
  <div class="metric"><small>Marchés</small><strong>BTC + OR</strong></div>
  <div class="metric"><small>Bitcoin</small><strong id="homeBTC">--</strong></div>
  <div class="metric"><small>Or proxy</small><strong id="homeGOLD">--</strong></div>
@@ -140,7 +330,6 @@ footer{text-align:center;padding:18px;color:#7089a2;font-size:10px}
 </div>
 </section>
 
-<!-- GRAPHIQUES -->
 <section id="market" class="page">
 <h2>Graphiques des marchés</h2>
 
@@ -165,9 +354,8 @@ src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&the
 <p class="muted">Les graphiques et les données du radar proviennent de sources différentes. Les cotations peuvent différer de Weltrade.</p>
 </section>
 
-<!-- RADAR -->
 <section id="radar" class="page">
-<h2>DOUBLE RADAR 9.0</h2>
+<h2>DOUBLE RADAR 9.1</h2>
 <p class="muted">Analyse automatique des chandeliers disponibles.</p>
 
 <button style="width:100%" onclick="refreshAll()">ACTUALISER LES DEUX RADARS</button>
@@ -198,10 +386,8 @@ src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&the
 <h3>Projection statistique</h3>
 <div id="projectionInfo" class="result">En attente.</div>
 </div>
-
 </section>
 
-<!-- SCENARIOS -->
 <section id="signals" class="page">
 <h2>Centre des scénarios</h2>
 
@@ -219,7 +405,6 @@ src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&the
 </div>
 </section>
 
-<!-- ANALYSE -->
 <section id="analysis" class="page">
 <h2>Analyse Sterling</h2>
 
@@ -275,7 +460,6 @@ src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&the
 </div>
 </section>
 
-<!-- JOURNAL -->
 <section id="journal" class="page">
 <h2>Journal d'observation</h2>
 
@@ -285,17 +469,16 @@ src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&the
 </div>
 </section>
 
-<!-- PARAMETRES -->
 <section id="settings" class="page">
 <h2>Paramètres</h2>
 
 <div class="card">
-<h3>STERLING IA 9.0</h3>
+<h3>STERLING IA 9.1</h3>
 <p class="muted">Plateforme mobile d'observation et d'analyse pédagogique.</p>
 <p class="muted">Actualisation automatique : toutes les 60 secondes lorsque la page est visible.</p>
 <button style="width:100%" onclick="refreshAll()">ACTUALISER</button>
-<button style="width:100%;margin-top:8px" onclick="showPage('market')">GRAPHIQUES</button>
-<button style="width:100%;margin-top:8px" onclick="showPage('journal')">JOURNAL</button>
+<button style="width:100%;margin-top:10px" onclick="showPage('market')">GRAPHIQUES</button>
+<button style="width:100%;margin-top:10px" onclick="showPage('journal')">JOURNAL</button>
 </div>
 
 <div class="card">
@@ -325,7 +508,7 @@ Aucune performance statistique validée.
 <button onclick="showPage('settings',this)"><span>⚙️</span>Plus</button>
 </nav>
 
-<footer>STERLING IA © 2026 · VERSION 9.0</footer>
+<footer>STERLING IA © 2026 · VERSION 9.1</footer>
 
 <script>
 (function(){
@@ -379,14 +562,13 @@ function analyzeCandles(data){
 
  const c=data.slice(-30);
  const last=c[c.length-1];
- const prev=c[c.length-2];
  const previous=c.slice(-16,-1);
-
- const resistance=Math.max(...previous.map(x=>x.high));
- const support=Math.min(...previous.map(x=>x.low));
 
  const ranges=c.slice(-15).map(x=>x.high-x.low);
  const avgRange=ranges.reduce((a,b)=>a+b,0)/ranges.length;
+
+ const resistance=Math.max(...previous.map(x=>x.high));
+ const support=Math.min(...previous.map(x=>x.low));
 
  const upTrend=last.close>c[c.length-5].close;
  const downTrend=last.close<c[c.length-5].close;
@@ -660,50 +842,16 @@ window.showPage=function(id,btn){
  $(id).classList.add("active");
 
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
+
+ if(btn){
+  btn.classList.add("active");
+ }else{
+  const navButton=document.querySelector('.nav button[onclick*="showPage(\\''+id+'\\'"]');
+  if(navButton)navButton.classList.add("active");
+ }
 
  if(id==="journal")renderJournal();
  if(id==="signals")updateSignals();
  if(id==="radar")updateProjection();
 
- window.scrollTo(0,0);
-};
-
-function renderJournal(){
- $("journalList").innerHTML=journal.length?
-  journal.map(x=>`
-   <div class="item">
-    <strong>${escapeHTML(x.market)}</strong> · ${escapeHTML(x.date)}
-    <p>${escapeHTML(x.title)}</p>
-    <p class="muted">${escapeHTML(x.message)}</p>
-   </div>`).join("")
-  :"<p class='muted'>Aucune observation.</p>";
-}
-
-window.clearJournal=function(){
- if(confirm("Effacer toutes les observations ?")){
-  journal=[];
-  save();
-  renderJournal();
- }
-};
-
-$("total").textContent=journal.length;
-
-$("performanceInfo").textContent=
- "Taux de réussite non encore établi : aucun historique de tests vérifiés.";
-
-refreshAll();
-
-setInterval(()=>{
- if(document.visibilityState==="visible"){
-  refreshAll();
- }
-},60000);
-
-})();
-</script>
-
-</body>
-  </html>
-  
+ window.scrollTo(0
