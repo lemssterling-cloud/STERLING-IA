@@ -2,857 +2,508 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
-<title>STERLING IA 9.1</title>
-
+<title>STERLING IA 9.2</title>
 <style>
 *{box-sizing:border-box}
-
-html{
- width:100%;
- scroll-behavior:smooth;
+:root{
+--bg:#07111f;--panel:#101e30;--panel2:#14263b;
+--line:#233951;--text:#eef5ff;--muted:#91a6bd;
+--blue:#38a5ff;--green:#16d69a;--red:#ff6378;
+--gold:#ffc45c;
 }
-
 body{
- margin:0;
- width:100%;
- min-width:320px;
- background:#07111f;
- color:#eaf4ff;
- font-family:Arial,sans-serif;
- font-size:16px;
- padding-bottom:100px;
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;padding-bottom:85px;
 }
-
 header{
- background:#0c1d31;
- padding:20px 18px;
- position:sticky;
- top:0;
- z-index:10;
- border-bottom:1px solid #16446b;
+padding:20px 16px 14px;
+background:linear-gradient(135deg,#102c49,#07111f);
+border-bottom:1px solid var(--line);
 }
-
-.logo{
- font-size:30px;
- font-weight:bold;
- color:#38bdf8;
- letter-spacing:1px;
-}
-
-.sub{
- font-size:12px;
- color:#91a9c1;
- margin-top:7px;
-}
-
-.status{
- font-size:13px;
- color:#4ade80;
- margin-top:10px;
-}
-
-main{
- width:100%;
- max-width:none;
- margin:auto;
- padding:14px;
-}
-
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--blue)}
+.subtitle{color:var(--muted);font-size:12px;margin-top:5px}
+.status{font-size:11px;color:var(--green);margin-top:10px}
+main{padding:14px;max-width:850px;margin:auto}
 .page{display:none}
 .page.active{display:block}
-
-h2{
- color:#38bdf8;
- font-size:27px;
- margin:18px 0 12px;
-}
-
-h3{
- font-size:20px;
- color:#d9edff;
- margin-top:5px;
-}
-
+h2{font-size:19px;margin:8px 0 14px}
+h3{font-size:15px;margin:0 0 10px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card{
- background:#102238;
- border:1px solid #1b3e5d;
- border-radius:17px;
- padding:19px;
- margin:16px 0;
- width:100%;
+background:var(--panel);border:1px solid var(--line);
+border-radius:15px;padding:15px;margin-bottom:12px;
+min-width:0;
 }
-
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-.metric{
- background:#102a43;
- padding:17px 13px;
- border-radius:14px;
- min-width:0;
-}
-
-.metric small{
- color:#91a9c1;
- font-size:13px;
-}
-
-.metric strong{
- display:block;
- color:#38bdf8;
- font-size:21px;
- margin-top:9px;
- overflow-wrap:anywhere;
-}
-
-button,select,input,textarea{
- font:inherit;
-}
-
+.metric{font-size:21px;font-weight:800;margin:8px 0}
+.blue{color:var(--blue)}.green{color:var(--green)}
+.red{color:var(--red)}.gold{color:var(--gold)}
 button{
- background:#087bb9;
- color:white;
- border:0;
- padding:15px;
- min-height:52px;
- border-radius:11px;
- cursor:pointer;
- font-size:15px;
- font-weight:bold;
+border:0;border-radius:11px;padding:13px 15px;
+font-weight:700;font-size:13px;cursor:pointer;
+background:var(--blue);color:#041321;
 }
-
-button:active{opacity:.7}
-
-.secondary{background:#1c3854}
-
-select,input,textarea{
- width:100%;
- background:#091827;
- color:white;
- border:1px solid #31516e;
- padding:15px;
- border-radius:11px;
- margin:9px 0 17px;
- font-size:16px;
- min-height:52px;
+button:active{transform:scale(.98)}
+button.secondary{
+background:var(--panel2);color:var(--text);
+border:1px solid var(--line)
 }
-
-textarea{
- min-height:100px;
- resize:vertical;
+button.greenbtn{background:var(--green);color:#032018}
+button.full{width:100%;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+nav{
+position:fixed;bottom:0;left:0;right:0;z-index:20;
+display:flex;overflow-x:auto;background:#0b1929;
+border-top:1px solid var(--line);
+padding:8px 4px calc(8px + env(safe-area-inset-bottom));
 }
-
-label{
- font-size:15px;
- color:#b9d4ed;
- display:block;
- margin-top:8px;
+nav button{
+flex:1;min-width:68px;background:transparent;color:var(--muted);
+padding:9px 5px;font-size:10px;border-radius:9px;
 }
-
-.muted{
- font-size:14px;
- color:#94abc0;
- line-height:1.7;
+nav button.active{background:#193553;color:var(--blue)}
+input,select,textarea{
+width:100%;padding:12px;background:#091726;
+color:var(--text);border:1px solid var(--line);
+border-radius:10px;margin:7px 0 12px;font-size:14px;
 }
-
+label{font-size:12px;color:var(--muted)}
 .result{
- background:#0b3040;
- border:1px solid #17637c;
- padding:17px;
- border-radius:13px;
- margin-top:14px;
- line-height:1.9;
- overflow-wrap:anywhere;
- font-size:15px;
+padding:12px;border-radius:10px;background:#091726;
+border:1px solid var(--line);margin-top:9px;
+font-size:13px;line-height:1.5;
 }
-
-.item{
- padding:16px 0;
- border-bottom:1px solid #29435b;
- line-height:1.8;
+.pill{
+display:inline-block;padding:5px 9px;border-radius:20px;
+font-size:11px;background:#193553;color:var(--blue);
 }
-
-.good{color:#4ade80}
-.warn{color:#fbbf24}
-.bad{color:#fb7185}
-
-.chart{
- height:440px;
- width:100%;
- border-radius:13px;
- overflow:hidden;
- background:#091827;
-}
-
-.chart iframe{
- width:100%;
- height:100%;
- border:0;
-}
-
-.nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:#0c1d31;
- border-top:1px solid #1c4567;
- display:flex;
- justify-content:space-around;
- padding:9px 2px calc(9px + env(safe-area-inset-bottom));
- z-index:100;
-}
-
-.nav button{
- background:transparent;
- color:#a8bfd5;
- font-size:11px;
- flex:1;
- padding:8px 1px;
- min-height:58px;
- border-radius:8px;
-}
-
-.nav button.active{color:#38bdf8}
-
-.nav span{
- display:block;
- font-size:23px;
- margin-bottom:5px;
-}
-
-.scenario{
- background:#0c2035;
- padding:17px;
- border-radius:13px;
- margin:13px 0;
- border:1px solid #29435b;
- line-height:1.8;
-}
-
-.signal{
- padding:17px;
- border-radius:12px;
- color:white;
- text-align:center;
- font-weight:bold;
- font-size:15px;
- margin:13px 0;
-}
-
-.green{background:#15803d}
-.red{background:#b91c1c}
-.yellow{background:#a16207}
-
-footer{
- text-align:center;
- padding:22px;
- color:#7089a2;
- font-size:12px;
-}
-
-.smallbtn{
- font-size:13px;
- padding:12px;
-}
-
-.danger{
- background:#991b1b;
- width:100%;
-}
-
-@media(min-width:700px){
- main{
-  max-width:1100px;
-  padding:24px;
- }
- .chart{height:520px}
- .grid{gap:16px}
-}
-
-@media(max-width:400px){
- .logo{font-size:26px}
- main{padding:11px}
- .card{padding:15px}
- .metric{padding:14px 10px}
- .metric strong{font-size:18px}
- .nav button{font-size:10px}
- .nav span{font-size:21px}
- .chart{height:390px}
+.chartbox{height:360px;overflow:hidden;border-radius:12px}
+iframe{width:100%;height:100%;border:0}
+ul{padding-left:19px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:20px}
+@media(min-width:650px){
+main{padding:22px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">STERLING IA</div>
- <div class="sub">PROFESSIONAL MARKET INTELLIGENCE · 9.1 MOBILE</div>
- <div class="status" id="status">● INITIALISATION DU RADAR</div>
+ <div class="brand">STERLING <span>IA</span></div>
+ <div class="subtitle">CENTRE D'OBSERVATION DES MARCHÉS</div>
+ <div class="status" id="connectionStatus">● Initialisation du système...</div>
 </header>
 
 <main>
 
-<section id="home" class="page active">
-<h2>Tableau de bord</h2>
-<p class="muted">Centre intelligent d'observation des marchés.</p>
+<!-- TABLEAU DE BORD -->
+<section class="page active" id="home">
+ <h2>Tableau de bord</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="muted">Bitcoin BTC/USDT</div>
+   <div class="metric blue" id="btcPrice">Chargement...</div>
+   <div class="muted" id="btcChange">Variation 24 h : --</div>
+  </div>
+  <div class="card">
+   <div class="muted">Or XAUUSD</div>
+   <div class="metric gold">Graphique live</div>
+   <div class="muted">Source : TradingView</div>
+  </div>
+  <div class="card">
+   <div class="muted">Radar BTC</div>
+   <div class="metric" id="homeBtcTrend">--</div>
+   <div class="muted" id="homeBtcDetail">En attente des données</div>
+  </div>
+  <div class="card">
+   <div class="muted">Observations enregistrées</div>
+   <div class="metric" id="journalCount">0</div>
+   <div class="muted">Journal Sterling IA</div>
+  </div>
+ </div>
 
-<div class="grid">
- <div class="metric"><small>Version</small><strong>9.1</strong></div>
- <div class="metric"><small>Marchés</small><strong>BTC + OR</strong></div>
- <div class="metric"><small>Bitcoin</small><strong id="homeBTC">--</strong></div>
- <div class="metric"><small>Or proxy</small><strong id="homeGOLD">--</strong></div>
- <div class="metric"><small>Observations</small><strong id="total">0</strong></div>
- <div class="metric"><small>Actualisation</small><strong id="updated">--</strong></div>
-</div>
+ <div class="card">
+  <h3>Super IA</h3>
+  <p class="muted">Analyse pédagogique des données disponibles et des scénarios possibles.</p>
+  <button class="full greenbtn" onclick="showPage('superIA')">OUVRIR SUPER IA</button>
+ </div>
 
-<div class="card">
-<h3>Double radar intelligent</h3>
-<p class="muted">Surveillance indépendante du Bitcoin et de l'or.</p>
-<button style="width:100%" onclick="refreshAll()">ACTUALISER LES RADARS</button>
-</div>
-
-<div class="card">
-<h3>Dernière situation</h3>
-<div id="homeState" class="result">En attente des données.</div>
-</div>
-
-<div class="card">
-<h3>Notifications</h3>
-<p class="muted">Active les notifications pour recevoir les changements de scénario lorsque le site est ouvert.</p>
-<button style="width:100%" onclick="enableNotifications()">ACTIVER LES NOTIFICATIONS</button>
-<p id="notificationStatus" class="muted">Notifications non configurées.</p>
-</div>
+ <div class="card">
+  <h3>Dernière actualisation</h3>
+  <div id="lastUpdate" class="muted">En attente...</div>
+  <button class="full secondary" onclick="refreshAll()">Actualiser les données</button>
+ </div>
 </section>
 
-<section id="market" class="page">
-<h2>Graphiques des marchés</h2>
-
-<div class="card">
-<h3>₿ Bitcoin BTCUSD</h3>
-<div class="chart">
-<iframe title="Graphique Bitcoin"
-src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=5&theme=dark&style=1&locale=fr">
-</iframe>
-</div>
-</div>
-
-<div class="card">
-<h3>🥇 Or XAUUSD</h3>
-<div class="chart">
-<iframe title="Graphique Or"
-src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&theme=dark&style=1&locale=fr">
-</iframe>
-</div>
-</div>
-
-<p class="muted">Les graphiques et les données du radar proviennent de sources différentes. Les cotations peuvent différer de Weltrade.</p>
+<!-- SUPER IA -->
+<section class="page" id="superIA">
+ <h2>SUPER IA</h2>
+ <div class="card">
+  <span class="pill">MOTEUR D'ANALYSE</span>
+  <h3 style="margin-top:12px">Analyse automatique</h3>
+  <p class="muted">Le système observe les tendances, les variations et les zones techniques. Il présente des scénarios éducatifs, pas des ordres de trading.</p>
+  <button class="full greenbtn" id="superButton" onclick="runSuperAI()">LANCER L'ANALYSE</button>
+  <div class="result" id="superStatus">Le système est prêt.</div>
+ </div>
+ <div class="card">
+  <h3>Bitcoin</h3>
+  <div id="superBTC" class="result">En attente d'analyse.</div>
+ </div>
+ <div class="card">
+  <h3>Or</h3>
+  <div id="superGOLD" class="result">Consulte le graphique TradingView pour les données de l'or.</div>
+ </div>
+ <div class="card">
+  <h3>Résumé général</h3>
+  <div id="superGlobal" class="result">Lance l'analyse pour afficher le résumé.</div>
+ </div>
 </section>
 
-<section id="radar" class="page">
-<h2>DOUBLE RADAR 9.1</h2>
-<p class="muted">Analyse automatique des chandeliers disponibles.</p>
-
-<button style="width:100%" onclick="refreshAll()">ACTUALISER LES DEUX RADARS</button>
-
-<div class="card">
-<h3>₿ RADAR BITCOIN</h3>
-<div class="grid">
- <div class="metric"><small>Dernier prix</small><strong id="btcPrice">--</strong></div>
- <div class="metric"><small>Scénario</small><strong id="btcState">--</strong></div>
- <div class="metric"><small>Zone basse</small><strong id="btcLow">--</strong></div>
- <div class="metric"><small>Zone haute</small><strong id="btcHigh">--</strong></div>
-</div>
-<div id="btcResult" class="result">En attente.</div>
-</div>
-
-<div class="card">
-<h3>🥇 RADAR OR</h3>
-<div class="grid">
- <div class="metric"><small>Dernier prix proxy</small><strong id="goldPrice">--</strong></div>
- <div class="metric"><small>Scénario</small><strong id="goldState">--</strong></div>
- <div class="metric"><small>Zone basse</small><strong id="goldLow">--</strong></div>
- <div class="metric"><small>Zone haute</small><strong id="goldHigh">--</strong></div>
-</div>
-<div id="goldResult" class="result">En attente.</div>
-</div>
-
-<div class="card">
-<h3>Projection statistique</h3>
-<div id="projectionInfo" class="result">En attente.</div>
-</div>
+<!-- MARCHÉS -->
+<section class="page" id="market">
+ <h2>Marchés en direct</h2>
+ <div class="card">
+  <h3>Bitcoin BTC/USD</h3>
+  <div class="chartbox">
+   <iframe title="Graphique Bitcoin" src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0b1929&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1"></iframe>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Or XAU/USD</h3>
+  <div class="chartbox">
+   <iframe title="Graphique Or" src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0b1929&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1"></iframe>
+  </div>
+ </div>
 </section>
 
-<section id="signals" class="page">
-<h2>Centre des scénarios</h2>
-
-<div class="card">
-<h3>Code couleur officiel</h3>
-<div class="signal green">🟢 BIAIS HAUSSIER CONFIRMÉ</div>
-<div class="signal red">🔴 BIAIS BAISSIER CONFIRMÉ</div>
-<div class="signal yellow">🟡 ATTENDRE — NON CONFIRMÉ</div>
-<p class="muted">Ces indications sont des observations pédagogiques et non des ordres d'achat ou de vente.</p>
-</div>
-
-<div class="card">
-<h3>Situations actuelles</h3>
-<div id="signalList" class="result">En attente des analyses.</div>
-</div>
+<!-- RADAR -->
+<section class="page" id="radar">
+ <h2>Radar du marché</h2>
+ <div class="card">
+  <h3>Radar Bitcoin</h3>
+  <div class="metric blue" id="radarBtcTrend">--</div>
+  <div class="result" id="radarBtcText">En attente des données.</div>
+  <p class="muted">Zone technique estimée à partir des dernières bougies disponibles. Ce n'est pas une prévision garantie.</p>
+ </div>
+ <div class="card">
+  <h3>Radar Or</h3>
+  <div class="result">Ouvre le graphique XAU/USD pour observer les supports, résistances et mouvements du marché.</div>
+  <button class="full secondary" onclick="showPage('market')">Voir le graphique de l'or</button>
+ </div>
 </section>
 
-<section id="analysis" class="page">
-<h2>Analyse Sterling</h2>
-
-<div class="card">
-<label>Marché</label>
-<select id="aMarket">
-<option>XAUUSD</option>
-<option>BTCUSD</option>
-</select>
-
-<label>Unité de temps</label>
-<select id="timeframe">
-<option>M5</option>
-<option>M15</option>
-<option>M30</option>
-<option>H1</option>
-<option>H4</option>
-<option>D1</option>
-</select>
-
-<label>Tendance observée</label>
-<select id="trend">
-<option>Haussière</option>
-<option>Baissière</option>
-<option>Latérale</option>
-<option>Indéterminée</option>
-</select>
-
-<label>Pullback</label>
-<select id="pullback">
-<option>Observé</option>
-<option>Non observé</option>
-</select>
-
-<label>Rejet</label>
-<select id="rejection">
-<option>Confirmé</option>
-<option>Non confirmé</option>
-</select>
-
-<label>Confirmation</label>
-<select id="confirmation">
-<option>Confirmée</option>
-<option>Absente</option>
-</select>
-
-<label>Commentaire</label>
-<textarea id="comment" rows="3"></textarea>
-
-<button style="width:100%" onclick="analyzeManual()">ENREGISTRER L'OBSERVATION</button>
-
-<div id="analysisResult" class="result">En attente.</div>
-</div>
+<!-- SCÉNARIOS -->
+<section class="page" id="signals">
+ <h2>Scénarios possibles</h2>
+ <div class="card">
+  <h3>Bitcoin</h3>
+  <div id="btcScenario" class="result">En attente des données.</div>
+ </div>
+ <div class="card">
+  <h3>Or</h3>
+  <div class="result">Observe la réaction du prix autour des zones techniques sur le graphique XAU/USD.</div>
+ </div>
+ <div class="card">
+  <h3>Comment lire les scénarios ?</h3>
+  <ul class="muted">
+   <li>Haussier : le prix montre une progression.</li>
+   <li>Baissier : le prix montre une baisse.</li>
+   <li>Neutre : les informations sont insuffisantes ou contradictoires.</li>
+  </ul>
+ </div>
 </section>
 
-<section id="journal" class="page">
-<h2>Journal d'observation</h2>
-
-<div class="card">
-<div id="journalList"></div>
-<button class="danger" onclick="clearJournal()">EFFACER LE JOURNAL</button>
-</div>
+<!-- ANALYSE -->
+<section class="page" id="analysis">
+ <h2>Analyse manuelle</h2>
+ <div class="card">
+  <label>Marché observé</label>
+  <select id="aMarket">
+   <option>Bitcoin</option><option>Or XAUUSD</option>
+  </select>
+  <label>Unité de temps</label>
+  <select id="aTime">
+   <option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option>
+  </select>
+  <label>Tendance observée</label>
+  <select id="aTrend">
+   <option>Haussière</option><option>Baissière</option><option>Latérale</option>
+  </select>
+  <label>Un pullback est-il visible ?</label>
+  <select id="aPullback">
+   <option>Oui</option><option>Non</option><option>Incertain</option>
+  </select>
+  <label>Confirmation observée</label>
+  <select id="aConfirm">
+   <option>Oui</option><option>Non</option><option>En attente</option>
+  </select>
+  <label>Notes personnelles</label>
+  <textarea id="aNotes" rows="3" placeholder="Décris ce que tu observes..."></textarea>
+  <button class="full" onclick="saveObservation()">Enregistrer l'observation</button>
+ </div>
 </section>
 
-<section id="settings" class="page">
-<h2>Paramètres</h2>
-
-<div class="card">
-<h3>STERLING IA 9.1</h3>
-<p class="muted">Plateforme mobile d'observation et d'analyse pédagogique.</p>
-<p class="muted">Actualisation automatique : toutes les 60 secondes lorsque la page est visible.</p>
-<button style="width:100%" onclick="refreshAll()">ACTUALISER</button>
-<button style="width:100%;margin-top:10px" onclick="showPage('market')">GRAPHIQUES</button>
-<button style="width:100%;margin-top:10px" onclick="showPage('journal')">JOURNAL</button>
-</div>
-
-<div class="card">
-<h3>Sources des données</h3>
-<p class="muted">Bitcoin : API publique Binance, paire BTCUSDT.</p>
-<p class="muted">Or : Yahoo Finance GC=F, contrat à terme utilisé comme proxy, pas cotation spot XAUUSD.</p>
-<p class="muted">Les sources peuvent être retardées ou indisponibles.</p>
-</div>
-
-<div class="card">
-<h3>Performance du modèle</h3>
-<div id="performanceInfo" class="result">
-Aucune performance statistique validée.
-</div>
-<p class="muted">Le score de conditions n'est pas une probabilité de gain. Aucun taux de réussite n'est affiché sans tests historiques vérifiables.</p>
-</div>
+<!-- JOURNAL -->
+<section class="page" id="journal">
+ <h2>Journal d'observation</h2>
+ <div class="card">
+  <div class="muted">Historique de tes observations</div>
+  <div id="journalList"></div>
+  <button class="full secondary" onclick="clearJournal()">Effacer le journal</button>
+ </div>
 </section>
 
+<!-- PARAMÈTRES -->
+<section class="page" id="settings">
+ <h2>Paramètres</h2>
+ <div class="card">
+  <h3>STERLING IA 9.2</h3>
+  <p class="muted">Version mobile du tableau de bord.</p>
+  <button class="full" onclick="refreshAll()">Actualiser les données</button>
+  <button class="full secondary" onclick="showPage('superIA')">Ouvrir Super IA</button>
+  <button class="full secondary" onclick="showPage('market')">Ouvrir les graphiques</button>
+ </div>
+ <div class="card">
+  <h3>Sources de données</h3>
+  <p class="muted">Bitcoin : API publique Binance.</p>
+  <p class="muted">Or : graphique TradingView OANDA XAU/USD.</p>
+  <p class="muted">La disponibilité des données dépend de la connexion et des services externes.</p>
+ </div>
+ <div class="card">
+  <h3>À propos</h3>
+  <p class="muted">Sterling IA est un outil d'observation et d'apprentissage. Les scénarios ne garantissent pas les mouvements futurs du marché et ne constituent pas des recommandations financières.</p>
+ </div>
+</section>
+
+<footer>STERLING IA · Observation intelligente des marchés</footer>
 </main>
 
-<nav class="nav">
-<button class="active" onclick="showPage('home',this)"><span>⌂</span>Accueil</button>
-<button onclick="showPage('market',this)"><span>📈</span>Marché</button>
-<button onclick="showPage('radar',this)"><span>🎯</span>Radar</button>
-<button onclick="showPage('signals',this)"><span>📡</span>Scénarios</button>
-<button onclick="showPage('analysis',this)"><span>🧠</span>Analyse</button>
-<button onclick="showPage('settings',this)"><span>⚙️</span>Plus</button>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')">⌂<br>Accueil</button>
+ <button data-page="market" onclick="showPage('market')">▤<br>Marchés</button>
+ <button data-page="radar" onclick="showPage('radar')">◎<br>Radar</button>
+ <button data-page="signals" onclick="showPage('signals')">◈<br>Scénarios</button>
+ <button data-page="analysis" onclick="showPage('analysis')">⌁<br>Analyse</button>
+ <button data-page="journal" onclick="showPage('journal')">▣<br>Journal</button>
+ <button data-page="settings" onclick="showPage('settings')">⚙<br>Réglages</button>
 </nav>
-
-<footer>STERLING IA © 2026 · VERSION 9.1</footer>
 
 <script>
 (function(){
 "use strict";
 
-const $=id=>document.getElementById(id);
-
-let journal=[];
-let marketData={BTC:null,GOLD:null};
-let previousSignals={};
+const $ = id => document.getElementById(id);
+let btcData = null;
+let journal = [];
+let refreshing = false;
 
 try{
- journal=JSON.parse(localStorage.getItem("sterlingJournal")||"[]");
- if(!Array.isArray(journal))journal=[];
- previousSignals=JSON.parse(localStorage.getItem("sterlingSignals")||"{}");
-}catch(e){
- journal=[];
- previousSignals={};
+ journal = JSON.parse(localStorage.getItem("sterlingJournal") || "[]");
+ if(!Array.isArray(journal)) journal=[];
+}catch(e){journal=[];}
+
+window.showPage = function(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.toggle("active",p.id===id);
+ });
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+function money(n){
+ return Number(n).toLocaleString("en-US",{
+  style:"currency",currency:"USD",maximumFractionDigits:2
+ });
 }
 
-function save(){
+function analyzeCandles(candles){
+ if(!candles || candles.length<10) return null;
+ const closes=candles.map(c=>Number(c[4]));
+ const highs=candles.map(c=>Number(c[2]));
+ const lows=candles.map(c=>Number(c[3]));
+ const last=closes[closes.length-1];
+ const previous=closes[closes.length-6];
+ const recentHigh=Math.max(...highs.slice(-16,-1));
+ const recentLow=Math.min(...lows.slice(-16,-1));
+ const change=((last-previous)/previous)*100;
+ const avgRange=candles.slice(-10).reduce((s,c)=>{
+  return s+(Number(c[2])-Number(c[3]));
+ },0)/10;
+
+ let trend="NEUTRE";
+ if(change>0.12) trend="HAUSSIÈRE";
+ if(change< -0.12) trend="BAISSIÈRE";
+
+ let detail="Le mouvement reste hésitant.";
+ if(last>recentHigh) detail="Le prix dépasse le sommet récent : observe si le mouvement se maintient.";
+ else if(last<recentLow) detail="Le prix passe sous le creux récent : observe si la baisse se maintient.";
+ else if(trend==="HAUSSIÈRE") detail="Progression récente. Une consolidation reste possible.";
+ else if(trend==="BAISSIÈRE") detail="Recul récent. Une reprise reste possible.";
+
+ return {
+  price:last,change,trend,detail,
+  support:recentLow,
+  resistance:recentHigh,
+  zoneLow:last-avgRange,
+  zoneHigh:last+avgRange
+ };
+}
+
+async function getBTC(){
+ const response=await fetch(
+  "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=40",
+  {cache:"no-store"}
+ );
+ if(!response.ok) throw new Error("Source BTC indisponible");
+ const candles=await response.json();
+ const analysis=analyzeCandles(candles);
+ if(!analysis) throw new Error("Données BTC insuffisantes");
+ return analysis;
+}
+
+function renderBTC(data){
+ btcData=data;
+ $("btcPrice").textContent=money(data.price);
+ $("btcChange").textContent="Variation récente : "+data.change.toFixed(3)+" %";
+ $("homeBtcTrend").textContent=data.trend;
+ $("homeBtcTrend").className="metric "+(
+  data.trend==="HAUSSIÈRE"?"green":
+  data.trend==="BAISSIÈRE"?"red":"blue"
+ );
+ $("homeBtcDetail").textContent=data.detail;
+ $("radarBtcTrend").textContent=data.trend;
+ $("radarBtcText").innerHTML=
+  "<b>Prix observé :</b> "+money(data.price)+
+  "<br><b>Support récent :</b> "+money(data.support)+
+  "<br><b>Résistance récente :</b> "+money(data.resistance)+
+  "<br><b>Zone indicative :</b> "+money(data.zoneLow)+" à "+money(data.zoneHigh)+
+  "<br><br>"+data.detail;
+ $("btcScenario").innerHTML=
+  "<b>Observation :</b> "+data.trend+
+  "<br>"+data.detail+
+  "<br><br>Support récent : "+money(data.support)+
+  "<br>Résistance récente : "+money(data.resistance);
+}
+
+window.refreshAll=async function(){
+ if(refreshing) return;
+ refreshing=true;
+ $("connectionStatus").textContent="● Actualisation...";
  try{
-  localStorage.setItem("sterlingJournal",JSON.stringify(journal));
-  localStorage.setItem("sterlingSignals",JSON.stringify(previousSignals));
- }catch(e){}
- $("total").textContent=journal.length;
+  const data=await getBTC();
+  renderBTC(data);
+  $("connectionStatus").textContent="● BTC connecté";
+ }catch(error){
+  $("connectionStatus").textContent="● Source BTC indisponible";
+  $("btcPrice").textContent="Indisponible";
+  $("homeBtcDetail").textContent="Vérifie ta connexion puis réessaie.";
+  $("radarBtcText").textContent="Données indisponibles.";
+  $("btcScenario").textContent="Impossible de calculer le scénario.";
+ }finally{
+  $("lastUpdate").textContent=new Date().toLocaleString("fr-FR");
+  refreshing=false;
+ }
+};
+
+window.runSuperAI=async function(){
+ $("superStatus").textContent="Analyse des données en cours...";
+ $("superButton").disabled=true;
+ try{
+  await window.refreshAll();
+  if(!btcData){
+   $("superBTC").textContent="Données Bitcoin indisponibles. Réessaie plus tard.";
+   $("superGlobal").textContent="Analyse incomplète.";
+  }else{
+   $("superBTC").innerHTML=
+    "<b>Tendance observée :</b> "+btcData.trend+
+    "<br><b>Prix :</b> "+money(btcData.price)+
+    "<br><b>Variation récente :</b> "+btcData.change.toFixed(3)+" %"+
+    "<br><b>Zone technique indicative :</b> "+
+    money(btcData.zoneLow)+" – "+money(btcData.zoneHigh)+
+    "<br><br>"+btcData.detail;
+   $("superGlobal").textContent=
+    "Bitcoin : "+btcData.trend+
+    ". Les données de l'or doivent être observées séparément sur le graphique. "+
+    "Aucune direction future n'est certaine.";
+  }
+  $("superGOLD").textContent=
+   "Consulte le graphique XAU/USD dans la section Marchés. "+
+   "Cette version ne récupère pas encore automatiquement les bougies de l'or.";
+  $("superStatus").textContent="Analyse terminée. Résultats pédagogiques uniquement.";
+ }catch(error){
+  $("superStatus").textContent="Une erreur est survenue. Réessaie.";
+ }finally{
+  $("superButton").disabled=false;
+ }
+};
+
+function renderJournal(){
+ $("journalCount").textContent=journal.length;
+ if(!journal.length){
+  $("journalList").innerHTML="<p class='muted'>Aucune observation enregistrée.</p>";
+  return;
+ }
+ $("journalList").innerHTML=journal.map(item=>
+  "<div class='result'><b>"+escapeHTML(item.market)+" · "+
+  escapeHTML(item.time)+"</b><br>"+
+  escapeHTML(item.date)+"<br>"+
+  "Tendance : "+escapeHTML(item.trend)+
+  "<br>Pullback : "+escapeHTML(item.pullback)+
+  "<br>Confirmation : "+escapeHTML(item.confirm)+
+  "<br>"+escapeHTML(item.notes)+"</div>"
+ ).join("");
 }
 
-function number(v){
- return Number(v).toLocaleString("en-US",{maximumFractionDigits:2});
-}
-
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
+function escapeHTML(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",
   '"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function record(market,title,message){
- journal.unshift({
-  market,title,message,
+window.saveObservation=function(){
+ const item={
+  market:$("aMarket").value,
+  time:$("aTime").value,
+  trend:$("aTrend").value,
+  pullback:$("aPullback").value,
+  confirm:$("aConfirm").value,
+  notes:$("aNotes").value,
   date:new Date().toLocaleString("fr-FR")
- });
- if(journal.length>200)journal.length=200;
- save();
-}
-
-function analyzeCandles(data){
- if(data.length<20)throw new Error("Pas assez de chandeliers.");
-
- const c=data.slice(-30);
- const last=c[c.length-1];
- const previous=c.slice(-16,-1);
-
- const ranges=c.slice(-15).map(x=>x.high-x.low);
- const avgRange=ranges.reduce((a,b)=>a+b,0)/ranges.length;
-
- const resistance=Math.max(...previous.map(x=>x.high));
- const support=Math.min(...previous.map(x=>x.low));
-
- const upTrend=last.close>c[c.length-5].close;
- const downTrend=last.close<c[c.length-5].close;
- const bullish=last.close>last.open;
- const bearish=last.close<last.open;
-
- const breakout=last.close>resistance;
- const breakdown=last.close<support;
-
- let signal="WAIT";
- let reason="Conditions insuffisantes. Attendre une confirmation.";
- let score=0;
-
- if(upTrend)score++;
- if(downTrend)score++;
- if(bullish)score++;
- if(bearish)score++;
-
- if(breakout && bullish && upTrend){
-  signal="BULL";
-  reason="Cassure haute, bougie haussière et tendance positive.";
- }
- else if(breakdown && bearish && downTrend){
-  signal="BEAR";
-  reason="Cassure basse, bougie baissière et tendance négative.";
- }
- else if(breakout||breakdown){
-  reason="Cassure détectée. Confirmation supplémentaire nécessaire.";
- }
-
- return {
-  price:last.close,
-  support,
-  resistance,
-  lowZone:Math.max(0,last.close-avgRange),
-  highZone:last.close+avgRange,
-  avgRange,
-  signal,
-  reason,
-  trend:upTrend?"Haussière":downTrend?"Baissière":"Latérale",
-  score,
-  time:last.time
  };
-}
-
-function signalColor(signal){
- if(signal==="BULL")return "#15803d";
- if(signal==="BEAR")return "#b91c1c";
- return "#a16207";
-}
-
-function signalName(signal){
- if(signal==="BULL")return "BIAIS HAUSSIER";
- if(signal==="BEAR")return "BIAIS BAISSIER";
- return "ATTENDRE";
-}
-
-async function getBTC(){
- const url="https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=60";
- const r=await fetch(url);
- if(!r.ok)throw new Error("Binance indisponible");
- const d=await r.json();
-
- return d.slice(0,-1).map(x=>({
-  open:+x[1],high:+x[2],low:+x[3],
-  close:+x[4],time:+x[0]
- }));
-}
-
-async function getGold(){
- const url="https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=5d&interval=5m";
- const r=await fetch(url);
- if(!r.ok)throw new Error("Yahoo Finance indisponible");
-
- const d=await r.json();
- const result=d.chart?.result?.[0];
- if(!result)throw new Error("Aucune donnée pour l'or.");
-
- const q=result.indicators.quote[0];
-
- return result.timestamp.map((t,i)=>({
-  open:q.open[i],high:q.high[i],
-  low:q.low[i],close:q.close[i],time:t
- })).filter(x=>
-  [x.open,x.high,x.low,x.close].every(Number.isFinite)
- );
-}
-
-async function enableNotifications(){
- if(!("Notification" in window)){
-  alert("Notifications non prises en charge.");
-  return;
- }
- try{
-  const p=await Notification.requestPermission();
-  $("notificationStatus").textContent=
-   p==="granted"?"Notifications autorisées.":"Notifications non autorisées.";
- }catch(e){
-  $("notificationStatus").textContent="Impossible d'activer les notifications.";
- }
-}
-
-window.enableNotifications=enableNotifications;
-
-function alertChange(name,data){
- const old=previousSignals[name];
-
- if(old===data.signal)return;
-
- previousSignals[name]=data.signal;
-
- record(name,"Changement de scénario",
-  signalName(data.signal)+" : "+data.reason);
-
- if("Notification" in window &&
-    Notification.permission==="granted"){
-  try{
-   new Notification("STERLING IA — "+name,{
-    body:signalName(data.signal)+" : "+data.reason
-   });
-  }catch(e){}
- }
-}
-
-function showMarket(prefix,data,label){
- const bg=signalColor(data.signal);
-
- $(prefix+"Price").textContent=number(data.price);
- $(prefix+"State").textContent=signalName(data.signal);
- $(prefix+"State").style.color=bg;
- $(prefix+"Low").textContent=number(data.lowZone);
- $(prefix+"High").textContent=number(data.highZone);
-
- $(prefix+"Result").innerHTML=`
-  <div class="signal" style="background:${bg}">
-   ${signalName(data.signal)}
-  </div>
-  <strong>${label}</strong>
-  <p>${escapeHTML(data.reason)}</p>
-  <p>Tendance : ${data.trend}</p>
-  <p>Support : ${number(data.support)}</p>
-  <p>Résistance : ${number(data.resistance)}</p>
-  <p>Zone basse : ${number(data.lowZone)}</p>
-  <p>Zone haute : ${number(data.highZone)}</p>
-  <p class="muted">Score de conditions : ${data.score}/4. Ce score n'est pas une probabilité de réussite.</p>
- `;
-}
-
-async function updateOne(name,fetcher,prefix,label){
- try{
-  const candles=await fetcher();
-  const data=analyzeCandles(candles);
-  marketData[name]=data;
-  showMarket(prefix,data,label);
-  alertChange(name,data);
-  return true;
- }catch(e){
-  marketData[name]=null;
-  $(prefix+"State").textContent="Indisponible";
-  $(prefix+"Result").textContent="Source indisponible : "+e.message;
-  return false;
- }
-}
-
-function updateProjection(){
- let html="";
-
- ["BTC","GOLD"].forEach(name=>{
-  const d=marketData[name];
-
-  if(!d){
-   html+="<p>"+name+" : données indisponibles.</p>";
-   return;
-  }
-
-  html+=`
-   <div class="scenario">
-    <strong>${name}</strong>
-    <p>Prix : ${number(d.price)}</p>
-    <p>Zone basse : ${number(d.lowZone)}</p>
-    <p>Zone haute : ${number(d.highZone)}</p>
-    <p>Support : ${number(d.support)}</p>
-    <p>Résistance : ${number(d.resistance)}</p>
-    <p class="muted">Zones estimatives basées sur l'amplitude récente.</p>
-   </div>`;
- });
-
- $("projectionInfo").innerHTML=html||
- "Aucune projection disponible.";
-}
-
-function updateSignals(){
- let html="";
-
- ["BTC","GOLD"].forEach(name=>{
-  const d=marketData[name];
-
-  if(!d){
-   html+=`<div class="scenario">🟡 ${name} : données indisponibles.</div>`;
-   return;
-  }
-
-  html+=`
-   <div class="scenario" style="border-left:5px solid ${signalColor(d.signal)}">
-    <h3>${name}</h3>
-    <div class="signal" style="background:${signalColor(d.signal)}">
-     ${signalName(d.signal)}
-    </div>
-    <p>${escapeHTML(d.reason)}</p>
-    <p>Prix : ${number(d.price)}</p>
-    <p>Zone haute : ${number(d.highZone)}</p>
-    <p>Zone basse : ${number(d.lowZone)}</p>
-   </div>`;
- });
-
- $("signalList").innerHTML=html;
-}
-
-function updateHome(){
- $("homeBTC").textContent=marketData.BTC?
-  number(marketData.BTC.price):"Indisponible";
-
- $("homeGOLD").textContent=marketData.GOLD?
-  number(marketData.GOLD.price):"Indisponible";
-
- $("homeState").textContent=
-  "BTC : "+(marketData.BTC?signalName(marketData.BTC.signal):"Indisponible")+
-  " | OR : "+(marketData.GOLD?signalName(marketData.GOLD.signal):"Indisponible");
-}
-
-window.refreshAll=async function(){
- $("status").textContent="● ANALYSE DES MARCHÉS...";
-
- const results=await Promise.all([
-  updateOne("BTC",getBTC,"btc","BITCOIN"),
-  updateOne("GOLD",getGold,"gold","OR")
- ]);
-
- $("updated").textContent=new Date().toLocaleTimeString("fr-FR");
-
- $("status").textContent=results.every(Boolean)?
-  "● DEUX RADARS ACTUALISÉS":
-  "● DONNÉES PARTIELLEMENT DISPONIBLES";
-
- updateProjection();
- updateSignals();
- updateHome();
+ journal.unshift(item);
+ journal=journal.slice(0,100);
+ try{localStorage.setItem("sterlingJournal",JSON.stringify(journal));}
+ catch(e){}
+ $("aNotes").value="";
+ renderJournal();
+ alert("Observation enregistrée.");
 };
 
-window.analyzeManual=function(){
- const market=$("aMarket").value;
- const trend=$("trend").value;
- const pull=$("pullback").value;
- const rejection=$("rejection").value;
- const confirmation=$("confirmation").value;
- const comment=$("comment").value;
-
- const message=
-  "Tendance : "+trend+
-  " | Pullback : "+pull+
-  " | Rejet : "+rejection+
-  " | Confirmation : "+confirmation+
-  " | Commentaire : "+comment;
-
- $("analysisResult").textContent="Observation enregistrée : "+message;
- record(market,"Analyse manuelle",message);
+window.clearJournal=function(){
+ if(!confirm("Effacer toutes les observations ?")) return;
+ journal=[];
+ try{localStorage.removeItem("sterlingJournal");}catch(e){}
+ renderJournal();
 };
 
-window.showPage=function(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $(id).classList.add("active");
+renderJournal();
+window.refreshAll();
+setInterval(()=>window.refreshAll(),60000);
 
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden) window.refreshAll();
+});
 
- if(btn){
-  btn.classList.add("active");
- }else{
-  const navButton=document.querySelector('.nav button[onclick*="showPage(\\''+id+'\\'"]');
-  if(navButton)navButton.classList.add("active");
- }
-
- if(id==="journal")renderJournal();
- if(id==="signals")updateSignals();
- if(id==="radar")updateProjection();
-
- window.scrollTo(0
+})();
+</script>
+</body>
+    </html>
  
