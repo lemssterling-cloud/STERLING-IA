@@ -196,7 +196,8 @@ footer{text-align:center;padding:18px;color:#7089a2;font-size:10px}
 
 <footer>STERLING IA © 2026 · VERSION 8.0</footer>
 
-<script>
+lowZone,highZone,
+avgRange,trend,scenari<script>
 (function(){
 "use strict";
 
@@ -260,8 +261,7 @@ else if(last.close<last.open)scenario="Bougie baissière";
 return{
 price:last.close,
 support,resistance,
-lowZone,highZone,
-avgRange,trend,scenario,
+o,
 count:c.length,
 time:last.time
 };
@@ -318,124 +318,443 @@ const data=analyzeCandles(candles);
 marketData[name]=data;
 showMarket(prefix,data,label);
 record(name==="BTC"?"BTCUSD":"XAUUSD",data.scenario,
-"Tendance : "+data.trend+" | Prix : "+number(data.price));
-return true;
-}catch(e){
-$(prefix+"State").textContent="Indisponible";
-$(prefix+"Result").textContent="Source indisponible : "+e.message;
-marketData[name]=null;
-return false;
-}
-}
+"Tend
+</body>
+  </html>
+<script>
+(function(){
+"use strict";
 
-window.refreshAll=async function(){
-$("status").textContent="● ACTUALISATION DES DEUX MARCHÉS...";
-$("projectionInfo").textContent="Calcul des projections...";
-const results=await Promise.all([
-updateOne("BTC",getBTC,"btc","BITCOIN"),
-updateOne("GOLD",getGold,"gold","OR")
-]);
+const $ = id => document.getElementById(id);
 
-$("homeBTC").textContent=marketData.BTC?number(marketData.BTC.price):"Indisponible";
-$("homeGOLD").textContent=marketData.GOLD?number(marketData.GOLD.price):"Indisponible";
-$("updated").textContent=new Date().toLocaleTimeString("fr-FR");
-$("status").textContent=results.every(Boolean)
-?"● DEUX SOURCES ACTUALISÉES"
-:"● CERTAINES SOURCES INDISPONIBLES";
+let journal = [];
+let marketData = {BTC:null,GOLD:null};
+let previousSignals = {};
+let observations = {};
+let notificationPermission = "default";
 
-updateProjection();
-updateSignals();
-};
-
-function updateProjection(){
-let html="";
-["BTC","GOLD"].forEach(name=>{
-const d=marketData[name];
-if(!d){
-html+="<p>"+name+" : projection indisponible.</p>";
-return;
-}
-html+="<div class='scenario'><strong>"+name+"</strong>"+
-"<p>Prix observé : "+number(d.price)+"</p>"+
-"<p>Zone basse estimative : "+number(d.lowZone)+"</p>"+
-"<p>Zone haute estimative : "+number(d.highZone)+"</p>"+
-"<p>Support observé : "+number(d.support)+"</p>"+
-"<p>Résistance observée : "+number(d.resistance)+"</p>"+
-"<p class='muted'>Projection statistique fondée sur l'amplitude récente. Ce n'est pas une prévision certaine.</p></div>";
-});
-$("projectionInfo").innerHTML=html;
+try {
+  journal = JSON.parse(localStorage.getItem("sterlingJournal") || "[]");
+  if(!Array.isArray(journal)) journal=[];
+  previousSignals = JSON.parse(localStorage.getItem("sterlingSignals") || "{}");
+  observations = JSON.parse(localStorage.getItem("sterlingResults") || "{}");
+} catch(e) {
+  journal=[];
+  previousSignals={};
+  observations={};
 }
 
-function updateSignals(){
-let html="";
-["BTC","GOLD"].forEach(name=>{
-const d=marketData[name];
-html+="<div class='scenario'><strong>"+name+"</strong><p>"+
-(d?d.scenario+" — "+d.trend:"Données indisponibles")+
-"</p></div>";
-});
-$("signalList").innerHTML=html;
+function save(){
+  try {
+    localStorage.setItem("sterlingJournal",JSON.stringify(journal));
+    localStorage.setItem("sterlingSignals",JSON.stringify(previousSignals));
+    localStorage.setItem("sterlingResults",JSON.stringify(observations));
+  } catch(e){}
+  $("total").textContent=journal.length;
 }
 
-window.analyze=function(){
-const market=$("aMarket").value;
-const trend=$("trend").value;
-const pull=$("pullback").value;
-const rejection=$("rejection").value;
-const confirmation=$("confirmation").value;
-const comment=$("comment").value;
-
-const message="Tendance : "+trend+
-" | Pullback : "+pull+
-" | Rejet : "+rejection+
-" | Confirmation : "+confirmation+
-" | Commentaire : "+comment;
-
-$("analysisResult").textContent="Observation enregistrée : "+message;
-record(market,"Analyse manuelle",message);
-};
-
-window.showPage=function(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-$(id).classList.add("active");
-document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
-if(id==="journal")renderJournal();
-window.scrollTo(0,0);
-};
-
-function renderJournal(){
-$("journalList").innerHTML=journal.length?
-journal.map(x=>"<div class='item'><strong>"+
-escapeHTML(x.market)+"</strong> · "+escapeHTML(x.date)+
-"<p>"+escapeHTML(x.title)+"</p><p class='muted'>"+
-escapeHTML(x.message)+"</p></div>").join("")
-:"<p class='muted'>Aucune observation.</p>";
+function number(v){
+  return Number(v).toLocaleString("en-US",{maximumFractionDigits:2});
 }
 
 function escapeHTML(s){
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
+  return String(s??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function record(market,title,message){
+  journal.unshift({
+    market,title,message,
+    date:new Date().toLocaleString("fr-FR")
+  });
+  if(journal.length>200) journal.length=200;
+  save();
+}
+
+function analyzeCandles(data){
+  if(data.length<20) throw new Error("Données insuffisantes");
+
+  const c=data.slice(-30);
+  const last=c[c.length-1];
+  const prev=c[c.length-2];
+
+  // Niveaux calculés sans inclure la dernière bougie
+  const previous=c.slice(-16,-1);
+  const resistance=Math.max(...previous.map(x=>x.high));
+  const support=Math.min(...previous.map(x=>x.low));
+
+  const ranges=c.slice(-15).map(x=>x.high-x.low);
+  const avgRange=ranges.reduce((a,b)=>a+b,0)/ranges.length;
+
+  const bullish=last.close>last.open;
+  const bearish=last.close<last.open;
+
+  const previousTrend=c[c.length-5].close;
+  const upTrend=last.close>previousTrend;
+  const downTrend=last.close<previousTrend;
+
+  const breakout=last.close>resistance;
+  const breakdown=last.close<support;
+
+  let signal="WAIT";
+  let reason="Conditions insuffisantes. Attendre une confirmation.";
+
+  // Scénarios éducatifs : plusieurs conditions doivent être réunies.
+  if(breakout && bullish && upTrend){
+    signal="BUY";
+    reason="Cassure haute et pression haussière détectées. Scénario à surveiller.";
+  }
+  else if(breakdown && bearish && downTrend){
+    signal="SELL";
+    reason="Cassure basse et pression baissière détectées. Scénario à surveiller.";
+  }
+  else if(breakout || breakdown){
+    reason="Cassure détectée mais confirmation incomplète.";
+  }
+
+  const lowZone=Math.max(0,last.close-avgRange);
+  const highZone=last.close+avgRange;
+
+  return {
+    price:last.close,
+    support,
+    resistance,
+    lowZone,
+    highZone,
+    avgRange,
+    signal,
+    reason,
+    trend:upTrend?"Haussière":downTrend?"Baissière":"Latérale",
+    time:last.time
+  };
+}
+
+function color(signal){
+  if(signal==="BUY") return "#16a34a";
+  if(signal==="SELL") return "#dc2626";
+  return "#eab308";
+}
+
+function signalName(signal){
+  if(signal==="BUY") return "ACHAT";
+  if(signal==="SELL") return "VENTE";
+  return "ATTENDRE";
+}
+
+function alertSignal(name,data){
+  const old=previousSignals[name];
+
+  if(old===data.signal) return;
+
+  previousSignals[name]=data.signal;
+
+  const message=name+" : "+signalName(data.signal)+" — "+data.reason;
+
+  record(name==="BTC"?"BTCUSD":"XAUUSD",
+    "Nouvelle alerte "+signalName(data.signal),message);
+
+  // Notification Android si l'autorisation a déjà été accordée.
+  if("Notification" in window &&
+     Notification.permission==="granted"){
+    try {
+      new Notification("STERLING IA — "+name,{
+        body:message
+      });
+    } catch(e){}
+  }
+}
+
+function showMarket(prefix,data,label){
+  const signalColor=color(data.signal);
+
+  $(prefix+"Price").textContent=number(data.price);
+  $(prefix+"State").textContent=signalName(data.signal);
+  $(prefix+"State").style.color=signalColor;
+  $(prefix+"Low").textContent=number(data.lowZone);
+  $(prefix+"High").textContent=number(data.highZone);
+
+  $(prefix+"Result").innerHTML=`
+    <div style="background:${signalColor};color:white;padding:12px;border-radius:9px;text-align:center;font-weight:bold">
+      ${signalName(data.signal)}
+    </div>
+    <p><strong>${label}</strong></p>
+    <p>${escapeHTML(data.reason)}</p>
+    <p>Tendance : ${data.trend}</p>
+    <p>Support : ${number(data.support)}</p>
+    <p>Résistance : ${number(data.resistance)}</p>
+    <p>Zone basse estimative : ${number(data.lowZone)}</p>
+    <p>Zone haute estimative : ${number(data.highZone)}</p>
+    <p class="muted">Scénario pédagogique, non garanti.</p>
+  `;
+}
+
+async function getBTC(){
+  const url="https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=60";
+  const r=await fetch(url);
+  if(!r.ok) throw new Error("Binance indisponible");
+
+  const d=await r.json();
+  return d.map(x=>({
+    open:+x[1],
+    high:+x[2],
+    low:+x[3],
+    close:+x[4],
+    time:+x[0]
+  }));
+}
+
+async function getGold(){
+  const url="https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=5d&interval=5m";
+  const r=await fetch(url);
+  if(!r.ok) throw new Error("Yahoo Finance indisponible");
+
+  const d=await r.json();
+  const result=d.chart?.result?.[0];
+  if(!result) throw new Error("Données or indisponibles");
+
+  const q=result.indicators.quote[0];
+
+  return result.timestamp.map((t,i)=>({
+    open:q.open[i],
+    high:q.high[i],
+    low:q.low[i],
+    close:q.close[i],
+    time:t
+  })).filter(x=>
+    [x.open,x.high,x.low,x.close].every(Number.isFinite)
+  );
+}
+
+async function updateOne(name,fetcher,prefix,label){
+  try {
+    const candles=await fetcher();
+    const data=analyzeCandles(candles);
+
+    marketData[name]=data;
+    showMarket(prefix,data,label);
+    alertSignal(name,data);
+    return true;
+
+  } catch(e){
+    marketData[name]=null;
+    $(prefix+"State").textContent="Indisponible";
+    $(prefix+"Result").textContent="Erreur : "+e.message;
+    return false;
+  }
+}
+
+function updateProjection(){
+  let html="";
+
+  ["BTC","GOLD"].forEach(name=>{
+    const d=marketData[name];
+
+    if(!d){
+      html+="<p>"+name+" : données indisponibles.</p>";
+      return;
+    }
+
+    html+=`
+      <div class="scenario">
+        <strong>${name}</strong>
+        <p>Prix : ${number(d.price)}</p>
+        <p>Zone basse : ${number(d.lowZone)}</p>
+        <p>Zone haute : ${number(d.highZone)}</p>
+        <p>Support : ${number(d.support)}</p>
+        <p>Résistance : ${number(d.resistance)}</p>
+      </div>`;
+  });
+
+  $("projectionInfo").innerHTML=html;
+}
+
+function updateSignals(){
+  let html="";
+
+  ["BTC","GOLD"].forEach(name=>{
+    const d=marketData[name];
+
+    if(!d){
+      html+=`<div class="scenario">🟡 ${name} : données indisponibles</div>`;
+      return;
+    }
+
+    const bg=color(d.signal);
+
+    html+=`
+      <div class="scenario" style="border-left:5px solid ${bg}">
+        <h3>${name}</h3>
+        <div style="background:${bg};padding:10px;border-radius:8px;color:white;font-weight:bold">
+          ${signalName(d.signal)}
+        </div>
+        <p>${escapeHTML(d.reason)}</p>
+        <p>Prix observé : ${number(d.price)}</p>
+        <p>Objectif de surveillance haut : ${number(d.highZone)}</p>
+        <p>Objectif de surveillance bas : ${number(d.lowZone)}</p>
+        <p class="muted">Aucune garantie de résultat. Simulation pédagogique.</p>
+      </div>`;
+  });
+
+  $("signalList").innerHTML=html;
+}
+
+function updateHome(){
+  $("homeBTC").textContent=marketData.BTC?
+    number(marketData.BTC.price):"Indisponible";
+
+  $("homeGOLD").textContent=marketData.GOLD?
+    number(marketData.GOLD.price):"Indisponible";
+
+  const d=marketData.BTC||marketData.GOLD;
+
+  $("homeState").textContent=d?
+    "BTC : "+(marketData.BTC?signalName(marketData.BTC.signal):"Indisponible")+
+    " | OR : "+(marketData.GOLD?signalName(marketData.GOLD.signal):"Indisponible"):
+    "En attente des données.";
+}
+
+function performance(){
+  const values=Object.values(observations);
+  const wins=values.filter(x=>x==="WIN").length;
+  const losses=values.filter(x=>x==="LOSS").length;
+  const total=wins+losses;
+
+  return total?
+    (wins/total*100).toFixed(1)+"% ("+total+" résultats vérifiés)":
+    "Non calculable";
+}
+
+window.refreshAll=async function(){
+  $("status").textContent="● ANALYSE DES MARCHÉS...";
+
+  $("projectionInfo").textContent="Calcul des projections...";
+
+  const results=await Promise.all([
+    updateOne("BTC",getBTC,"btc","BITCOIN"),
+    updateOne("GOLD",getGold,"gold","OR")
+  ]);
+
+  $("updated").textContent=new Date().toLocaleTimeString("fr-FR");
+
+  $("status").textContent=results.every(Boolean)?
+    "● RADARS ACTUALISÉS":
+    "● DONNÉES PARTIELLEMENT DISPONIBLES";
+
+  updateProjection();
+  updateSignals();
+  updateHome();
+  renderPerformance();
+};
+
+function renderPerformance(){
+  const html=`
+    <div class="scenario">
+      <h3>Performance vérifiée</h3>
+      <p style="font-size:24px;color:#38bdf8;font-weight:bold">
+        ${performance()}
+      </p>
+      <p class="muted">
+        Le taux est calculé uniquement sur les résultats enregistrés
+        comme gagnants ou perdants. Aucun pourcentage fictif.
+      </p>
+    </div>`;
+
+  $("projectionInfo").innerHTML+=html;
+}
+
+window.analyze=function(){
+  const market=$("aMarket").value;
+  const trend=$("trend").value;
+  const pull=$("pullback").value;
+  const rejection=$("rejection").value;
+  const confirmation=$("confirmation").value;
+  const comment=$("comment").value;
+
+  const message=
+    "Tendance : "+trend+
+    " | Pullback : "+pull+
+    " | Rejet : "+rejection+
+    " | Confirmation : "+confirmation+
+    " | Commentaire : "+comment;
+
+  $("analysisResult").textContent="Observation enregistrée : "+message;
+
+  record(market,"Analyse manuelle",message);
+};
+
+window.showPage=function(id,btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  $(id).classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
+  if(btn) btn.classList.add("active");
+
+  if(id==="journal") renderJournal();
+  if(id==="signals") updateSignals();
+  if(id==="radar") updateProjection();
+
+  window.scrollTo(0,0);
+};
+
+function renderJournal(){
+  $("journalList").innerHTML=journal.length?
+    journal.map(x=>`
+      <div class="item">
+        <strong>${escapeHTML(x.market)}</strong> · ${escapeHTML(x.date)}
+        <p>${escapeHTML(x.title)}</p>
+        <p class="muted">${escapeHTML(x.message)}</p>
+      </div>`).join("")
+    :"<p class='muted'>Aucune observation.</p>";
 }
 
 window.clearJournal=function(){
-if(confirm("Effacer toutes les observations ?")){
-journal=[];
-saveJournal();
-renderJournal();
-}
+  if(confirm("Effacer toutes les observations ?")){
+    journal=[];
+    save();
+    renderJournal();
+  }
+};
+
+// Autorisation des notifications sur demande de l'utilisateur.
+window.enableSterlingNotifications=async function(){
+  if(!("Notification" in window)){
+    alert("Notifications non prises en charge par ce navigateur.");
+    return;
+  }
+
+  const permission=await Notification.requestPermission();
+  alert(permission==="granted"?
+    "Notifications Sterling IA activées.":
+    "Notifications non autorisées.");
+};
+
+window.recordSterlingResult=function(market,result){
+  if(!["WIN","LOSS"].includes(result)) return;
+
+  observations[market+"_"+Date.now()]=result;
+
+  try {
+    localStorage.setItem("sterlingResults",JSON.stringify(observations));
+  } catch(e){}
+
+  renderPerformance();
 };
 
 $("total").textContent=journal.length;
+
 refreshAll();
+renderPerformance();
+
 setInterval(()=>{
-if(document.visibilityState==="visible")refreshAll();
+  if(document.visibilityState==="visible"){
+    refreshAll();
+  }
 },60000);
 
 })();
 </script>
-</body>
-  </html>
+  
   
