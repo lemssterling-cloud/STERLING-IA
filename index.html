@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -32,11 +33,11 @@ font-family:Arial,sans-serif;height:100dvh;overflow:hidden
 }
 button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
+button:disabled{opacity:.5;cursor:wait}
 .app{height:100dvh;display:flex;flex-direction:column}
 header{
 height:62px;display:flex;align-items:center;padding:0 13px;
-gap:12px;border-bottom:1px solid var(--border);
-flex-shrink:0
+gap:12px;border-bottom:1px solid var(--border);flex-shrink:0
 }
 .brand{font-size:19px;font-weight:800}
 .brand span{color:var(--accent)}
@@ -47,20 +48,16 @@ min-width:43px;min-height:43px
 }
 main{flex:1;overflow-y:auto;min-height:0}
 .welcome{
-max-width:760px;margin:25px auto;padding:15px;
-text-align:center
+max-width:760px;margin:25px auto;padding:15px;text-align:center
 }
 .logo{
 width:65px;height:65px;border-radius:22px;
 background:linear-gradient(135deg,#153e60,#087ba8);
-display:grid;place-items:center;margin:0 auto 15px;
-font-size:32px
+display:grid;place-items:center;margin:0 auto 15px;font-size:32px
 }
 .welcome h1{font-size:27px;margin:8px}
 .welcome p{color:var(--muted);font-size:14px}
-.market-panel{
-max-width:760px;margin:15px auto;padding:0 13px;
-}
+.market-panel{max-width:760px;margin:15px auto;padding:0 13px}
 .market-top{
 display:flex;align-items:center;justify-content:space-between;
 gap:10px;margin-bottom:12px
@@ -69,7 +66,7 @@ gap:10px;margin-bottom:12px
 select{
 background:var(--surface);color:var(--text);
 border:1px solid var(--border);border-radius:10px;
-padding:11px;min-height:44px
+padding:11px;min-height:44px;max-width:60%
 }
 .chart-box{
 background:var(--panel);border:1px solid var(--border);
@@ -89,22 +86,18 @@ padding:14px;text-align:left
 .radar-title{display:flex;align-items:center;gap:9px;
 font-weight:bold;margin-bottom:9px}
 .radar p{font-size:13px;color:var(--muted);line-height:1.6;margin:5px 0}
-.messages{
-max-width:760px;margin:auto;padding:10px 15px
-}
+.messages{max-width:760px;margin:auto;padding:10px 15px}
 .message{display:flex;gap:10px;margin:17px 0;align-items:flex-start}
 .message.user{justify-content:flex-end}
-.message-content{font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.message-content{font-size:14px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
 .message.user .message-content{
-background:var(--surface);padding:12px 15px;
-border-radius:18px;max-width:85%
+background:var(--surface);padding:12px 15px;border-radius:18px;max-width:85%
 }
 .message.assistant .message-content{flex:1;padding:5px 2px}
 .avatar{
 width:34px;height:34px;flex-shrink:0;border-radius:12px;
 background:var(--surface);display:grid;place-items:center
 }
-.message-content strong{color:var(--accent)}
 .composer-area{
 padding:10px 13px 14px;background:var(--bg);flex-shrink:0
 }
@@ -122,9 +115,7 @@ width:45px;height:45px;border:0;border-radius:50%;
 background:var(--accent);color:#07111c;font-size:23px;font-weight:bold
 }
 .bottom-note{text-align:center;font-size:10px;color:var(--muted);padding-top:8px}
-.overlay{
-position:fixed;inset:0;background:#0009;z-index:10;display:none
-}
+.overlay{position:fixed;inset:0;background:#0009;z-index:10;display:none}
 .overlay.show{display:block}
 .drawer{
 position:absolute;left:0;top:0;bottom:0;width:min(310px,85%);
@@ -145,7 +136,10 @@ background:transparent;text-align:left;font-size:14px
 flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 }
 .delete-chat{width:38px!important;text-align:center!important;color:#e77!important}
-.drawer-footer{margin-top:auto;border-top:1px solid var(--border);padding-top:13px;color:var(--muted);font-size:12px}
+.drawer-footer{
+margin-top:auto;border-top:1px solid var(--border);
+padding-top:13px;color:var(--muted);font-size:12px
+}
 .menu{
 position:fixed;top:58px;right:9px;width:230px;
 background:var(--panel);border:1px solid var(--border);
@@ -180,7 +174,7 @@ display:flex;justify-content:space-between;align-items:center;gap:10px
 <div class="app">
 
 <header>
-<button class="icon-btn" onclick="toggleDrawer()">☰</button>
+<button class="icon-btn" onclick="toggleDrawer()" aria-label="Historique">☰</button>
 <div class="brand">STERLING <span>IA</span></div>
 <div class="header-actions">
 <button class="icon-btn" onclick="newChat()" title="Nouvelle conversation">✎</button>
@@ -189,7 +183,6 @@ display:flex;justify-content:space-between;align-items:center;gap:10px
 </header>
 
 <main id="main">
-
 <section class="welcome" id="welcome">
 <div class="logo">✦</div>
 <h1>STERLING IA</h1>
@@ -214,9 +207,7 @@ display:flex;justify-content:space-between;align-items:center;gap:10px
 </div>
 
 <div class="radar">
-<div class="radar-title">
-<span>✦</span> RADAR STERLING
-</div>
+<div class="radar-title"><span>✦</span> RADAR STERLING</div>
 <p id="radarText">
 Graphique chargé. Le radar attend les données et ne fournit pas encore d'analyse automatique.
 </p>
@@ -229,7 +220,7 @@ Graphique chargé. Le radar attend les données et ne fournit pas encore d'analy
 <div class="composer-area">
 <div class="composer">
 <input id="prompt" placeholder="Message à Sterling IA..." autocomplete="off">
-<button class="send" onclick="sendMessage()">↑</button>
+<button class="send" id="sendButton" onclick="sendMessage()">↑</button>
 </div>
 <div class="bottom-note">
 Sterling IA peut faire des erreurs. Vérifie les informations importantes.
@@ -264,115 +255,41 @@ Sterling IA peut faire des erreurs. Vérifie les informations importantes.
 </div>
 <div class="settings-content">
 <div class="setting-row">
-<div>
-<strong>Langue</strong>
-<small>Langue de l'application</small>
-</div>
+<div><strong>Langue</strong><small>Langue de l'application</small></div>
 <select id="language" onchange="changeLanguage(this.value)">
 <option value="fr">Français</option>
 <option value="en">English</option>
 </select>
 </div>
 <div class="setting-row">
-<div>
-<strong>Apparence</strong>
-<small>Choisir le thème</small>
-</div>
+<div><strong>Apparence</strong><small>Choisir le thème</small></div>
 <select id="theme" onchange="changeTheme(this.value)">
 <option value="dark">Sombre</option>
 <option value="light">Clair</option>
 </select>
 </div>
 <div class="setting-row">
-<div>
-<strong>Version</strong>
-<small>STERLING IA 2.0</small>
-</div>
+<div><strong>Version</strong><small>STERLING IA 2.0</small></div>
 </div>
 </div>
 </div>
 
 <script>
-let language=localStorage.getItem("sterling-language")||"fr";
-let theme=localStorage.getItem("sterling-theme")||"dark";
-let chats=JSON.parse(localStorage.getItem("sterling-chats")||"[]");
-let currentId=null;
-let currentMarket="OANDA:XAUUSD";
+"use strict";
 
-function save(){
-localStorage.setItem("sterling-chats",JSON.stringify(chats));
-}
-function newChat(){
-currentId=null;
-document.getElementById("messages").innerHTML="";
-document.getElementById("welcome").style.display="block";
-document.getElementById("prompt").value="";
-document.getElementById("menu").classList.remove("show");
-closeDrawer();
-renderHistory();
-document.getElementById("main").scrollTop=0;
-}
-function getChat(){
-if(!currentId){
-currentId=Date.now().toString();
-chats.unshift({id:currentId,title:"Nouvelle conversation",messages:[]});
-}
-return chats.find(c=>c.id===currentId);
-}
-function addMessage(role,content){
-let chat=getChat();
-chat.messages.push({role,content});
-if(chat.messages.length===1)chat.title=content.slice(0,35);
-save();
-renderMessages();
-renderHistory();
-}
-function renderMessages(){
-let box=document.getElementById("messages");
-box.innerHTML="";
-let chat=chats.find(c=>c.id===currentId);
-document.getElementById("welcome").style.display=
-chat&&chat.messages.length?"none":"block";
-if(!chat)return;
-chat.messages.forEach(m=>{
-let div=document.createElement("div");
-div.className="message "+m.role;
-if(m.role==="assistant"){
-let avatar=document.createElement("div");
-avatar.className="avatar";
-avatar.textContent="✦";
-div.appendChild(avatar);
-}
-let content=document.createElement("div");
-content.className="message-content";
-content.textContent=m.content;
-div.appendChild(content);
-box.appendChild(div);
-});
-}
-function assistantAnswer(value){
-let v=value.toLowerCase();
-let market=currentMarket==="OANDA:XAUUSD"?"XAUUSD (or)":"BTCUSD (Bitcoin)";
-if(v.includes("radar")){
-return "RADAR STERLING — "+market+
-"\n\nLe graphique TradingView est disponible au-dessus de cette conversation. Examine les supports, résistances, volumes et unités de temps. Aucun signal automatique n'est encore connecté.";
-}
-if(v.includes("analyse")||v.includes("marché")||v.includes("bitcoin")||v.includes("xau")||v.includes("or")){
-return "STERLING IA — "+market+
-"\n\nLe graphique TradingView est intégré au tableau de bord.\n\nPour une analyse complète, il faudra connecter un moteur IA et une source de données autorisée. Pour l'instant, je peux expliquer les concepts techniques et les scénarios possibles à titre éducatif. Je ne dispose pas encore d'une analyse automatique en direct.";
-}
-if(v.includes("bonjour")||v.includes("salut")){
-return "Bonjour ! Bienvenue sur STERLING IA 2.0. Les graphiques XAUUSD et BTCUSD sont réunis dans ton espace.";
-}
-return "Je suis STERLING IA 2.0.\n\nJe peux t'aider à comprendre les graphiques, les tendances, les supports, les résistances et les annonces économiques.\n\nLa connexion au véritable moteur Super IA reste à réaliser.";
-}
-
-
-function changeMarket(symbol){
+const WORKER_URL = "https://sterling-ia-gemini.lemssterling.workers.dev";
 
 let language = localStorage.getItem("sterling-language") || "fr";
 let theme = localStorage.getItem("sterling-theme") || "dark";
-let chats = JSON.parse(localStorage.getItem("sterling-chats") || "[]");
+let chats = [];
+
+try {
+  chats = JSON.parse(localStorage.getItem("sterling-chats") || "[]");
+  if (!Array.isArray(chats)) chats = [];
+} catch (e) {
+  chats = [];
+}
+
 let currentId = null;
 let currentMarket = "OANDA:XAUUSD";
 let sending = false;
@@ -405,10 +322,10 @@ function getChat() {
 }
 
 function addMessage(role, content) {
-  let chat = getChat();
-  chat.messages.push({ role, content });
+  const chat = getChat();
+  chat.messages.push({role, content});
 
-  if (chat.messages.length === 1) {
+  if (role === "user" && chat.messages.filter(m => m.role === "user").length === 1) {
     chat.title = content.slice(0, 35);
   }
 
@@ -418,36 +335,50 @@ function addMessage(role, content) {
 }
 
 function renderMessages() {
-  let box = document.getElementById("messages");
+  const box = document.getElementById("messages");
   box.innerHTML = "";
 
-  let chat = chats.find(c => c.id === currentId);
-
+  const chat = chats.find(c => c.id === currentId);
   document.getElementById("welcome").style.display =
     chat && chat.messages.length ? "none" : "block";
 
   if (!chat) return;
 
   chat.messages.forEach(m => {
-    let div = document.createElement("div");
+    const div = document.createElement("div");
     div.className = "message " + m.role;
 
     if (m.role === "assistant") {
-      let avatar = document.createElement("div");
+      const avatar = document.createElement("div");
       avatar.className = "avatar";
       avatar.textContent = "✦";
       div.appendChild(avatar);
     }
 
-    let content = document.createElement("div");
+    const content = document.createElement("div");
     content.className = "message-content";
     content.textContent = m.content;
-
     div.appendChild(content);
     box.appendChild(div);
   });
 
-  box.scrollIntoView({ behavior: "smooth", block: "end" });
+  document.getElementById("main").scrollTop =
+    document.getElementById("main").scrollHeight;
+}
+
+function changeMarket(symbol) {
+  currentMarket = symbol;
+  document.getElementById("marketSelect").value = symbol;
+
+  document.getElementById("chartName").textContent =
+    symbol === "OANDA:XAUUSD" ? "XAUUSD · OR" : "BTCUSD · BITCOIN";
+
+  document.getElementById("radarText").textContent =
+    "Marché sélectionné : " +
+    document.getElementById("chartName").textContent +
+    ". Le graphique TradingView est affiché ci-dessus.";
+
+  loadChart(symbol);
 }
 
 async function sendMessage() {
@@ -455,38 +386,29 @@ async function sendMessage() {
 
   const input = document.getElementById("prompt");
   const value = input.value.trim();
-
   if (!value) return;
 
   input.value = "";
   addMessage("user", value);
-  sending = true;
 
-  const sendButton = document.querySelector(".send");
-  sendButton.disabled = true;
-  sendButton.textContent = "…";
+  sending = true;
+  const button = document.getElementById("sendButton");
+  button.disabled = true;
+  button.textContent = "…";
 
   try {
-    const response = await fetch(
-      "https://sterling-ia-gemini.lemssterling.workers.dev",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: value,
-          market: currentMarket
-        })
-      }
-    );
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: value})
+    });
 
-    const text = await response.text();
-
+    const raw = await response.text();
     let data;
+
     try {
-      data = JSON.parse(text);
-    } catch {
+      data = JSON.parse(raw);
+    } catch (e) {
       throw new Error("Réponse du serveur illisible.");
     }
 
@@ -501,73 +423,44 @@ async function sendMessage() {
     addMessage("assistant", data.answer);
 
   } catch (error) {
-    addMessage(
-      "assistant",
-      "Connexion impossible : " + error.message +
-      "\n\nVérifie ta connexion Internet et le serveur Gemini."
-    );
+    addMessage("assistant", "Erreur de connexion : " + error.message);
   } finally {
     sending = false;
-    sendButton.disabled = false;
-    sendButton.textContent = "↑";
+    button.disabled = false;
+    button.textContent = "↑";
     input.focus();
   }
 }
 
-document.getElementById("prompt").addEventListener("keydown", e => {
+document.getElementById("prompt").addEventListener("keydown", function(e) {
   if (e.key === "Enter") {
     e.preventDefault();
     sendMessage();
   }
 });
 
-function changeMarket(symbol) {
-  currentMarket = symbol;
-
-  document.getElementById("chartName").textContent =
-    symbol === "OANDA:XAUUSD"
-      ? "XAUUSD · OR"
-      : "BTCUSD · BITCOIN";
-
-  document.getElementById("radarText").textContent =
-    "Marché sélectionné : " +
-    document.getElementById("chartName").textContent +
-    ". Le graphique est chargé. Le radar automatique nécessite encore une source de données et un moteur d'analyse.";
-
-  loadChart(symbol);
-}
-
 function loadChart(symbol) {
-  let container = document.getElementById("tradingview_chart");
+  const container = document.getElementById("tradingview_chart");
   container.innerHTML = "";
 
-  let iframe = document.createElement("iframe");
+  const script = document.createElement("script");
+  script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+  script.async = true;
 
-  let params = new URLSearchParams({
+  script.innerHTML = JSON.stringify({
+    autosize: true,
     symbol: symbol,
     interval: "60",
-    theme: theme,
+    timezone: "Etc/UTC",
+    theme: theme === "light" ? "light" : "dark",
     style: "1",
     locale: language,
-    timezone: "Etc/UTC",
-    hide_top_toolbar: "false",
-    hide_side_toolbar: "false",
-    allow_symbol_change: "true",
-    calendar: "false",
+    allow_symbol_change: true,
+    calendar: false,
     support_host: "https://www.tradingview.com"
   });
 
-  iframe.src =
-    "https://www.tradingview.com/widgetembed/?" +
-    params.toString();
-
-  iframe.style.width = "100%";
-  iframe.style.height = "100%";
-  iframe.style.border = "0";
-  iframe.setAttribute("loading", "lazy");
-  iframe.setAttribute("title", "Graphique " + symbol);
-
-  container.appendChild(iframe);
+  container.appendChild(script);
 }
 
 function toggleDrawer() {
@@ -594,14 +487,10 @@ function closeSettings() {
 
 function clearCurrent() {
   document.getElementById("menu").classList.remove("show");
-
-  if (!currentId) return;
-
   if (!confirm("Supprimer cette conversation ?")) return;
 
   chats = chats.filter(c => c.id !== currentId);
   currentId = null;
-
   save();
   newChat();
 }
@@ -610,10 +499,7 @@ function deleteChat(id) {
   if (!confirm("Supprimer cette conversation ?")) return;
 
   chats = chats.filter(c => c.id !== id);
-
-  if (currentId === id) {
-    currentId = null;
-  }
+  if (currentId === id) currentId = null;
 
   save();
   renderHistory();
@@ -627,18 +513,18 @@ function openChat(id) {
 }
 
 function renderHistory() {
-  let list = document.getElementById("historyList");
+  const list = document.getElementById("historyList");
   list.innerHTML = "";
 
   chats.forEach(chat => {
-    let row = document.createElement("div");
+    const row = document.createElement("div");
     row.className = "history-item";
 
-    let open = document.createElement("button");
+    const open = document.createElement("button");
     open.textContent = "▤ " + chat.title;
     open.onclick = () => openChat(chat.id);
 
-    let del = document.createElement("button");
+    const del = document.createElement("button");
     del.className = "delete-chat";
     del.textContent = "×";
     del.onclick = () => deleteChat(chat.id);
@@ -657,19 +543,18 @@ function changeLanguage(value) {
 function changeTheme(value) {
   theme = value;
   localStorage.setItem("sterling-theme", value);
-
   document.body.classList.toggle("light", value === "light");
-
   loadChart(currentMarket);
 }
 
 document.getElementById("language").value = language;
 document.getElementById("theme").value = theme;
-
 document.body.classList.toggle("light", theme === "light");
 
 renderHistory();
+renderMessages();
 loadChart(currentMarket);
-  
+</script>
 </body>
-</html>
+  </html>
+  
