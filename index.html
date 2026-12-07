@@ -369,23 +369,102 @@ return "Je suis STERLING IA 2.0.\n\nJe peux t'aider à comprendre les graphiques
 
 
 function changeMarket(symbol){
-currentMarket=symbol;
-document.getElementById("chartName").textContent=
-symbol==="OANDA:XAUUSD"?"XAUUSD · OR":"BTCUSD · BITCOIN";
-document.getElementById("radarText").textContent=
-"Marché sélectionné : "+document.getElementById("chartName").textContent+
-". Le graphique est disponible. Les analyses automatiques nécessitent encore une connexion de données et un moteur IA.";
-loadChart(symbol);
+
+let language = localStorage.getItem("sterling-language") || "fr";
+let theme = localStorage.getItem("sterling-theme") || "dark";
+let chats = JSON.parse(localStorage.getItem("sterling-chats") || "[]");
+let currentId = null;
+let currentMarket = "OANDA:XAUUSD";
+let sending = false;
+
+function save() {
+  localStorage.setItem("sterling-chats", JSON.stringify(chats));
 }
 
-async function sendMessage(){
+function newChat() {
+  currentId = null;
+  document.getElementById("messages").innerHTML = "";
+  document.getElementById("welcome").style.display = "block";
+  document.getElementById("prompt").value = "";
+  document.getElementById("menu").classList.remove("show");
+  closeDrawer();
+  renderHistory();
+  document.getElementById("main").scrollTop = 0;
+}
+
+function getChat() {
+  if (!currentId) {
+    currentId = Date.now().toString();
+    chats.unshift({
+      id: currentId,
+      title: "Nouvelle conversation",
+      messages: []
+    });
+  }
+  return chats.find(c => c.id === currentId);
+}
+
+function addMessage(role, content) {
+  let chat = getChat();
+  chat.messages.push({ role, content });
+
+  if (chat.messages.length === 1) {
+    chat.title = content.slice(0, 35);
+  }
+
+  save();
+  renderMessages();
+  renderHistory();
+}
+
+function renderMessages() {
+  let box = document.getElementById("messages");
+  box.innerHTML = "";
+
+  let chat = chats.find(c => c.id === currentId);
+
+  document.getElementById("welcome").style.display =
+    chat && chat.messages.length ? "none" : "block";
+
+  if (!chat) return;
+
+  chat.messages.forEach(m => {
+    let div = document.createElement("div");
+    div.className = "message " + m.role;
+
+    if (m.role === "assistant") {
+      let avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = "✦";
+      div.appendChild(avatar);
+    }
+
+    let content = document.createElement("div");
+    content.className = "message-content";
+    content.textContent = m.content;
+
+    div.appendChild(content);
+    box.appendChild(div);
+  });
+
+  box.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
+async function sendMessage() {
+  if (sending) return;
+
   const input = document.getElementById("prompt");
   const value = input.value.trim();
 
-  if(!value) return;
+  if (!value) return;
 
   input.value = "";
   addMessage("user", value);
+  sending = true;
+
+  const sendButton = document.querySelector(".send");
+  sendButton.disabled = true;
+  sendButton.textContent = "…";
 
   try {
     const response = await fetch(
@@ -395,170 +474,202 @@ async function sendMessage(){
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({message: value})
+        body: JSON.stringify({
+          message: value,
+          market: currentMarket
+        })
       }
     );
 
     const text = await response.text();
-    let data;
 
+    let data;
     try {
       data = JSON.parse(text);
     } catch {
-      throw new Error("Réponse serveur illisible : " + text);
+      throw new Error("Réponse du serveur illisible.");
     }
 
-    if(!response.ok) {
+    if (!response.ok) {
       throw new Error(data.error || "Erreur HTTP " + response.status);
     }
 
-    if(!data.answer) {
+    if (!data.answer) {
       throw new Error("Gemini n'a envoyé aucune réponse.");
     }
 
     addMessage("assistant", data.answer);
 
-  } catch(error) {
-    addMessage("assistant", "Diagnostic : " + error.message);
-  }
-}
-
-document.getElementById("prompt").addEventListener("keydown", e => {
-  if(e.key === "Enter") sendMessage();
-});
-  
-  let input = document.getElementById("prompt");
-  let value = input.value.trim();
-
-  if(!value) return;
-
-  input.value = "";
-  addMessage("user", value);
-
-  try {
-    const response = await fetch(
-      "https://sterling-ia-gemini.lemssterling.workers.dev",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ message: value })
-      }
-    );
-
-    const data = await response.json();
-
-    if(!response.ok) {
-      throw new Error(data.error || "Erreur de connexion");
-    }
-
-    addMessage("assistant", data.answer);
-
-  } catch(error) {
+  } catch (error) {
     addMessage(
       "assistant",
-      "Impossible de contacter Gemini. Vérifie ta connexion et réessaie."
+      "Connexion impossible : " + error.message +
+      "\n\nVérifie ta connexion Internet et le serveur Gemini."
     );
+  } finally {
+    sending = false;
+    sendButton.disabled = false;
+    sendButton.textContent = "↑";
+    input.focus();
   }
 }
 
 document.getElementById("prompt").addEventListener("keydown", e => {
-  if(e.key === "Enter") sendMessage();
+  if (e.key === "Enter") {
+    e.preventDefault();
+    sendMessage();
+  }
 });
-  
-function loadChart(symbol){
-let container=document.getElementById("tradingview_chart");
-container.innerHTML="";
-let script=document.createElement("script");
-script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-script.async=true;
-script.innerHTML=JSON.stringify({
-autosize:true,
-symbol:symbol,
-interval:"60",
-timezone:"Etc/UTC",
-theme:theme==="light"?"light":"dark",
-style:"1",
-locale:language,
-allow_symbol_change:true,
-calendar:false,
-support_host:"https://www.tradingview.com"
-});
-container.appendChild(script);
+
+function changeMarket(symbol) {
+  currentMarket = symbol;
+
+  document.getElementById("chartName").textContent =
+    symbol === "OANDA:XAUUSD"
+      ? "XAUUSD · OR"
+      : "BTCUSD · BITCOIN";
+
+  document.getElementById("radarText").textContent =
+    "Marché sélectionné : " +
+    document.getElementById("chartName").textContent +
+    ". Le graphique est chargé. Le radar automatique nécessite encore une source de données et un moteur d'analyse.";
+
+  loadChart(symbol);
 }
 
-function toggleDrawer(){
-document.getElementById("overlay").classList.add("show");
-renderHistory();
-}
-function closeDrawer(){
-document.getElementById("overlay").classList.remove("show");
-}
-function toggleMenu(){
-document.getElementById("menu").classList.toggle("show");
-}
-function openSettings(){
-document.getElementById("menu").classList.remove("show");
-document.getElementById("settings").classList.add("show");
-}
-function closeSettings(){
-document.getElementById("settings").classList.remove("show");
-}
-function clearCurrent(){
-document.getElementById("menu").classList.remove("show");
-if(!confirm("Supprimer cette conversation ?"))return;
-chats=chats.filter(c=>c.id!==currentId);
-currentId=null;
-save();
-newChat();
-}
-function deleteChat(id){
-if(!confirm("Supprimer cette conversation ?"))return;
-chats=chats.filter(c=>c.id!==id);
-if(currentId===id)currentId=null;
-save();
-renderHistory();
-renderMessages();
-}
-function openChat(id){
-currentId=id;
-closeDrawer();
-renderMessages();
-}
-function renderHistory(){
-let list=document.getElementById("historyList");
-list.innerHTML="";
-chats.forEach(chat=>{
-let row=document.createElement("div");
-row.className="history-item";
-let open=document.createElement("button");
-open.textContent="▤ "+chat.title;
-open.onclick=()=>openChat(chat.id);
-let del=document.createElement("button");
-del.className="delete-chat";
-del.textContent="×";
-del.onclick=()=>deleteChat(chat.id);
-row.append(open,del);
-list.appendChild(row);
-});
-}
-function changeLanguage(value){
-language=value;
-localStorage.setItem("sterling-language",value);
-}
-function changeTheme(value){
-theme=value;
-localStorage.setItem("sterling-theme",value);
-document.body.classList.toggle("light",value==="light");
-if(document.getElementById("tradingview_chart"))loadChart(currentMarket);
+function loadChart(symbol) {
+  let container = document.getElementById("tradingview_chart");
+  container.innerHTML = "";
+
+  let iframe = document.createElement("iframe");
+
+  let params = new URLSearchParams({
+    symbol: symbol,
+    interval: "60",
+    theme: theme,
+    style: "1",
+    locale: language,
+    timezone: "Etc/UTC",
+    hide_top_toolbar: "false",
+    hide_side_toolbar: "false",
+    allow_symbol_change: "true",
+    calendar: "false",
+    support_host: "https://www.tradingview.com"
+  });
+
+  iframe.src =
+    "https://www.tradingview.com/widgetembed/?" +
+    params.toString();
+
+  iframe.style.width = "100%";
+  iframe.style.height = "100%";
+  iframe.style.border = "0";
+  iframe.setAttribute("loading", "lazy");
+  iframe.setAttribute("title", "Graphique " + symbol);
+
+  container.appendChild(iframe);
 }
 
-document.getElementById("language").value=language;
-document.getElementById("theme").value=theme;
-document.body.classList.toggle("light",theme==="light");
+function toggleDrawer() {
+  document.getElementById("overlay").classList.add("show");
+  renderHistory();
+}
+
+function closeDrawer() {
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("show");
+}
+
+function openSettings() {
+  document.getElementById("menu").classList.remove("show");
+  document.getElementById("settings").classList.add("show");
+}
+
+function closeSettings() {
+  document.getElementById("settings").classList.remove("show");
+}
+
+function clearCurrent() {
+  document.getElementById("menu").classList.remove("show");
+
+  if (!currentId) return;
+
+  if (!confirm("Supprimer cette conversation ?")) return;
+
+  chats = chats.filter(c => c.id !== currentId);
+  currentId = null;
+
+  save();
+  newChat();
+}
+
+function deleteChat(id) {
+  if (!confirm("Supprimer cette conversation ?")) return;
+
+  chats = chats.filter(c => c.id !== id);
+
+  if (currentId === id) {
+    currentId = null;
+  }
+
+  save();
+  renderHistory();
+  renderMessages();
+}
+
+function openChat(id) {
+  currentId = id;
+  closeDrawer();
+  renderMessages();
+}
+
+function renderHistory() {
+  let list = document.getElementById("historyList");
+  list.innerHTML = "";
+
+  chats.forEach(chat => {
+    let row = document.createElement("div");
+    row.className = "history-item";
+
+    let open = document.createElement("button");
+    open.textContent = "▤ " + chat.title;
+    open.onclick = () => openChat(chat.id);
+
+    let del = document.createElement("button");
+    del.className = "delete-chat";
+    del.textContent = "×";
+    del.onclick = () => deleteChat(chat.id);
+
+    row.append(open, del);
+    list.appendChild(row);
+  });
+}
+
+function changeLanguage(value) {
+  language = value;
+  localStorage.setItem("sterling-language", value);
+  loadChart(currentMarket);
+}
+
+function changeTheme(value) {
+  theme = value;
+  localStorage.setItem("sterling-theme", value);
+
+  document.body.classList.toggle("light", value === "light");
+
+  loadChart(currentMarket);
+}
+
+document.getElementById("language").value = language;
+document.getElementById("theme").value = theme;
+
+document.body.classList.toggle("light", theme === "light");
+
 renderHistory();
 loadChart(currentMarket);
-</script>
+  
 </body>
 </html>
