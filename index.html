@@ -108,4 +108,44 @@ async function loadRadar(){
   const url=new URL(RADAR_URL);url.searchParams.set("symbol",symbol);url.searchParams.set("timeframe",tf);url.searchParams.set("from",from);url.searchParams.set("to",to);
   const response=await fetch(url.toString(),{method:"GET",headers:{"Accept":"application/json"}});
   const payload=await response.json().catch(()=>({}));
-  
+  if(!response.ok)throw new Error(payload.error||payload.message||`Erreur serveur (${response.status})`);
+  const candles=normalizeCandles(payload);if(!candles.length)throw new Error(payload.notice||"Le serveur n'a retourné aucune bougie pour cette période.");
+  const result=calculateAnalysis(candles);$("scoreNumber").textContent=result.score+"%";$("scoreFill").style.width=result.score+"%";$("trendValue").textContent=result.trend;$("pullbackValue").textContent=result.pullback;$("rejectionValue").textContent=result.rejection;$("confirmationValue").textContent=result.confirmation;$("zoneText").textContent=`Zone historique observée : ${result.low} – ${result.high}`;$("statusLabel").textContent=result.score>=70?"ÉLÉMENTS À ÉTUDIER": "OBSERVATION / PRUDENCE";$("statusLabel").className="status "+(result.score>=70?"good":"caution");$("radarText").textContent=`Analyse pédagogique terminée : ${candles.length} bougies · ${symbol} · ${tf} · source ${payload.source||"non précisée"}. Le score n'est pas une probabilité ni un signal de trading.`;
+ }catch(error){$("radarText").textContent="Analyse indisponible : "+error.message;resetScoreOnly();}
+ finally{radarBusy=false;btn.disabled=false;btn.textContent="Analyser";}
+}
+function resetScoreOnly(){$("scoreNumber").textContent="--%";$("scoreFill").style.width="0%";$("statusLabel").textContent="DONNÉES INDISPONIBLES";$("statusLabel").className="status wait";}
+async function sendMessage(){
+ if(sending)return;const input=$("prompt"),message=input.value.trim();if(!message)return;
+ sending=true;$("sendButton").disabled=true;input.value="";addMessage("user",message);addMessage("assistant","Sterling IA prépare une réponse…");
+ const chat=getChat(),placeholderIndex=chat.messages.length-1;
+ try{
+  const response=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({message,prompt:message,market:currentMarket==="OANDA:XAUUSD"?"XAUUSD":"BTCUSD",language})});
+  const raw=await response.text();let data;try{data=JSON.parse(raw);}catch(_){data={text:raw};}
+  if(!response.ok)throw new Error(data.error||data.message||`Erreur Gemini (${response.status})`);
+  const answer=data.reply||data.response||data.text||data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"Réponse reçue, mais le format retourné par le Worker n'est pas reconnu.";
+  chat.messages[placeholderIndex].content=String(answer);saveChats();renderMessages();renderHistory();
+ }catch(error){chat.messages[placeholderIndex].content="Impossible d'obtenir une réponse de Gemini : "+error.message+"\nVérifie que le Worker Gemini accepte une requête POST au format JSON {message, prompt, market, language}.";saveChats();renderMessages();}
+ finally{sending=false;$("sendButton").disabled=false;input.focus();}
+}
+async function enableNotifications(){
+ const target=$("notificationText");if(!("Notification" in window)){target.textContent="Les notifications ne sont pas prises en charge par ce navigateur.";return;}
+ if(!window.isSecureContext){target.textContent="Les notifications nécessitent une page HTTPS.";return;}
+ try{const permission=await Notification.requestPermission();if(permission==="granted"){target.textContent="Notifications autorisées sur ce téléphone lorsque la page est ouverte.";new Notification("STERLING IA",{body:"Les notifications sont activées."});}else{target.textContent="Autorisation refusée. Tu peux la modifier dans les paramètres du navigateur.";}}catch(error){target.textContent="Impossible d'activer les notifications : "+error.message;}
+}
+function bindEvents(){
+ $("drawerButton").addEventListener("click",toggleDrawer);$("closeDrawerButton").addEventListener("click",closeDrawer);$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeDrawer();});$("drawerNewChat").addEventListener("click",newChat);
+ $("menuButton").addEventListener("click",toggleMenu);$("newChatButton").addEventListener("click",newChat);$("menuNewChat").addEventListener("click",newChat);$("clearChatButton").addEventListener("click",clearCurrent);$("settingsButton").addEventListener("click",openSettings);
+ $("closeSettingsButton").addEventListener("click",closeSettings);$("marketSelect").addEventListener("change",e=>changeMarket(e.target.value));$("radarButton").addEventListener("click",loadRadar);$("notificationButton").addEventListener("click",enableNotifications);$("settingsNotificationButton").addEventListener("click",enableNotifications);
+ $("sendButton").addEventListener("click",sendMessage);$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendMessage();}});
+ $("theme").addEventListener("change",e=>{changeTheme(e.target.value);loadChart(currentMarket);});$("language").addEventListener("change",e=>changeLanguage(e.target.value));
+ document.addEventListener("click",e=>{if(!$("menu").contains(e.target)&&e.target!==$("menuButton"))$("menu").classList.remove("show");});
+}
+function init(){
+ document.body.classList.toggle("light",theme==="light");$("theme").value=theme;$("language").value=language;changeLanguage(language);bindEvents();setDateDefaults();renderHistory();renderMessages();
+ const tv=document.createElement("script");tv.src="https://s3.tradingview.com/tv.js";tv.async=true;tv.onload=()=>loadChart(currentMarket);tv.onerror=()=>{$("tradingview_chart").textContent="Impossible de charger TradingView. Vérifie la connexion Internet.";};document.head.appendChild(tv);
+}
+init();
+</script>
+</body>
+</html>
