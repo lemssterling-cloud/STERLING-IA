@@ -5,176 +5,150 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#101827">
-<title>STERLING IA 2.0</title>
+<title>STERLING IA 3.0</title>
 
 <style>
 :root{
---bg:#101827;
---panel:#172235;
---surface:#202e42;
---text:#f2f5fa;
---muted:#9baabd;
---accent:#42c7f5;
---border:#2b394d;
+--bg:#101827;--panel:#172235;--surface:#202e42;
+--text:#f2f5fa;--muted:#9baabd;--accent:#42c7f5;
+--border:#2b394d;--green:#16c784;--yellow:#f5b942;--red:#f06464;
 }
 body.light{
---bg:#f5f7fb;
---panel:#fff;
---surface:#edf1f7;
---text:#172033;
---muted:#65738a;
---accent:#078fc7;
+--bg:#f5f7fb;--panel:#fff;--surface:#edf1f7;
+--text:#172033;--muted:#65738a;--accent:#078fc7;
 --border:#dce3ed;
 }
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;height:100dvh;overflow:hidden
-}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;height:100dvh;overflow:hidden}
 button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 button:disabled{opacity:.5;cursor:wait}
 .app{height:100dvh;display:flex;flex-direction:column}
-header{
-height:62px;display:flex;align-items:center;padding:0 13px;
-gap:12px;border-bottom:1px solid var(--border);flex-shrink:0
-}
+header{height:62px;display:flex;align-items:center;padding:0 13px;
+gap:12px;border-bottom:1px solid var(--border);flex-shrink:0}
 .brand{font-size:19px;font-weight:800}
 .brand span{color:var(--accent)}
 .header-actions{margin-left:auto;display:flex;gap:12px}
-.icon-btn{
-border:0;background:none;font-size:27px;padding:8px;
-min-width:43px;min-height:43px
-}
+.icon-btn{border:0;background:none;font-size:27px;padding:8px;
+min-width:43px;min-height:43px}
 main{flex:1;overflow-y:auto;min-height:0}
-.welcome{
-max-width:760px;margin:25px auto;padding:15px;text-align:center
-}
-.logo{
-width:65px;height:65px;border-radius:22px;
+.welcome{max-width:760px;margin:20px auto;padding:15px;text-align:center}
+.logo{width:65px;height:65px;border-radius:22px;
 background:linear-gradient(135deg,#153e60,#087ba8);
-display:grid;place-items:center;margin:0 auto 15px;font-size:32px
-}
+display:grid;place-items:center;margin:0 auto 15px;font-size:32px}
 .welcome h1{font-size:27px;margin:8px}
 .welcome p{color:var(--muted);font-size:14px}
-.market-panel{max-width:760px;margin:15px auto;padding:0 13px}
-.market-top{
-display:flex;align-items:center;justify-content:space-between;
-gap:10px;margin-bottom:12px
-}
+.market-panel{max-width:800px;margin:15px auto;padding:0 13px}
+.market-top,.radar-controls{display:flex;align-items:center;
+justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:12px}
 .market-top strong{font-size:15px}
-select{
+select,input[type=date]{
 background:var(--surface);color:var(--text);
 border:1px solid var(--border);border-radius:10px;
-padding:11px;min-height:44px;max-width:60%
+padding:10px;min-height:42px;max-width:100%
 }
-.chart-box{
-background:var(--panel);border:1px solid var(--border);
-border-radius:16px;overflow:hidden
-}
-.chart-header{
-padding:12px;display:flex;justify-content:space-between;
-align-items:center;gap:10px
-}
+.chart-box{background:var(--panel);border:1px solid var(--border);
+border-radius:16px;overflow:hidden}
+.chart-header{padding:12px;display:flex;justify-content:space-between;
+align-items:center;gap:10px}
 .chart-header small{color:var(--muted)}
-#tradingview_chart{height:390px;width:100%}
-.radar{
-margin-top:12px;background:var(--surface);
-border:1px solid var(--border);border-radius:14px;
-padding:14px;text-align:left
-}
+#tradingview_chart{height:350px;width:100%}
+.radar{margin-top:12px;background:var(--surface);
+border:1px solid var(--border);border-radius:14px;padding:14px}
 .radar-title{display:flex;align-items:center;gap:9px;
-font-weight:bold;margin-bottom:9px}
-.radar p{font-size:13px;color:var(--muted);line-height:1.6;margin:5px 0}
+font-weight:bold;margin-bottom:12px}
+.radar p{font-size:13px;color:var(--muted);line-height:1.6;margin:7px 0}
+.control-btn{background:var(--panel);border:1px solid var(--border);
+border-radius:10px;padding:10px 12px;min-height:42px}
+.primary-btn{background:var(--accent);color:#07111c;border:0;
+border-radius:10px;padding:11px 15px;font-weight:bold;min-height:42px}
+.score-card{margin-top:12px;padding:15px;border-radius:14px;
+background:var(--panel);border:1px solid var(--border)}
+.score-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.score-number{font-size:32px;font-weight:bold;color:var(--green)}
+.score-track{height:10px;background:var(--border);border-radius:20px;
+overflow:hidden;margin:10px 0}
+.score-fill{height:100%;width:0;background:var(--green);transition:width .3s}
+.status{display:inline-block;padding:7px 11px;border-radius:20px;
+font-size:12px;font-weight:bold;background:#334155;color:white}
+.status.good{background:#075c42;color:#b8ffe0}
+.status.wait{background:#72520b;color:#fff0bd}
+.status.caution{background:#762e37;color:#ffe0e0}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.metric{background:var(--surface);padding:11px;border-radius:11px}
+.metric strong{display:block;font-size:12px;margin-bottom:5px}
+.metric span{font-size:13px;color:var(--muted)}
+.notice{font-size:11px!important;color:var(--muted)!important}
 .messages{max-width:760px;margin:auto;padding:10px 15px}
 .message{display:flex;gap:10px;margin:17px 0;align-items:flex-start}
 .message.user{justify-content:flex-end}
-.message-content{font-size:14px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
-.message.user .message-content{
-background:var(--surface);padding:12px 15px;border-radius:18px;max-width:85%
-}
+.message-content{font-size:14px;line-height:1.65;
+overflow-wrap:anywhere;white-space:pre-wrap;min-width:0}
+.message.user .message-content{background:var(--surface);
+padding:12px 15px;border-radius:18px;max-width:85%}
 .message.assistant .message-content{flex:1;padding:5px 2px}
-.avatar{
-width:34px;height:34px;flex-shrink:0;border-radius:12px;
-background:var(--surface);display:grid;place-items:center
-}
-.composer-area{
-padding:10px 13px 14px;background:var(--bg);flex-shrink:0
-}
-.composer{
-max-width:760px;margin:auto;border:1px solid var(--border);
-border-radius:23px;background:var(--panel);
-padding:9px 11px;display:flex;align-items:center;gap:9px
-}
-.composer input{
-flex:1;min-width:0;background:transparent;border:0;
-outline:0;color:var(--text);padding:12px 4px;font-size:15px
-}
-.send{
-width:45px;height:45px;border:0;border-radius:50%;
-background:var(--accent);color:#07111c;font-size:23px;font-weight:bold
-}
+.avatar{width:34px;height:34px;flex-shrink:0;border-radius:12px;
+background:var(--surface);display:grid;place-items:center}
+.lesson-card{margin-top:12px;background:linear-gradient(135deg,#102b43,#172b48);
+border:1px solid #24618c;border-radius:15px;padding:12px;overflow:hidden}
+.lesson-card h3{margin:2px 0 8px;color:#42c7f5}
+.lesson-card p{font-size:13px;line-height:1.5}
+.lesson-card svg{width:100%;height:auto;display:block}
+.lesson-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lesson-step{background:#0d1c30;padding:10px;border-radius:9px;font-size:12px}
+.composer-area{padding:10px 13px 14px;background:var(--bg);flex-shrink:0}
+.composer{max-width:760px;margin:auto;border:1px solid var(--border);
+border-radius:23px;background:var(--panel);padding:9px 11px;
+display:flex;align-items:center;gap:9px}
+.composer input{flex:1;min-width:0;background:transparent;border:0;
+outline:0;color:var(--text);padding:12px 4px;font-size:15px}
+.send{width:45px;height:45px;border:0;border-radius:50%;
+background:var(--accent);color:#07111c;font-size:23px;font-weight:bold}
 .bottom-note{text-align:center;font-size:10px;color:var(--muted);padding-top:8px}
 .overlay{position:fixed;inset:0;background:#0009;z-index:10;display:none}
 .overlay.show{display:block}
-.drawer{
-position:absolute;left:0;top:0;bottom:0;width:min(310px,85%);
-background:var(--panel);padding:17px;display:flex;flex-direction:column
-}
-.drawer-title{
-display:flex;align-items:center;justify-content:space-between;
-margin-bottom:15px;font-weight:bold
-}
-.drawer button,.menu button{
-width:100%;padding:13px;border:0;border-radius:12px;
-background:transparent;text-align:left;font-size:14px
-}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:min(310px,85%);
+background:var(--panel);padding:17px;display:flex;flex-direction:column}
+.drawer-title{display:flex;align-items:center;justify-content:space-between;
+margin-bottom:15px;font-weight:bold}
+.drawer button,.menu button{width:100%;padding:13px;border:0;
+border-radius:12px;background:transparent;text-align:left;font-size:14px}
 .drawer button:active,.menu button:active{background:var(--surface)}
 .history-label{font-size:11px;color:var(--muted);margin:20px 5px 10px}
 .history-item{display:flex;align-items:center;gap:5px}
-.history-item button:first-child{
-flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
-}
+.history-item button:first-child{flex:1;overflow:hidden;
+text-overflow:ellipsis;white-space:nowrap}
 .delete-chat{width:38px!important;text-align:center!important;color:#e77!important}
-.drawer-footer{
-margin-top:auto;border-top:1px solid var(--border);
-padding-top:13px;color:var(--muted);font-size:12px
-}
-.menu{
-position:fixed;top:58px;right:9px;width:230px;
+.drawer-footer{margin-top:auto;border-top:1px solid var(--border);
+padding-top:13px;color:var(--muted);font-size:12px}
+.menu{position:fixed;top:58px;right:9px;width:230px;
 background:var(--panel);border:1px solid var(--border);
-border-radius:16px;padding:9px;z-index:20;
-display:none;box-shadow:0 12px 35px #0005
-}
+border-radius:16px;padding:9px;z-index:20;display:none;
+box-shadow:0 12px 35px #0005}
 .menu.show{display:block}
 .menu-title{padding:10px;color:var(--muted);font-size:12px}
-.settings{
-position:fixed;inset:0;z-index:30;background:var(--bg);
-display:none;flex-direction:column
-}
+.settings{position:fixed;inset:0;z-index:30;background:var(--bg);
+display:none;flex-direction:column}
 .settings.show{display:flex}
-.settings-header{
-display:flex;align-items:center;padding:15px;gap:12px;
-border-bottom:1px solid var(--border)
-}
+.settings-header{display:flex;align-items:center;padding:15px;gap:12px;
+border-bottom:1px solid var(--border)}
 .settings-content{padding:20px;max-width:600px;width:100%;margin:auto}
-.setting-row{
-padding:17px 0;border-bottom:1px solid var(--border);
-display:flex;justify-content:space-between;align-items:center;gap:10px
-}
+.setting-row{padding:17px 0;border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;align-items:center;gap:10px}
 .setting-row small{display:block;color:var(--muted);margin-top:5px}
 @media(max-width:500px){
-#tradingview_chart{height:340px}
-.welcome{margin:12px auto}
+#tradingview_chart{height:310px}
+.welcome{margin:10px auto}
+.metrics{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 
 <body>
 <div class="app">
-
 <header>
-<button class="icon-btn" onclick="toggleDrawer()" aria-label="Historique">☰</button>
+<button class="icon-btn" onclick="toggleDrawer()">☰</button>
 <div class="brand">STERLING <span>IA</span></div>
 <div class="header-actions">
 <button class="icon-btn" onclick="newChat()" title="Nouvelle conversation">✎</button>
@@ -186,7 +160,7 @@ display:flex;justify-content:space-between;align-items:center;gap:10px
 <section class="welcome" id="welcome">
 <div class="logo">✦</div>
 <h1>STERLING IA</h1>
-<p>Comment puis-je t'aider aujourd'hui ?</p>
+<p>Comprendre · Analyser · Apprendre</p>
 </section>
 
 <section class="market-panel">
@@ -207,10 +181,47 @@ display:flex;justify-content:space-between;align-items:center;gap:10px
 </div>
 
 <div class="radar">
-<div class="radar-title"><span>✦</span> RADAR STERLING</div>
-<p id="radarText">
-Graphique chargé. Le radar attend les données et ne fournit pas encore d'analyse automatique.
-</p>
+<div class="radar-title">✦ RADAR STERLING</div>
+
+<div class="radar-controls">
+<select id="timeframe" aria-label="Unité de temps">
+<option value="M5">M5</option>
+<option value="M15">M15</option>
+<option value="M30">M30</option>
+<option value="H1" selected>H1</option>
+<option value="H4">H4</option>
+<option value="D1">D1</option>
+</select>
+<input type="date" id="dateFrom" aria-label="Date de début">
+<input type="date" id="dateTo" aria-label="Date de fin">
+<button class="primary-btn" id="radarButton" onclick="loadRadar()">Analyser</button>
+</div>
+
+<p id="radarText">Choisis une période puis appuie sur Analyser pour charger les données historiques.</p>
+
+<div class="score-card">
+<div class="score-top">
+<div>
+<strong>Score pédagogique STERLING</strong>
+<p class="notice">Évaluation technique indicative</p>
+</div>
+<div class="score-number" id="scoreNumber">--%</div>
+</div>
+<div class="score-track"><div class="score-fill" id="scoreFill"></div></div>
+<span class="status wait" id="statusLabel">EN ATTENTE DE DONNÉES</span>
+
+<div class="metrics">
+<div class="metric"><strong>Tendance</strong><span id="trendValue">Non évaluée</span></div>
+<div class="metric"><strong>Pullback</strong><span id="pullbackValue">Non évalué</span></div>
+<div class="metric"><strong>Rejet</strong><span id="rejectionValue">Non évalué</span></div>
+<div class="metric"><strong>Confirmation</strong><span id="confirmationValue">Non évaluée</span></div>
+</div>
+<p class="notice" id="zoneText">Zones historiques : en attente des données.</p>
+</div>
+
+<p class="notice">Le score est un indicateur pédagogique calculé à partir des bougies historiques. Ce n'est ni une probabilité de réussite ni une consigne d'achat ou de vente. Les données peuvent différer de celles du broker.</p>
+<button class="control-btn" onclick="enableNotifications()">🔔 Activer les notifications sur ce téléphone</button>
+<p class="notice" id="notificationText">Les notifications nécessitent ton autorisation. Elles fonctionnent lorsque cette page est ouverte. Les alertes en arrière-plan nécessitent une configuration supplémentaire.</p>
 </div>
 </section>
 
@@ -222,9 +233,7 @@ Graphique chargé. Le radar attend les données et ne fournit pas encore d'analy
 <input id="prompt" placeholder="Message à Sterling IA..." autocomplete="off">
 <button class="send" id="sendButton" onclick="sendMessage()">↑</button>
 </div>
-<div class="bottom-note">
-Sterling IA peut faire des erreurs. Vérifie les informations importantes.
-</div>
+<div class="bottom-note">STERLING IA peut faire des erreurs. Vérifie les informations importantes.</div>
 </div>
 </div>
 
@@ -237,7 +246,7 @@ Sterling IA peut faire des erreurs. Vérifie les informations importantes.
 <button onclick="newChat()">✎ Nouvelle conversation</button>
 <div class="history-label">CONVERSATIONS</div>
 <div id="historyList"></div>
-<div class="drawer-footer">STERLING IA · Version 2.0</div>
+<div class="drawer-footer">STERLING IA · Version 3.0</div>
 </div>
 </div>
 
@@ -269,7 +278,11 @@ Sterling IA peut faire des erreurs. Vérifie les informations importantes.
 </select>
 </div>
 <div class="setting-row">
-<div><strong>Version</strong><small>STERLING IA 2.0</small></div>
+<div><strong>Notifications</strong><small>Autoriser les alertes lorsque la page est ouverte</small></div>
+<button class="control-btn" onclick="enableNotifications()">Activer</button>
+</div>
+<div class="setting-row">
+<div><strong>Version</strong><small>STERLING IA 3.0</small></div>
 </div>
 </div>
 </div>
@@ -278,21 +291,20 @@ Sterling IA peut faire des erreurs. Vérifie les informations importantes.
 "use strict";
 
 const WORKER_URL = "https://sterling-ia-gemini.lemssterling.workers.dev";
+const RADAR_URL = "https://sterling-ia-radar.lemssterling.workers.dev/candles";
 
 let language = localStorage.getItem("sterling-language") || "fr";
 let theme = localStorage.getItem("sterling-theme") || "dark";
 let chats = [];
-
 try {
   chats = JSON.parse(localStorage.getItem("sterling-chats") || "[]");
   if (!Array.isArray(chats)) chats = [];
-} catch (e) {
-  chats = [];
-}
+} catch(e) { chats = []; }
 
 let currentId = null;
 let currentMarket = "OANDA:XAUUSD";
 let sending = false;
+let lastAlertStatus = "";
 
 function save() {
   localStorage.setItem("sterling-chats", JSON.stringify(chats));
@@ -312,36 +324,92 @@ function newChat() {
 function getChat() {
   if (!currentId) {
     currentId = Date.now().toString();
-    chats.unshift({
-      id: currentId,
-      title: "Nouvelle conversation",
-      messages: []
-    });
+    chats.unshift({id:currentId,title:"Nouvelle conversation",messages:[]});
   }
   return chats.find(c => c.id === currentId);
 }
 
 function addMessage(role, content) {
   const chat = getChat();
-  chat.messages.push({role, content});
-
-  if (role === "user" && chat.messages.filter(m => m.role === "user").length === 1) {
-    chat.title = content.slice(0, 35);
+  chat.messages.push({role,content});
+  if (role === "user" &&
+      chat.messages.filter(m => m.role === "user").length === 1) {
+    chat.title = content.slice(0,35);
   }
-
   save();
   renderMessages();
   renderHistory();
 }
 
+function makeLessonCard(content) {
+  const text = content.toLowerCase();
+  let title = "";
+  let explanation = "";
+  let label1 = "";
+  let label2 = "";
+
+  if (text.includes("pullback") || text.includes("pull back")) {
+    title = "Comprendre le pullback";
+    explanation = "Le prix revient temporairement vers une zone importante. On observe ensuite si le mouvement reprend ou non.";
+    label1 = "Tendance initiale";
+    label2 = "Retour vers une zone";
+  } else if (text.includes("cassure") || text.includes("breakout")) {
+    title = "Comprendre une cassure";
+    explanation = "Une cassure doit être étudiée avec le contexte et les bougies suivantes. Une sortie de zone peut être trompeuse.";
+    label1 = "Zone de résistance";
+    label2 = "Cassure à vérifier";
+  } else if (text.includes("tendance") || text.includes("support") || text.includes("rejet")) {
+    title = "Lire le mouvement du prix";
+    explanation = "La tendance, les supports et les réactions du prix se lisent ensemble. Aucun élément isolé ne confirme une situation.";
+    label1 = "Zone observée";
+    label2 = "Réaction du prix";
+  } else {
+    return null;
+  }
+
+  const card = document.createElement("div");
+  card.className = "lesson-card";
+  card.innerHTML = `
+    <h3>✦ ${title}</h3>
+    <svg viewBox="0 0 320 145" role="img" aria-label="Illustration pédagogique de bougies">
+      <defs>
+        <linearGradient id="lineGrad" x1="0" x2="1">
+          <stop offset="0" stop-color="#42c7f5"/>
+          <stop offset="1" stop-color="#16c784"/>
+        </linearGradient>
+      </defs>
+      <path d="M8 120 H312 M8 75 H312 M8 30 H312" stroke="#29435e" stroke-width="1"/>
+      <path d="M18 112 L55 96 L90 83 L125 66 L160 80 L195 91 L230 66 L270 48 L300 25"
+        fill="none" stroke="url(#lineGrad)" stroke-width="3"/>
+      <g stroke-width="2">
+        <path d="M38 92 V119 M32 99 H44 V111 H32Z" stroke="#16c784" fill="#16c784"/>
+        <path d="M72 76 V104 M66 83 H78 V96 H66Z" stroke="#16c784" fill="#16c784"/>
+        <path d="M106 63 V91 M100 69 H112 V82 H100Z" stroke="#16c784" fill="#16c784"/>
+        <path d="M140 54 V82 M134 60 H146 V73 H134Z" stroke="#16c784" fill="#16c784"/>
+        <path d="M174 62 V100 M168 69 H180 V91 H168Z" stroke="#ef6464" fill="#ef6464"/>
+        <path d="M208 75 V108 M202 81 H214 V99 H202Z" stroke="#ef6464" fill="#ef6464"/>
+        <path d="M242 51 V82 M236 57 H248 V74 H236Z" stroke="#16c784" fill="#16c784"/>
+        <path d="M276 32 V64 M270 38 H282 V56 H270Z" stroke="#16c784" fill="#16c784"/>
+      </g>
+      <text x="12" y="15" fill="#42c7f5" font-size="10">${label1}</text>
+      <text x="178" y="136" fill="#16c784" font-size="10">${label2}</text>
+    </svg>
+    <p>${explanation}</p>
+    <div class="lesson-steps">
+      <div class="lesson-step">① Observer le contexte</div>
+      <div class="lesson-step">② Attendre des éléments de confirmation</div>
+    </div>
+    <p class="notice">Illustration schématique, pas un graphique de cotations réelles.</p>
+  `;
+  return card;
+}
+
 function renderMessages() {
   const box = document.getElementById("messages");
   box.innerHTML = "";
-
   const chat = chats.find(c => c.id === currentId);
   document.getElementById("welcome").style.display =
     chat && chat.messages.length ? "none" : "block";
-
   if (!chat) return;
 
   chat.messages.forEach(m => {
@@ -359,6 +427,12 @@ function renderMessages() {
     content.className = "message-content";
     content.textContent = m.content;
     div.appendChild(content);
+
+    if (m.role === "assistant") {
+      const visual = makeLessonCard(m.content);
+      if (visual) content.appendChild(visual);
+    }
+
     box.appendChild(div);
   });
 
@@ -369,192 +443,48 @@ function renderMessages() {
 function changeMarket(symbol) {
   currentMarket = symbol;
   document.getElementById("marketSelect").value = symbol;
-
   document.getElementById("chartName").textContent =
     symbol === "OANDA:XAUUSD" ? "XAUUSD · OR" : "BTCUSD · BITCOIN";
 
-  document.getElementById("radarText").textContent =
-    "Marché sélectionné : " +
-    document.getElementById("chartName").textContent +
-    ". Le graphique TradingView est affiché ci-dessus.";
+  if (symbol === "OANDA:XAUUSD") {
+    document.getElementById("dateFrom").value = "2026-10-20";
+    document.getElementById("dateTo").value = "2026-10-27";
+  } else {
+    document.getElementById("dateFrom").value = "2026-09-01";
+    document.getElementById("dateTo").value = "2026-09-07";
+  }
 
+  resetRadar();
   loadChart(symbol);
 }
 
-async function sendMessage() {
-  if (sending) return;
-
-  const input = document.getElementById("prompt");
-  const value = input.value.trim();
-  if (!value) return;
-
-  input.value = "";
-  addMessage("user", value);
-
-  sending = true;
-  const button = document.getElementById("sendButton");
-  button.disabled = true;
-  button.textContent = "…";
-
-  try {
-    const response = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({message: value})
-    });
-
-    const raw = await response.text();
-    let data;
-
-    try {
-      data = JSON.parse(raw);
-    } catch (e) {
-      throw new Error("Réponse du serveur illisible.");
-    }
-
-    if (!response.ok) {
-      throw new Error(data.error || "Erreur HTTP " + response.status);
-    }
-
-    if (!data.answer) {
-      throw new Error("Gemini n'a envoyé aucune réponse.");
-    }
-
-    addMessage("assistant", data.answer);
-
-  } catch (error) {
-    addMessage("assistant", "Erreur de connexion : " + error.message);
-  } finally {
-    sending = false;
-    button.disabled = false;
-    button.textContent = "↑";
-    input.focus();
-  }
+function resetRadar() {
+  document.getElementById("scoreNumber").textContent = "--%";
+  document.getElementById("scoreFill").style.width = "0%";
+  document.getElementById("statusLabel").textContent = "EN ATTENTE DE DONNÉES";
+  document.getElementById("statusLabel").className = "status wait";
+  document.getElementById("trendValue").textContent = "Non évaluée";
+  document.getElementById("pullbackValue").textContent = "Non évalué";
+  document.getElementById("rejectionValue").textContent = "Non évalué";
+  document.getElementById("confirmationValue").textContent = "Non évaluée";
+  document.getElementById("zoneText").textContent = "Zones historiques : en attente des données.";
+  document.getElementById("radarText").textContent =
+    "Marché sélectionné. Choisis une période puis lance l'analyse.";
 }
 
-document.getElementById("prompt").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    sendMessage();
-  }
-});
-
-function loadChart(symbol) {
-  const container = document.getElementById("tradingview_chart");
-  container.innerHTML = "";
-
-  const script = document.createElement("script");
-  script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-  script.async = true;
-
-  script.innerHTML = JSON.stringify({
-    autosize: true,
-    symbol: symbol,
-    interval: "60",
-    timezone: "Etc/UTC",
-    theme: theme === "light" ? "light" : "dark",
-    style: "1",
-    locale: language,
-    allow_symbol_change: true,
-    calendar: false,
-    support_host: "https://www.tradingview.com"
-  });
-
-  container.appendChild(script);
+function average(values) {
+  return values.reduce((a,b)=>a+b,0) / values.length;
 }
 
-function toggleDrawer() {
-  document.getElementById("overlay").classList.add("show");
-  renderHistory();
-}
+function calculateAnalysis(candles) {
+  const closes = candles.map(c => Number(c.close));
+  const last = candles[candles.length-1];
+  const recent = candles.slice(-20);
+  const sma20 = average(closes.slice(-20));
+  const sma50 = average(closes.slice(-50));
+  const previous = candles[candles.length-2];
 
-function closeDrawer() {
-  document.getElementById("overlay").classList.remove("show");
-}
+  const upTrend = sma20 > sma50 && last.close > sma20;
+  const downTrend = sma20 < sma50 && last.close < sma20;
 
-function toggleMenu() {
-  document.getElementById("menu").classList.toggle("show");
-}
-
-function openSettings() {
-  document.getElementById("menu").classList.remove("show");
-  document.getElementById("settings").classList.add("show");
-}
-
-function closeSettings() {
-  document.getElementById("settings").classList.remove("show");
-}
-
-function clearCurrent() {
-  document.getElementById("menu").classList.remove("show");
-  if (!confirm("Supprimer cette conversation ?")) return;
-
-  chats = chats.filter(c => c.id !== currentId);
-  currentId = null;
-  save();
-  newChat();
-}
-
-function deleteChat(id) {
-  if (!confirm("Supprimer cette conversation ?")) return;
-
-  chats = chats.filter(c => c.id !== id);
-  if (currentId === id) currentId = null;
-
-  save();
-  renderHistory();
-  renderMessages();
-}
-
-function openChat(id) {
-  currentId = id;
-  closeDrawer();
-  renderMessages();
-}
-
-function renderHistory() {
-  const list = document.getElementById("historyList");
-  list.innerHTML = "";
-
-  chats.forEach(chat => {
-    const row = document.createElement("div");
-    row.className = "history-item";
-
-    const open = document.createElement("button");
-    open.textContent = "▤ " + chat.title;
-    open.onclick = () => openChat(chat.id);
-
-    const del = document.createElement("button");
-    del.className = "delete-chat";
-    del.textContent = "×";
-    del.onclick = () => deleteChat(chat.id);
-
-    row.append(open, del);
-    list.appendChild(row);
-  });
-}
-
-function changeLanguage(value) {
-  language = value;
-  localStorage.setItem("sterling-language", value);
-  loadChart(currentMarket);
-}
-
-function changeTheme(value) {
-  theme = value;
-  localStorage.setItem("sterling-theme", value);
-  document.body.classList.toggle("light", value === "light");
-  loadChart(currentMarket);
-}
-
-document.getElementById("language").value = language;
-document.getElementById("theme").value = theme;
-document.body.classList.toggle("light", theme === "light");
-
-renderHistory();
-renderMessages();
-loadChart(currentMarket);
-</script>
-</body>
-  </html>
-  
+  const 
